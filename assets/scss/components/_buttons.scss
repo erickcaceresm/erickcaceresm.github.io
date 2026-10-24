@@ -1,16 +1,22 @@
 @use '../utils/variables';
 
 .btn-k{
+  align-items: center;
   border-radius: 4px;
   border: solid 1px;
-  font-weight: 600;
+  color: var(--white);
+  display: flex;
+  // font-weight: 600;
   font-size: 1rem;
-  width: fit-content;
+  font-family: "Otomanopee One Regular", sans-serif;
+  justify-content: center;
+  gap: 12px;
   padding: 16px 28px;
   position: relative;
   -webkit-transform: perspective(1px) translateZ(0);
   transform: perspective(1px) translateZ(0);
   transition: color .5s;
+  width: fit-content;
   z-index: 0;
 
   &::before{
@@ -28,7 +34,9 @@
   }
 
   &:hover{
-    color: #fff !important;
+    border-color: var(--clr-primary);
+    color: var(--white);
+    opacity: 0.9;
   }
 
   &:hover:before{
@@ -37,9 +45,20 @@
   }
 }
 
-.btn-k_primary{
+.btn-k--primary{
   border-color: var(--clr-primary);
-  color: var(--clr-primary) !important;
+  color: var(--clr-primary);
+}
+.btn-k--outline{
+  // border-color: var(--clr-primary-alt);
+  // color: var(--clr-primary-alt);
+  border-color: var(--clr-neutral-100);
+  color: var(--clr-neutral-100);
+}
+.btn-k--secondary{
+  background-color: var(--clr-primary);
+  border-color: var(--clr-primary);
+  color: var(--white);
 }
 
 button:focus:not(:focus-visible) {
@@ -47,7 +66,7 @@ button:focus:not(:focus-visible) {
   box-shadow: none;
 }
 
-.btn-k_cv{
+.btn-k--small{
   padding-top: 9px;
   padding-bottom: 9px;
 }

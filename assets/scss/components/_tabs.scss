@@ -3,6 +3,8 @@
 .tab-k{
   display: flex;
 	justify-content: center;
+	max-width: 800px;
+	margin: auto;
 }
 
 .tablinks {
@@ -16,23 +18,28 @@
 }
 
 .vertical-tab button {
-	display: flex;
 	border: none;
-	border-right: 3px solid var(--gray-two);
+	border-right: 3px solid var(--clr-complement-two);
+	color: var(--gray-two);
 	cursor: pointer;
-	font-size: 16px;
-  font-weight: 600;
-	padding: 16px 0;
+	display: flex;
+	font-size: 14px;
+  font-weight: 500;
+	padding: 16px;
 	transition: 0.3s;
 	width: 190px;
+
+	&:hover{
+		background-color: var(--clr-complement-two);
+	}
 }
 .vertical-tab button:hover {
-	border-right: 3px solid lightblue;
+	border-right: 3px solid var(--clr-complement-two);
 }
 
 .vertical-tab button.active {
-	border-right: 3px solid var(--clr-primary);
-	color: var(--clr-primary);
+	border-right: 3px solid var(--clr-primary-alt);
+	color: var(--clr-primary-alt);
 }
 	
 /* Style the tab content */
@@ -41,32 +48,44 @@
 	animation: fadeEffect 1s;
 	box-sizing: border-box;
 	margin-left: 20px;
-	max-width: 750px;
 	padding: 20px 20px;
 	width: 100%;
 }
 .tabcontent-title{
-	color: var(--black-two);
-	font-size: 1rem;
-	font-weight: 600;
+	color: var(--gray-three);
+	font-size: 20px;
+	// font-weight: 600;
+	font-family: var(--font-oto);
 	margin-bottom: 8px;
 }
 .tabcontent-date{
+	color: var(--gray-one);
 	font-size: 14px;
 }
 .tabcontent-ul{
-	margin: 0;
-	padding: 20px 0 0 20px;
+	margin: 24px 0 0;
+	padding: 0;
 
 	li{
-    list-style: circle;
-		line-height: 20px;
+		color: var(--gray-two);
+		line-height: 24px;
+		padding-left: 24px;
 		margin-bottom: 12px;
+		position: relative;
 
-		&::marker{
-			color: var(--clr-primary);
+		&::before{
+			content: "▹";
+			color: var(--clr-primary-alt);
+			left: 0px;
+			font-size: 20px;
+			position: absolute;
+		}
+		
+		&:last-child{
+			margin-bottom: 0;
 		}
 	}
+	
 }
 /* Fade in tabs */
 @-webkit-keyframes fadeEffect {

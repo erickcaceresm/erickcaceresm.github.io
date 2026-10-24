@@ -1,10 +1,13 @@
 
 .header-k{
   align-items: center;
-  background-color: var(--clr-complement);
+  backdrop-filter: blur(10px);
+  background-color: rgb(21 27 49 / 70%);
+  border-bottom: solid 1px var(--clr-complement-four);
   box-sizing: border-box;
   display: flex;
   justify-content: space-between;
+  height: 80px;
   padding: 15px 20px;
   position: fixed;
   top: 0;
@@ -12,7 +15,7 @@
   z-index: 2;
 }
 
-.figure-logo{
+.figure__logo{
   height: 34px;
   width: 38px;
 
@@ -21,7 +24,7 @@
   }
 }
 
-.nav-k-menu_ul{
+.nav-k__menu-ul{
   align-items: center;
   display: flex;
   gap: 40px;

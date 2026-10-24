@@ -1,0 +1,21 @@
+.footer{
+  background-color: var(--clr-complement-two);
+  background-color: var(--clr-complement-three);
+  border-top: solid 1px var(--black-three);
+  padding: 32px 0;
+  text-align: center;
+
+  h3{
+    color: var(--gray-one);
+    font-size: 12px;
+    font-weight: 500;
+  }
+}
+
+.footer-contact{
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  padding: 20px 0;
+}
+

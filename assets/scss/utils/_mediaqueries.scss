@@ -1,32 +1,68 @@
-@media screen and(max-width:360px){
+// @media screen and (max-width:360px){
  
+// }
+@media screen and (max-width: 1024px) {
+  .container-k{
+    max-width: 1024px;
+    padding: 80px 20px;
+  }
 }
-@media screen and(max-width: 600px) {
+
+@media screen and (min-width: 768px) {
+}
+
+@media screen and (max-width: 600px) {
 
   :root{
     --widgetSize: 340px;
   }
+  .container-k{
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+  .title-primary{
+    font-size: 1.5rem;
+    margin-bottom: 24px;
+  }
   .hero{
-    box-shadow: 0 -13px 0px 12px #151b31;
-    margin-top: 60px;
+    box-shadow: 0 -13px 0px 12px var(--clr-complement-two);
   }
-  .hero-content{
+  .hero__action{
+    flex-direction: column;
+
+    .btn-k{
+      width: auto;
+    }
+  }
+  .hero__content{
     gap: 40px;
-    padding: 2rem 0 8rem;
+    padding: 2rem 20px 48px;
   }
-  .hero-figure{
+  .hero__figure{
     height: 240px;
     width: 240px;
   }
-  .hero-title{
+  .hero__title{
     font-size: 28px;
-    
+    text-align: center;
+
     strong{
       font-size: 36px;
     }
   }
-  .hero-copy{
+  .hero__title-one{
+    margin: 0 auto 8px;
+  }
+  .hero__copy{
     font-size: 16px;
+    text-align: center;
+  }
+  .about-us__content{
+    padding: 24px;
+  }
+  .skill-grid{
+    grid-template-columns: 1fr;
+    gap: 20px;
   }
   .box-contact{
     justify-content: center;
@@ -51,16 +87,32 @@
     border-bottom: 5px solid var(--clr-primary);
   }
   .tabcontent{
-    padding-left: 0;
-    padding-right: 0;
+    padding: 20px 0 0;
     margin-left: 0;
   }
+  .tabcontent-title{
+    font-size: 18px;
+  }
+  // .tabcontent-ul li{
+  //   font-size: 15px;
+  // }
   .project{
-    box-shadow: -6px 0px 0px 0px #151b31;
+    box-shadow: -6px 0px 0px 0px var(--clr-complement-two);
     padding: 0;
   }
   .project:after{
     bottom: -2px;
+  }
+  .card-project{
+    grid-template-columns: 1fr;
+    gap: 20px;
+
+    &:nth-child(even) .card-project__info{
+      order: 2;
+    }
+  }
+  .card-project__title{
+    font-size: 20px;
   }
   .card-project_figcaption{
     justify-content: end;
@@ -80,17 +132,17 @@
   }
 
   /* navbar css for mobile start */
-  .nav-toggler{
+  .nav__toggler{
     display: block;
   }
 
-  .nav-k-menu{
+  .nav-k__menu{
     position: absolute;
     width: 100%;
     height: calc(100vh - 60px);
     flex-direction: column;
     align-items: center;
-    border-top: 1px solid #444;
+    border-top: 1px solid var(--black-three);
     background-color: rgba(0,0,0,.75);
     background-color: var(--clr-complement-two);
     max-height: 100vh;
@@ -104,7 +156,7 @@
     width: min(75vw, 400px);
   }
 
-  .nav-k-menu.open {
+  .nav-k__menu.open {
     // max-height: 100vh;
     box-shadow: -10px 0px 30px -15px rgba(2,12,27,0.7);
     justify-content: center;
@@ -121,24 +173,26 @@
     pointer-events: none;
   }
 
-  .nav-k-menu_item{
+  .nav-k__menu-item{
     padding: 12px 24px;
   }
 
+  .btn-k--secondary{
+    width: auto;
+  }
   .btn-k_cv{
     margin-top: 20px;
     padding-top: 16px;
     padding-bottom: 16px;
   }
-}
+  .contact__flex{
+    flex-direction: column;
+    gap: 20px;
 
-
-@media screen and(min-width: 768px) {
-}
-
-@media screen and(max-width: 1024px) {
-  .container-k{
-    max-width: 1024px;
-    padding: 80px 20px;
+    .btn-k svg{
+      display: none;
+    }
   }
 }
+
+

@@ -1,9 +1,9 @@
 
 //MENU
 // define all UI variable
-const navToggler = document.querySelector('.nav-toggler');
-const navMenu = document.querySelector('.nav-k-menu');
-const navLinks = document.querySelectorAll('.nav-k-menu a');
+const navToggler = document.querySelector('.nav__toggler');
+const navMenu = document.querySelector('.nav-k__menu');
+const navLinks = document.querySelectorAll('.nav-k__menu a');
 const bodybg = document.querySelector('body');
 
 // load all event listners
