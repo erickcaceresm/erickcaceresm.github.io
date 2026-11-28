@@ -1,25 +1,51 @@
+@use '../abstracts' as *;
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+
+  @media (prefers-reduced-motion: reduce) {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--color-surface-100);
+}
+
+// Indicador de foco para teclado (no se muestra con mouse)
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.wrap {
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
 .title-primary{
-  color: var(--black-one);
-  font-size: 2rem;
-  // font-weight: 600;
+  color: var(--color-gray-300);
   font-family: var(--font-oto);
-  margin-bottom: 40px;
+  font-size: var(--fs-h2);
+  line-height: 1.25;
+  margin-bottom: 1.5rem;
   position: relative;
 
-  // &::before{
-  //   content: '';
-  //   background-color: var(--gray-two);
-  //   position: absolute;
-  //   right: 0;
-  //   height: 1px;
-  //   width: 300px;
-  // }
+  @include mq(md) {
+    margin-bottom: 2.25rem;
+  }
+
+  @include mq(lg) {
+    margin-bottom: 3rem;
+  }
 }
-.container-k{
+
+.section-container{
   box-sizing: border-box;
   margin: auto;
   max-width: 1280px;
-  padding: 100px 0;
   width: 100%;
 }
 .text-k{
@@ -35,60 +61,154 @@
   text-align: center;
 }
 .title-clr{
-  color: var(--gray-three);
+  color: var(--color-gray-300);
 }
 
 .text-primary{
-  color: var(--clr-neutral-100);
-  color: var(--gray-two);
+  color: var(--color-neutral-100);
+  color: var(--color-gray-200);
   line-height: 28px;
 }
 
+// Secciones oscuras: un solo tono (se mantienen ambas clases por compatibilidad)
+.section-dark {
+  background-color: var(--color-surface-100);
+}
+
+// Sección clara (alternancia oscuro/claro). Redefine los tokens dentro de la
+// sección, así sus componentes se adaptan sin estilos propios.
+// Paleta neutra (sin tinte azul): blanco, negro y grises; el rojo es el único color.
+// El rojo es más oscuro que en las secciones oscuras para cumplir contraste AA.
+.section-light {
+  --color-primary: #D61C29;
+  --color-primary-alt: #D62835;
+  // Sin azul en lo claro: el "secundario" pasa a gris oscuro y el brillo del nodo a rojo
+  --color-secondary: #3D3D3D;
+  --color-secondary-rgb: 214, 28, 41;
+
+  --color-surface-100: #FFFFFF; // fondo de la sección (blanco puro)
+  --color-surface-200: #FFFFFF; // capturas: se separan por borde y sombra
+  --color-surface-300: #F5F5F3;
+  --color-surface-400: #FFFFFF;
+  --color-line: #DADAD6; // más marcado: es lo que separa las capturas del fondo
+
+  --color-neutral-100: #2B2B2B; // texto de chips
+  --color-gray-100: #6B6B6B;
+  --color-gray-200: #3D3D3D;
+  --color-gray-300: #111111;
+  --color-steel: #6B6B6B;
+
+  --shot-shadow: 0 24px 60px -32px rgba(17, 17, 17, 0.25);
+
+  background-color: var(--color-surface-100);
+  color: var(--color-gray-200);
+  color-scheme: light;
+
+  // Chips: gris neutro en vez de --color-line, para que se distingan del borde
+  .card-project__skill-item {
+    background: #EAEAE7;
+  }
+}
+
 .about-us{
-  background-color: var(--clr-complement-three);
-  background-color: var(--clr-complement-two);
 
   &__content{
-    background: var(--clr-complement-two);
-    background: var(--clr-complement-three);
+    background: var(--color-surface-200);
     border-radius: 12px;
     padding: 40px;
   }
 }
 
-.experience{
-  background-color: var(--clr-complement-two);
-  background-color: var(--clr-complement-three);
-}
-
-.project{
-  background-color: var(--clr-complement-three);
-  background-color: var(--clr-complement-two);
-  padding: 0 4rem 4rem;
+// Sección: 140px arriba y abajo en desktop, 100px en tablet, 72px en móvil
+.section{
+  @include side-padding;
+  padding-block: 72px;
   position: relative;
-}
 
-.contact{
-  background-color: var(--clr-complement-two);
-  background-color: var(--clr-complement-three);
+  @include mq(md) {
+    padding-block: 100px;
+  }
 
-  &__flex{
-    display: flex;
-    justify-content: center;
-    gap: 40px;
+  @include mq(lg) {
+    padding-block: 140px;
   }
 }
+
+// Contacto: bloque de cierre oscuro (no usa .section-*), unido al footer.
+// Tarjeta un escalón más clara (surface-300) con borde y línea roja arriba.
+.contact{
+  @include side-padding;
+  background-color: var(--color-surface-100);
+  // Espacio propio; abajo menos, porque continúa el footer
+  padding-block: 72px 48px;
+
+  @include mq(md) {
+    padding-block: 100px 64px;
+  }
+
+  @include mq(lg) {
+    padding-block: 140px 80px;
+  }
+
+  &__card{
+    background-color: var(--color-surface-300);
+    border: 1px solid var(--color-line);
+    color-scheme: dark;
+    clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+    display: grid;
+    gap: 2.5rem;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 3rem 1.25rem;
+
+    @include mq(md) {
+      align-items: center;
+      gap: 3rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding: 4rem 3rem;
+    }
+
+    @include mq(lg) {
+      gap: 10rem;
+      padding: 5rem 4rem;
+    }
+  }
+
+  // Links apilados en la columna derecha
+  &__flex{
+    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+}
+
 .title-contact{
-  color: var(--gray-three);
+  color: var(--color-white);
   margin-bottom: 20px;
-  text-align: center;
+  // text-align: center;
 }
+
 .text-contact{
-  color: var(--gray-two);
-  margin: auto;
-  margin-bottom: 40px;
+  color: var(--color-gray-200);
   max-width: 600px;
-  text-align: center;
 }
 
+// Texto solo para lectores de pantalla
+.visually-hidden {
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
 
+// Íconos de línea (estilo Lucide: trazo 1.75, puntas redondeadas).
+// El reset aplica fill: currentColor a todos los svg; estos van sin relleno.
+.icon {
+  fill: none;
+  flex-shrink: 0;
+}

@@ -5,335 +5,484 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/x-icon" href="./assets/images/logo.svg">
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon-ec.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="./assets/css/main.css">
-  <title>Erick Caceres - Portfolio Web</title>
+  <title>Erick Caceres · Diseñador UI y desarrollador front-end</title>
+  <meta name="description" content="Erick Caceres, diseñador UI y desarrollador front-end en Lima, Perú. Diseño interfaces en Figma y las llevo a código. Disponible para proyectos freelance y posiciones full-time.">
+  <link rel="canonical" href="https://erickcaceresm.github.io/">
+  <!-- Vista previa al compartir (LinkedIn, WhatsApp, X...) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_PE">
+  <meta property="og:site_name" content="Erick Caceres">
+  <meta property="og:title" content="Erick Caceres · Diseñador UI y desarrollador front-end">
+  <meta property="og:description" content="Erick Caceres, diseñador UI y desarrollador front-end en Lima, Perú. Diseño interfaces en Figma y las llevo a código. Disponible para proyectos freelance y posiciones full-time.">
+  <meta property="og:url" content="https://erickcaceresm.github.io/">
+  <!-- Ideal: una imagen propia de 1200x630 (ej. assets/images/og-image.jpg) -->
+  <meta property="og:image" content="https://erickcaceresm.github.io/assets/images/erick-caceres-photo.png">
+  <meta property="og:image:alt" content="Erick Caceres">
+  <meta name="twitter:card" content="summary">
 </head>
 
 <body>
   <header class="header-k">
     <nav class="nav-k">
-      <a href="index.html">
-        <figure class="figure__logo">
-          <img src="./assets/images/logo.svg" alt="logo de mi marca personal erick caceres">
-        </figure>
-      </a>
+      <a class="logo" href="index.html" aria-label="Erick Caceres, ir al inicio"><img class="logo__img" src="./assets/images/logo-ec.svg" width="53" height="32" alt=""></a>
       <ul class="nav-k__menu">
-        <a class="nav-k__menu-item" href="#experience">Experiencia</a>
-        <a class="nav-k__menu-item" href="#project">Proyectos</a>
-        <a class="nav-k__menu-item" href="#contact">Contacto</a>
-        <a href="cv-erick-caceres.pdf" target="_black" class="btn-k btn-k--secondary btn-k--small">Ver CV</a>
+        <li><a class="nav-k__menu-item" href="#proyectos">Proyectos</a></li>
+        <li><a class="nav-k__menu-item" href="#perfil">Perfil</a></li>
+        <li><a class="nav-k__menu-item" href="#que-hago">Qué hago</a></li>
+        <li><a class="nav-k__menu-item" href="experiencia.html">Experiencia</a></li>
+        <li><a class="nav-k__menu-item" href="#contacto">Contacto</a></li>
+        <li><a href="cv-erick-caceres.pdf" target="_blank" class="btn-k btn-k--secondary btn-k--small">Ver CV</a></li>
       </ul>
-      <button class="nav__toggler">
-        <span></span>
-      </button>
+      <div class="nav-k__actions">
+        <button class="nav__toggler">
+          <span></span>
+        </button>
+      </div>
     </nav>
   </header>
-  <div id="content">
+  <main>
     <section class="hero">
+      <canvas class="hero__city" id="city" aria-hidden="true"></canvas>
       <div class="hero__content">
-        <figure class="hero__figure">
-          <img src="./assets/images/erick-caceres-photo.png" alt="imagen de Portfolio">
-        </figure>
-        <div class="hero__text">
-          <h1 class="hero__title">
-            <p class="hero__title-one">Diseñador UI & Desarrollador de Interfaz</p>
-            <strong>Erick Caceres</strong>
-          </h1>
-          <p class="hero__copy">Especializado en desarrollo de interfaces. Mi enfoque une la intuición del
-            diseño visual con una maquetación limpia y estructurada, transformando ideas complejas en experiencias
-            digitales fluidas.</p>
-          <div class="hero__action">
-            <a href="#project" class="btn-k btn-k--secondary">Ver mi trabajo</a>
-            <a href="#contact" class="btn-k btn-k--outline">
-              <svg xmlns="http://www.w3.org/2000/svg" height="28px" viewBox="0 -960 960 960" width="28px" fill="">
-                <path
-                  d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280L160-640v400h640v-400L480-440Zm0-80 320-200H160l320 200ZM160-640v-80 480-400Z" />
-              </svg>
-              <span>Conectemos</span>
+        <p class="hero__label">Diseñador UI &amp; Desarrollador Front-end</p>
+        <h1 class="hero__title"><span class="hero__name">Erick</span> Caceres</h1>
+        <p class="hero__kana" lang="ja" aria-hidden="true">エリック・カセレス</p>
+        <p class="hero__copy">Diseño mundos digitales y los construyo yo mismo: interfaces pensadas en Figma y llevadas
+          al código sin perder el detalle.</p>
+        <div class="hero__action">
+          <a href="#proyectos" class="btn-k btn-k--secondary">
+            <span>Ver proyectos</span>
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+          </a>
+          <a href="#contacto" class="btn-k btn-k--ghost">
+            <span>Conectemos</span>
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>
+          </a>
+        </div>
+      </div>
+
+    </section>
+
+    <section id="proyectos" class="section section-light">
+      <div class="section-container">
+        <div class="section-head section-head--split">
+          <div>
+            <span class="eyebrow"><b>Trabajo seleccionado</b> · 5 proyectos</span>
+            <h2 class="title-primary">Proyectos</h2>
+          </div>
+          <p class="section-head__intro">Sitios web, landing pages y plataformas en los que diseñé la interfaz, la llevé
+            a código o ambas cosas.</p>
+        </div>
+        <div class="flex-card-project">
+          <div class="card-project">
+            <figure class="shot">
+              <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>tribune · caso de estudio</span><svg class="shot__arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></div>
+              <img src="./assets/images/tribune/tribune-portada.webp" width="1600" height="900" alt="Pantallas de la app Tribune: bienvenida, perfil y notificaciones" loading="lazy">
+            </figure>
+            <div class="card-project__info">
+              <h3 class="card-project__title">
+                <a class="card-project__link" href="proyectos/tribune.html">Tribune<svg class="card-project__arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+              </h3>
+              <ul class="card-project__deliverables" aria-label="Entregables">
+                <li>App móvil</li>
+                <li>Diseño UI</li>
+                <li>Design system</li>
+              </ul>
+              <p class="card-project__description">Diseñé las 53 pantallas y el design system de una red social
+                latinoamericana para debatir noticias y temas de actualidad.</p>
+            </div>
+          </div>
+          <div class="card-project">
+            <figure class="shot">
+              <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>intelica.com</span><svg
+                  class="shot__arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <path d="M7 17 17 7M8 7h9v9" />
+                </svg></div>
+              <img src="./assets/images/intelica-portada.jpg" width="1849" height="983" alt="Portada de la website de Intelica" loading="lazy">
+            </figure>
+            <div class="card-project__info">
+              <h3 class="card-project__title">
+                <a class="card-project__link" href="https://www.intelica.com" target="_blank"
+                  rel="noopener">Intelica<svg class="card-project__arrow" xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7M8 7h9v9" />
+                  </svg>
+                </a>
+              </h3>
+              <ul class="card-project__deliverables" aria-label="Entregables">
+                <li>Website corporativo</li>
+                <li>SEO</li>
+                <li>Google Analytics</li>
+              </ul>
+              <p class="card-project__description">Desarrollé la nueva website de una consultora global de datos para
+                medios de pago, con SEO y analítica integrados.</p>
+
+            </div>
+          </div>
+          <div class="card-project">
+            <figure class="shot">
+              <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>smartbrands.com.pe</span><svg
+                  class="shot__arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <path d="M7 17 17 7M8 7h9v9" />
+                </svg></div>
+              <img src="./assets/images/smartbrands-portada.jpg" width="1864" height="983" alt="Portada de la website de Smart Brands"
+                loading="lazy">
+            </figure>
+            <div class="card-project__info">
+              <h3 class="card-project__title">
+                <a class="card-project__link" href="https://smartbrands.com.pe/" target="_blank"
+                  rel="noopener">SmartBrands<svg class="card-project__arrow" xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7M8 7h9v9" />
+                  </svg>
+                </a>
+              </h3>
+              <ul class="card-project__deliverables" aria-label="Entregables">
+                <li>Website</li>
+                <li>Maquetación responsive</li>
+              </ul>
+              <p class="card-project__description">Maqueté la website de una agencia de growth marketing peruana,
+                adaptada a todos los dispositivos.</p>
+            </div>
+          </div>
+          <div class="card-project">
+            <figure class="shot">
+              <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>biolink.site</span><svg
+                  class="shot__arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <path d="M7 17 17 7M8 7h9v9" />
+                </svg></div>
+              <img src="./assets/images/biolink-portada.jpg" width="842" height="474" alt="Portada de BioLink" loading="lazy">
+            </figure>
+            <div class="card-project__info">
+              <h3 class="card-project__title">
+                <a class="card-project__link" href="https://biolink.site" target="_blank" rel="noopener">Biolink<svg
+                    class="card-project__arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M7 17 17 7M8 7h9v9" />
+                  </svg>
+                </a>
+              </h3>
+              <ul class="card-project__deliverables" aria-label="Entregables">
+                <li>Onboarding</li>
+                <li>Plantillas</li>
+                <li>UI en React</li>
+              </ul>
+              <p class="card-project__description">Diseñé y maqueté el nuevo onboarding de una plataforma para reunir
+                todos tus enlaces en una sola página, y llevé su UI de Figma a React.</p>
+            </div>
+          </div>
+          <div class="card-project">
+            <figure class="shot">
+              <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>tauret-ryujin</span><svg
+                  class="shot__arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <path d="M7 17 17 7M8 7h9v9" />
+                </svg></div>
+              <img src="./assets/images/tauret-portada.jpg" width="842" height="474" alt="Portada de la landing Tauret Ryujin" loading="lazy">
+            </figure>
+            <div class="card-project__info">
+              <h3 class="card-project__title">
+                <a class="card-project__link" href="https://erickcaceresm.github.io/tauret-ryujin/" target="_blank"
+                  rel="noopener">Tauret<svg class="card-project__arrow" xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7M8 7h9v9" />
+                  </svg>
+                </a>
+              </h3>
+              <ul class="card-project__deliverables" aria-label="Entregables">
+                <li>Landing page</li>
+                <li>Diseño y maquetación</li>
+              </ul>
+              <p class="card-project__description">Diseñé y maqueté la landing de promoción de Tauret Ryujin, una línea
+                de PC gamer.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="perfil" class="section section-dark">
+      <div class="section-container">
+        <div class="section-head">
+          <span class="eyebrow"><b>Sobre mí</b> · Lima, Perú</span>
+          <h2 class="title-primary">Perfil</h2>
+        </div>
+        <div class="profile">
+          <aside class="plate card">
+            <div class="card__emblem">
+              <span class="card__mono">EC</span>
+              <span class="card__kana" lang="ja" aria-hidden="true">エリック</span>
+            </div>
+            <dl class="card__data">
+              <div>
+                <dt>Clase</dt>
+                <dd>Diseñador UI y desarrollador front-end</dd>
+              </div>
+              <div>
+                <dt>Especialidad</dt>
+                <dd>Del diseño al código</dd>
+              </div>
+              <div>
+                <dt>Origen</dt>
+                <dd>Lima, Perú</dd>
+              </div>
+              <div>
+                <dt>Activo desde</dt>
+                <dd>2017</dd>
+              </div>
+            </dl>
+          </aside>
+          <div class="bio">
+            <p class="bio__lead">Empecé en la web en 2017, explorando el lado visual del código. Desde entonces trabajo
+              como puente entre diseño e ingeniería.</p>
+            <p>Me interesan las experiencias digitales donde el detalle visual y la calidad técnica coinciden. Por eso
+              diseño la interfaz, armo su sistema de componentes y también la maqueto, para que la esencia del diseño no
+              se pierda al pasar a código.</p>
+            <p>En más de 9 años he pasado por plataformas de apuestas, educación, agencias, consultoría de datos y
+              sistemas CRM, trabajando con equipos de Perú, Colombia, Argentina y Ecuador.</p>
+            <div class="affin">
+              <p class="label">Afinidades</p>
+              <ul class="affin__list">
+                <li>Creatividad y emprendimiento</li>
+                <li>Anime y cultura japonesa</li>
+                <li>Tecnología</li>
+                <li>Videojuegos</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="que-hago" class="section section-light">
+      <div class="section-container">
+        <div class="section-head section-head--split">
+          <div>
+            <span class="eyebrow"><b>Del diseño al código</b> · 3 etapas</span>
+            <h2 class="title-primary">Qué hago</h2>
+          </div>
+          <p class="section-head__intro">Acompaño a productos y equipos desde la primera idea hasta el código en
+            producción, cuidando que el diseño no se pierda en el camino. Uso IA para acelerar cada etapa; el criterio
+            de diseño y la calidad del código los pongo yo.</p>
+        </div>
+        <ol class="phases">
+          <li class="phase">
+            <span class="phase__num" aria-hidden="true">01</span>
+            <h3 class="phase__title">Diseño</h3>
+            <p class="phase__lead">Defino la estructura y el lenguaje visual del producto.</p>
+            <ul class="phase__list">
+              <li class="service">
+                <span class="service__icon" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="16" rx="1" />
+                    <path d="M3 9h18M9 9v11M12 13h6M12 16h4" />
+                  </svg>
+                </span>
+                <h4 class="service__title">Wireframes y prototipos</h4>
+                <p class="service__text">Flujos y prototipos navegables para validar una idea antes de invertir en
+                  desarrollo.</p>
+              </li>
+              <li class="service">
+                <span class="service__icon" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 19l7-7 3 3-7 7-3-3z" />
+                    <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+                    <path d="M2 2l7.586 7.586" />
+                    <circle cx="11" cy="11" r="2" />
+                  </svg>
+                </span>
+                <h4 class="service__title">Diseño UI</h4>
+                <p class="service__text">Interfaces para web y apps móviles, claras, enfocadas en el usuario y listas
+                  para desarrollar.</p>
+              </li>
+              <li class="service">
+                <span class="service__icon" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2 2 7l10 5 10-5-10-5z" />
+                    <path d="M2 17l10 5 10-5" />
+                    <path d="M2 12l10 5 10-5" />
+                  </svg>
+                </span>
+                <h4 class="service__title">Design Systems</h4>
+                <p class="service__text">Creo y documento design systems escalables: una sola fuente de verdad para
+                  diseño y desarrollo que acelera cada entrega</p>
+              </li>
+            </ul>
+            <div class="phase__ai">
+              <p class="phase__ai-label"><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2.5l2.1 6.4 6.4 2.1-6.4 2.1L12 19.5l-2.1-6.4-6.4-2.1 6.4-2.1z" />
+                </svg>Con IA</p>
+              <p class="phase__ai-text">Investigo y ordeno contenidos, exploro ideas y genero primeras versiones de UI
+                para validar rápido.</p>
+              <p class="phase__ai-tools">ChatGPT · Figma Make · Google Stitch · Claude Design</p>
+            </div>
+          </li>
+          <li class="phase">
+            <span class="phase__num" aria-hidden="true">02</span>
+            <h3 class="phase__title">Desarrollo</h3>
+            <p class="phase__lead">Llevo el diseño a código: fiel, rápido y responsive.</p>
+            <ul class="phase__list">
+              <li class="service">
+                <span class="service__icon" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 18l6-6-6-6" />
+                    <path d="M8 6l-6 6 6 6" />
+                  </svg>
+                </span>
+                <h4 class="service__title">Maquetación front-end</h4>
+                <p class="service__text">Del diseño a HTML, SCSS y JavaScript, o a componentes en Angular y React: fiel
+                  al diseño y responsive.</p>
+              </li>
+              <li class="service">
+                <span class="service__icon" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M2 12h20" />
+                    <path
+                      d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                  </svg>
+                </span>
+                <h4 class="service__title">Landing pages y websites</h4>
+                <p class="service__text">Sitios que comunican con claridad, cargan rápido y están preparados para SEO y
+                  analítica.</p>
+              </li>
+              <li class="service">
+                <span class="service__icon" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="2" />
+                    <path d="M8 17v-5M12 17V8M16 17v-3" />
+                  </svg>
+                </span>
+                <h4 class="service__title">Dashboards y plataformas web</h4>
+                <p class="service__text">Paneles, portales y sistemas administrativos ordenados para el uso diario, con
+                  información clara y fácil de encontrar.</p>
+              </li>
+            </ul>
+            <div class="phase__ai">
+              <p class="phase__ai-label"><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2.5l2.1 6.4 6.4 2.1-6.4 2.1L12 19.5l-2.1-6.4-6.4-2.1 6.4-2.1z" />
+                </svg>Con IA</p>
+              <p class="phase__ai-text">Paso el diseño de Figma a código con el contexto del design system y construyo
+                componentes más rápido.</p>
+              <p class="phase__ai-tools">Figma MCP + Claude Code · Cursor</p>
+            </div>
+          </li>
+          <li class="phase">
+            <span class="phase__num" aria-hidden="true">03</span>
+            <h3 class="phase__title">Optimización</h3>
+            <p class="phase__lead">Acompaño la salida a producción y optimizo lo que ya existe.</p>
+            <ul class="phase__list">
+              <li class="service">
+                <span class="service__icon" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 3l4 4-4 4" />
+                    <path d="M3 7h18" />
+                    <path d="M7 21l-4-4 4-4" />
+                    <path d="M21 17H3" />
+                  </svg>
+                </span>
+                <h4 class="service__title">Handoff y soporte a desarrollo</h4>
+                <p class="service__text">Especificaciones, assets y acompañamiento al equipo para que el diseño llegue
+                  intacto a producción.</p>
+              </li>
+              <li class="service">
+                <span class="service__icon" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="14" height="10" rx="1" />
+                    <path d="M6 18h6M9 14v4" />
+                    <rect x="17" y="9" width="5" height="11" rx="1" />
+                  </svg>
+                </span>
+                <h4 class="service__title">Optimización responsive</h4>
+                <p class="service__text">Corrijo y ajusto interfaces para que se vean y funcionen bien en móvil, tablet
+                  y escritorio.</p>
+              </li>
+              <li class="service">
+                <span class="service__icon" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M23 4v6h-6" />
+                    <path d="M1 20v-6h6" />
+                    <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+                  </svg>
+                </span>
+                <h4 class="service__title">Rediseño de interfaces</h4>
+                <p class="service__text">Actualizo productos existentes con una UI más clara y consistente, módulo a
+                  módulo y sin frenar la operación.</p>
+              </li>
+            </ul>
+            <div class="phase__ai">
+              <p class="phase__ai-label"><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2.5l2.1 6.4 6.4 2.1-6.4 2.1L12 19.5l-2.1-6.4-6.4-2.1 6.4-2.1z" />
+                </svg>Con IA</p>
+              <p class="phase__ai-text">Refactorizo, reviso responsive y accesibilidad, y mejoro contenidos de lo que ya
+                está en producción.</p>
+              <p class="phase__ai-tools">Claude Code · Cursor · ChatGPT</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="contacto" class="contact">
+      <div class="section-container">
+        <div class="contact__card">
+          <div class="contact__intro">
+            <span class="eyebrow"><b>Disponible</b> · Freelance y full-time</span>
+            <h2 class="title-primary title-contact">Construyamos tu próximo mundo digital</h2>
+            <p class="text-k text-contact">Escríbeme si tienes una interfaz por diseñar, un sitio por construir o una
+              idea que quieras llevar a pantalla.</p>
+          </div>
+          <div class="contact__flex">
+            <a href="https://www.linkedin.com/in/erick-caceres-m/" target="_blank" rel="noopener" class="link-k">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg>
+              <span>linkedin.com/in/erick-caceres-m</span>
+            </a>
+            <a href="mailto:erickcaceresm@gmail.com?subject=Contact from erickcaceres website" class="link-k">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>
+              <span>erickcaceresm@gmail.com</span>
+            </a>
+            <a href="https://wa.me/51982287199" target="_blank" rel="noopener" class="link-k" aria-label="Escríbeme por WhatsApp al +51 982287199">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" /><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" /></svg>
+              <span>+51 982287199</span>
             </a>
           </div>
         </div>
       </div>
-
     </section>
 
-    <section class="about-us">
-      <div class="container-k">
-        <h1 class="title-primary title-clr">Sobre mí</h1>
-        <div class="about-us__content">
-          <p class="text-primary mb-16">¡Hola! Soy Erick, mi camino en la web empezó
-            en 2017 explorando las posibilidades del código visual. Desde entonces me apasiona crear experiencias
-            digitales donde el detalle visual y la excelencia técnica van de la mano.</p>
-          <p class="text-primary">Aporto un enfoque integral al desarrollo de productos: diseño sistemas e interfaces
-            intuitivas enfocadas en
-            el usuario y al mismo tiempo las transformo en código limpio, escalable y listo para producción. Mi
-            objetivo es tender el puente perfecto entre el diseño y la ingeniería, acelerando procesos y garantizando
-            que la visión del producto se cumpla al 100%.</p>
-          <div class="skill-grid">
-            <div class="skill-list">
-              <h3 class="skill-list__title">UI Design</h3>
-              <ul class="skill-list">
-                <li class="skill-list__item">Diseño UI de aplicaciones web y móviles</li>
-                <li class="skill-list__item">Sistemas de diseño y bibliotecas de componentes</li>
-                <li class="skill-list__item">Creación de wireframes y prototipos</li>
-                <li class="skill-list__item">Handoff técnico</li>
-              </ul>
-            </div>
-            <div>
-              <h3 class="skill-list__title">Interface Developer</h3>
-              <ul class="skill-list">
-                <li class="skill-list__item">Integración UI con Frontend</li>
-                <li class="skill-list__item">Maquetación en Angular y React</li>
-                <li class="skill-list__item">Responsive Design</li>
-                <li class="skill-list__item">Animaciones de Interfaz</li>
-              </ul>
-            </div>
-          </div>
-        </div>
+  </main>
 
-      </div>
-    </section>
-
-    <section id="experience" class="experience">
-      <div class="container-k">
-        <h1 class="title-primary title-clr">Donde he Trabajado</h1>
-        <div class="tab-k">
-          <div class="vertical-tab">
-            <button class="tablinks" onclick="openSport(event, 'intelica')" id="defaultOpen">Intelica</button>
-            <button class="tablinks" onclick="openSport(event, 'biolink')" id="defaultOpen">Biolink</button>
-            <button class="tablinks" onclick="openSport(event, 'smartbrands')">SmartBrands</button>
-            <button class="tablinks" onclick="openSport(event, 'profy')">Profy</button>
-            <button class="tablinks" onclick="openSport(event, 'sportbetperu')">SportbetPerú</button>
-          </div>
-
-          <div id="intelica" class="tabcontent">
-            <div>
-              <h2 class="tabcontent-title">Desarrollador de Interfaz</h3>
-                <p class="tabcontent-date">Febrero 2024 - Presente</p>
-            </div>
-            <ul class="tabcontent-ul">
-              <li>Desarrollé la nueva website de la compañía, logrando una mejor experiencia de los clientes e
-                implementando herramientas de SEO y Google Analytics, lo que aumentó el posicionamiento en los
-                resultados de búsqueda y obteniendo así un mayor alcance visible en el mercado.</li>
-              <li>Desarrollé la interfaz del nuevo login del portal, optimizando una mejor experiencia de los clientes,
-                consiguiendo de esta forma un acceso más dinámico y amigable.</li>
-              <li>Implementé la maquetación en la actualización, corrección y mejora de diversos módulos del portal,
-                reforzando la usabilidad y la interacción del cliente con el portal.</li>
-            </ul>
-          </div>
-
-          <div id="biolink" class="tabcontent">
-            <div>
-              <h2 class="tabcontent-title">Diseñador UI / Desarrollador de Interfaz</h3>
-                <p class="tabcontent-date">Enero 2023 - Febrero 2024</p>
-            </div>
-            <ul class="tabcontent-ul">
-              <li>Diseñe, prototipé y maquete la interfaz del nuevo onboarding de la plataforma, asegurando una mejor
-                experiencia para el usuario, obteniendo así un acceso rápido y sencillo.</li>
-              <li>Actualicé el diseño UI en Figma y maqueté la plataforma en React, asegurando una interfaz consistente,
-                responsiva y alineada a las nuevas directrices del producto.</li>
-              <li>Creé las plantillas UI para las categorías de la plataforma, mejorando la organización, coherencia
-                visual y experiencia del usuario.</li>
-            </ul>
-          </div>
-
-          <div id="smartbrands" class="tabcontent">
-            <div>
-              <h2 class="tabcontent-title">Maquetador WordPress</h3>
-                <p class="tabcontent-date">Junio - Diciembre 2022</p>
-            </div>
-            <ul class="tabcontent-ul">
-              <li>Maqueté las plantillas para los diferentes proyectos de la agencia, utilizando Html, Css, Javascript y
-                Bootstrap.</li>
-              <li>Implementé plantillas para WordPress, configurando plugins y ajustes necesarios para las
-                funcionalidades requeridas por cada proyecto de la agencia.</li>
-            </ul>
-          </div>
-
-          <div id="profy" class="tabcontent">
-            <div>
-              <h2 class="tabcontent-title">Desarrollador de Interfaz</h3>
-                <p class="tabcontent-date">Marzo 2021 - Junio 2022</p>
-            </div>
-            <ul class="tabcontent-ul">
-              <li>Maqueté nuevos componentes para el rediseño del dashboard de alumnos y profesores, mejorando la
-                interacción y el orden visual.</li>
-              <li>Corregí y optimicé el diseño responsivo de la plataforma, garantizando una visualización adecuada en
-                diferentes dispositivos.</li>
-              <li>Trabajé en un entorno Laravel utilizando Html5, Scss y Javascript, aplicando la metodología Kanban.
-              </li>
-            </ul>
-          </div>
-
-          <div id="sportbetperu" class="tabcontent">
-            <div>
-              <h2 class="tabcontent-title">Maquetador Web</h3>
-                <p class="tabcontent-date">Marzo 2017 - Febrero 2021</p>
-            </div>
-            <ul class="tabcontent-ul">
-              <li>Actualicé y optimicé la interfaz de las plataformas de apuestas deportivas, incrementando la
-                interacción y la satisfacción de los usuarios.</li>
-              <li>Implementé mejoras en la interfaz de los juegos online, realizando la maquetación customizada con
-                Angular, Scss y Angular material.</li>
-              <li>Desarrollé los portales web para los diferentes eventos de la compañía, fortaleciendo el
-                posicionamiento y presencia digital de la marca. Utilicé principalmente HTML, CSS, Scss, Bootstrap,
-                JavaScript y Jquery.</li>
-              <li>Maqueté el sistema de gestión administrativo de la empresa utilizando Adobe XD y Angular.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="project" class="project">
-      <div class="container-k">
-        <h1 class="title-primary title-clr">Proyectos</h1>
-        <div class="flex-card-project">
-          <div class="card-project">
-            <figure class="card-project__figure">
-              <img src="./assets/images/intelica-portada.jpg">
-            </figure>
-            <div class="card-project__info">
-              <p class="card-project__subtitle">Website</p>
-              <h3 class="card-project__title">Intelica</h3>
-              <p class="card-project__description">Intelica es una empresa global especializada en soluciones,
-                consultoría y analítica de datos para instituciones financieras, específicamente para emisores y
-                adquirentes de pagos con tarjeta.</p>
-              <div class="card-project__skill">
-                <div class="card-project__skill-item">Desarrollo de Interfaz</div>
-                <div class="card-project__skill-item">Responsive</div>
-                <div class="card-project__skill-item">Bootstrap</div>
-              </div>
-              <a href="https://www.intelica.com" target="_black" class="btn-k btn-k--outline btn-k--small">Ver Proyecto
-                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="">
-                  <path
-                    d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h280v80H200v560h560v-280h80v280q0 33-23.5 56.5T760-120H200Zm188-212-56-56 372-372H560v-80h280v280h-80v-144L388-332Z" />
-                </svg>
-              </a>
-            </div>
-          </div>
-          <div class="card-project">
-            <figure class="card-project__figure">
-              <img src="./assets/images/smartbrands-portada.jpg">
-            </figure>
-            <div class="card-project__info">
-              <p class="card-project__subtitle">Website</p>
-              <h3 class="card-project__title">SmartBrands</h3>
-              <p class="card-project__description">SmartBrands es una agencia de publicidad, transformación digital y
-                growth marketing en Perú </p>
-              <div class="card-project__skill">
-                <div class="card-project__skill-item">Desarrollo de Interfaz</div>
-                <div class="card-project__skill-item">Responsive</div>
-                <div class="card-project__skill-item">Bootstrap</div>
-              </div>
-              <a href="https://smartbrands.com.pe/" target="_black" class="btn-k btn-k--outline btn-k--small">Ver
-                Proyecto
-                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="">
-                  <path
-                    d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h280v80H200v560h560v-280h80v280q0 33-23.5 56.5T760-120H200Zm188-212-56-56 372-372H560v-80h280v280h-80v-144L388-332Z" />
-                </svg>
-              </a>
-            </div>
-          </div>
-          <div class="card-project">
-            <figure class="card-project__figure">
-              <img src="./assets/images/biolink-portada.jpg">
-            </figure>
-            <div class="card-project__info">
-              <p class="card-project__subtitle">Website</p>
-              <h3 class="card-project__title">Biolink</h3>
-              <p class="card-project__description">Herramienta digital que permite crear una página web sencilla y
-                personalizable para agrupar múltiples enlaces en un solo lugar. Se utiliza principalmente en las
-                biografías de redes sociales (como Instagram o TikTok).</p>
-              <div class="card-project__skill">
-                <div class="card-project__skill-item">Diseño UI</div>
-                <div class="card-project__skill-item">Maquetación React</div>
-                <div class="card-project__skill-item">Responsive</div>
-                <div class="card-project__skill-item">Prototipos</div>
-              </div>
-              <a href="https://biolink.site" target="_black" class="btn-k btn-k--outline btn-k--small">Ver Proyecto
-                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="">
-                  <path
-                    d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h280v80H200v560h560v-280h80v280q0 33-23.5 56.5T760-120H200Zm188-212-56-56 372-372H560v-80h280v280h-80v-144L388-332Z" />
-                </svg>
-              </a>
-            </div>
-          </div>
-          <div class="card-project">
-            <figure class="card-project__figure">
-              <img src="./assets/images/tauret-portada.jpg">
-            </figure>
-            <div class="card-project__info">
-              <p class="card-project__subtitle">Landing</p>
-              <h3 class="card-project__title">Tauret</h3>
-              <p class="card-project__description">Landing page de promoción para una linea de Pc gamers "Tauret Ryujin"
-              </p>
-              <div class="card-project__skill">
-                <div class="card-project__skill-item">Bootstrap</div>
-                <div class="card-project__skill-item">Maquetación</div>
-                <div class="card-project__skill-item">Diseño Web</div>
-              </div>
-              <a href="https://erickcaceresm.github.io/tauret-ryujin/" target="_blank"
-                class="btn-k btn-k--outline btn-k--small">Ver proyecto
-                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
-                  fill="#1f1f1f">
-                  <path
-                    d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h280v80H200v560h560v-280h80v280q0 33-23.5 56.5T760-120H200Zm188-212-56-56 372-372H560v-80h280v280h-80v-144L388-332Z" />
-                </svg>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="contact">
-      <div class="container-k">
-        <h1 class="title-primary title-contact">Ponerse en contacto</h1>
-        <p class="text-k text-contact">Siempre abierto a conversar sobre nuevas oportunidades, desarrollo de proyectos o
-          cómo puedo aportar valor a tu visión. ¡Envíame un mensaje!</p>
-
-        <div class="contact__flex">
-          <a href="mailto:erickcaceresm@gmail.com?subject=Contact from erickcaceres website"
-            class="btn-k btn-k--secondary btn-k--small">
-            <svg xmlns="http://www.w3.org/2000/svg" height="28px" viewBox="0 -960 960 960" width="28px" fill="">
-              <path
-                d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280L160-640v400h640v-400L480-440Zm0-80 320-200H160l320 200ZM160-640v-80 480-400Z">
-              </path>
-            </svg>
-            <span>erickcaceresm@gmail.com</span>
-          </a>
-          <a href="https://www.linkedin.com/in/erick-caceres-m/" target="_blank"
-            class="btn-k btn-k--secondary btn-k--small">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path fill-rule="evenodd" clip-rule="evenodd"
-                d="M4.68293 1.5C3.97137 1.5 3.28896 1.78266 2.78581 2.28581C2.28266 2.78896 2 3.47137 2 4.18293C2 4.89448 2.28266 5.5769 2.78581 6.08004C3.28896 6.58319 3.97137 6.86585 4.68293 6.86585C5.39448 6.86585 6.0769 6.58319 6.58004 6.08004C7.08319 5.5769 7.36585 4.89448 7.36585 4.18293C7.36585 3.47137 7.08319 2.78896 6.58004 2.28581C6.0769 1.78266 5.39448 1.5 4.68293 1.5ZM3.46341 4.18293C3.46341 3.85949 3.5919 3.5493 3.8206 3.3206C4.0493 3.0919 4.35949 2.96341 4.68293 2.96341C5.00636 2.96341 5.31655 3.0919 5.54525 3.3206C5.77396 3.5493 5.90244 3.85949 5.90244 4.18293C5.90244 4.50636 5.77396 4.81655 5.54525 5.04525C5.31655 5.27396 5.00636 5.40244 4.68293 5.40244C4.35949 5.40244 4.0493 5.27396 3.8206 5.04525C3.5919 4.81655 3.46341 4.50636 3.46341 4.18293ZM2 8.08537C2 7.89131 2.07709 7.70519 2.21431 7.56797C2.35153 7.43075 2.53765 7.35366 2.73171 7.35366H6.63415C6.82821 7.35366 7.01432 7.43075 7.15154 7.56797C7.28876 7.70519 7.36585 7.89131 7.36585 8.08537V20.7683C7.36585 20.9624 7.28876 21.1485 7.15154 21.2857C7.01432 21.4229 6.82821 21.5 6.63415 21.5H2.73171C2.53765 21.5 2.35153 21.4229 2.21431 21.2857C2.07709 21.1485 2 20.9624 2 20.7683V8.08537ZM3.46341 8.81707V20.0366H5.90244V8.81707H3.46341ZM8.82927 8.08537C8.82927 7.89131 8.90636 7.70519 9.04358 7.56797C9.1808 7.43075 9.36691 7.35366 9.56098 7.35366H13.4634C13.6575 7.35366 13.8436 7.43075 13.9808 7.56797C14.118 7.70519 14.1951 7.89131 14.1951 8.08537V8.50878L14.6195 8.32634C15.3512 8.01364 16.1275 7.81775 16.92 7.74585C19.6273 7.5 22 9.62683 22 12.3585V20.7683C22 20.9624 21.9229 21.1485 21.7857 21.2857C21.6485 21.4229 21.4624 21.5 21.2683 21.5H17.3659C17.1718 21.5 16.9857 21.4229 16.8485 21.2857C16.7112 21.1485 16.6341 20.9624 16.6341 20.7683V13.939C16.6341 13.6156 16.5057 13.3054 16.277 13.0767C16.0483 12.848 15.7381 12.7195 15.4146 12.7195C15.0912 12.7195 14.781 12.848 14.5523 13.0767C14.3236 13.3054 14.1951 13.6156 14.1951 13.939V20.7683C14.1951 20.9624 14.118 21.1485 13.9808 21.2857C13.8436 21.4229 13.6575 21.5 13.4634 21.5H9.56098C9.36691 21.5 9.1808 21.4229 9.04358 21.2857C8.90636 21.1485 8.82927 20.9624 8.82927 20.7683V8.08537ZM10.2927 8.81707V20.0366H12.7317V13.939C12.7317 13.2275 13.0144 12.5451 13.5175 12.0419C14.0207 11.5388 14.7031 11.2561 15.4146 11.2561C16.1262 11.2561 16.8086 11.5388 17.3118 12.0419C17.8149 12.5451 18.0976 13.2275 18.0976 13.939V20.0366H20.5366V12.3585C20.5366 10.501 18.9161 9.03366 17.0537 9.20341C16.4138 9.26163 15.7871 9.41964 15.1961 9.67171L13.7522 10.2912C13.6408 10.3391 13.5193 10.3585 13.3986 10.3477C13.2779 10.337 13.1617 10.2964 13.0605 10.2297C12.9593 10.163 12.8763 10.0721 12.8189 9.96536C12.7615 9.8586 12.7316 9.73926 12.7317 9.61805V8.81707H10.2927Z"
-                fill="" />
-            </svg>
-            <span>linkedin.com/in/erick-caceres-m</span>
-          </a>
-          <a href="tel:+51982287199" class="btn-k btn-k--secondary btn-k--small">
-            <svg xmlns="http://www.w3.org/2000/svg" height="28px" viewBox="0 -960 960 960" width="28px" fill="#1f1f1f">
-              <path
-                d="M280-40q-33 0-56.5-23.5T200-120v-720q0-33 23.5-56.5T280-920h400q33 0 56.5 23.5T760-840v124q18 7 29 22t11 34v80q0 19-11 34t-29 22v404q0 33-23.5 56.5T680-40H280Zm0-80h400v-720H280v720Zm0 0v-720 720Zm228.5-611.5Q520-743 520-760t-11.5-28.5Q497-800 480-800t-28.5 11.5Q440-777 440-760t11.5 28.5Q463-720 480-720t28.5-11.5Z" />
-            </svg>
-            <span>+51 982287199</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <footer class="footer">
-      <div class="footer-credit">
-        <h3>© 2026 Diseñado y construido por Erick Caceres</h3>
-      </div>
-    </footer>
-  </div>
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer-credit">© 2026 Diseñado y construido por Erick Caceres</p>
+      <a class="footer__top" href="#">Volver arriba<svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg></a>
+    </div>
+  </footer>
 
   <script src="./assets/js/script.js"></script>
 </body>

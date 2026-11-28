@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Caso de estudio de diseño UI: Tribune, red social latinoamericana para debatir noticias y temas de actualidad. 53 pantallas móviles diseñadas en Figma con su design system.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon-ec.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <title>Tribune · Caso de estudio de diseño UI | Erick Caceres</title>
+  <link rel="canonical" href="https://erickcaceresm.github.io/proyectos/tribune.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Tribune · Caso de estudio de diseño UI">
+  <meta property="og:description" content="Caso de estudio de diseño UI: Tribune, red social latinoamericana para debatir noticias y temas de actualidad. 53 pantallas móviles diseñadas en Figma con su design system.">
+  <meta property="og:url" content="https://erickcaceresm.github.io/proyectos/tribune.html">
+  <meta property="og:image" content="https://erickcaceresm.github.io/assets/images/tribune/tribune-portada.webp">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body>
+  <header class="header-k">
+    <nav class="nav-k">
+      <a class="logo" href="../index.html" aria-label="Erick Caceres, ir al inicio"><img class="logo__img" src="../assets/images/logo-ec.svg" width="53" height="32" alt=""></a>
+      <ul class="nav-k__menu">
+        <li><a class="nav-k__menu-item" href="../index.html#proyectos">Proyectos</a></li>
+        <li><a class="nav-k__menu-item" href="../index.html#que-hago">Qué hago</a></li>
+        <li><a class="nav-k__menu-item" href="../index.html#perfil">Perfil</a></li>
+        <li><a class="nav-k__menu-item" href="../experiencia.html">Experiencia</a></li>
+        <li><a class="nav-k__menu-item" href="#contacto">Contacto</a></li>
+        <li><a href="../cv-erick-caceres.pdf" target="_blank" class="btn-k btn-k--secondary btn-k--small">Ver CV</a></li>
+      </ul>
+      <div class="nav-k__actions">
+        <button class="nav__toggler" aria-label="Abrir menú">
+          <span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- PORTADA -->
+    <section class="case-hero">
+      <div class="case-hero__inner">
+        <a class="case-hero__back" href="../index.html#proyectos">
+          <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+          </svg>
+          Proyectos
+        </a>
+        <span class="eyebrow"><b>Caso de estudio</b> · Diseño UI</span>
+        <h1 class="case-hero__title">Tribune</h1>
+        <p class="case-hero__lead">Una red social donde las comunidades de Latinoamérica se reúnen para debatir noticias y
+          temas de actualidad: del onboarding a las publicaciones, el perfil y la configuración, diseñada en Figma.</p>
+
+        <dl class="case-facts">
+          <div>
+            <dt>Plataforma</dt>
+            <dd>App móvil</dd>
+          </div>
+          <div>
+            <dt>Rol</dt>
+            <dd>Diseñador UI</dd>
+          </div>
+          <div>
+            <dt>Alcance</dt>
+            <dd>53 pantallas</dd>
+          </div>
+          <div>
+            <dt>Herramienta</dt>
+            <dd>Figma</dd>
+          </div>
+        </dl>
+
+        <figure class="case-hero__shot case-hero__cover">
+          <img src="../assets/images/tribune/tribune-portada.webp" width="1600" height="900"
+            alt="Tres pantallas de la app Tribune: bienvenida, perfil de usuario y notificaciones">
+        </figure>
+      </div>
+    </section>
+
+    <!-- 01 CONTEXTO + ROL -->
+    <section class="section section-light">
+      <div class="section-container">
+        <div class="case-block">
+          <div>
+            <span class="eyebrow"><b>01</b> · Contexto</span>
+            <h2 class="title-primary">El reto</h2>
+          </div>
+          <div class="case-block__body">
+            <p>Tribune es una plataforma donde las comunidades se reúnen para debatir diversos temas, desde los actuales
+              hasta los futuros. Puedes seguir a tus creadores preferidos, conectarte con ellos y con otras personas
+              afines, o crear tu propia base de seguidores para compartir ideas. Es exclusiva para Latinoamérica.</p>
+            <p>El reto era diseñar una app que hiciera fácil <strong>informarse, opinar y debatir</strong> desde el
+              celular: encontrar las noticias que son tendencia, publicar en distintos formatos (texto, imagen,
+              encuesta o hilo) y conversar con otras personas, sin que la cantidad de contenido se vuelva abrumadora.</p>
+          </div>
+        </div>
+
+        <div class="case-columns">
+          <div class="case-list">
+            <h3 class="case-list__title">Lo que hice</h3>
+            <ul>
+              <li>Definí la arquitectura y los flujos principales: onboarding, registro, publicación, perfil y
+                configuración.</li>
+              <li>Diseñé las 53 pantallas de la app, incluidos sus estados (error, éxito y confirmación).</li>
+              <li>Armé el design system: paleta de color y componentes reutilizables como publicaciones, comentarios,
+                encuestas, tarjetas de usuario y formularios.</li>
+            </ul>
+          </div>
+          <div class="case-list">
+            <h3 class="case-list__title">Con quién</h3>
+            <ul>
+              <li><span class="todo">[Ej: fundadores o product owner: definieron el alcance y validaron las
+                  propuestas]</span></li>
+              <li><span class="todo">[Ej: equipo de desarrollo móvil: implementó la app]</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 PROCESO -->
+    <section class="section section-dark">
+      <div class="section-container">
+        <div class="case-block">
+          <div>
+            <span class="eyebrow"><b>02</b> · Proceso</span>
+            <h2 class="title-primary">Cómo lo abordé</h2>
+          </div>
+          <div class="case-block__body">
+            <p>Partí de los recorridos más frecuentes en una red social (entrar, leer, publicar y conversar) y los fui
+              cerrando uno a uno, con todos sus estados, antes de pasar al siguiente.</p>
+          </div>
+        </div>
+
+        <ol class="steps">
+          <li>
+            <span class="steps__num">01</span>
+            <h3 class="steps__title">Referencias</h3>
+            <p class="steps__text">Análisis de redes sociales y apps de noticias para identificar patrones de lectura,
+              publicación e interacción que las personas ya conocen.</p>
+          </li>
+          <li>
+            <span class="steps__num">02</span>
+            <h3 class="steps__title">Arquitectura y flujos</h3>
+            <p class="steps__text">Navegación inferior con cuatro secciones (Inicio, Buscar, Notificaciones y Perfil) y
+              flujos completos de registro, recuperación de contraseña y verificación en dos pasos.</p>
+          </li>
+          <li>
+            <span class="steps__num">03</span>
+            <h3 class="steps__title">Design system</h3>
+            <p class="steps__text">Paleta, tipografía y componentes base antes de las pantallas, para mantener la
+              consistencia en las 53 vistas.</p>
+          </li>
+          <li>
+            <span class="steps__num">04</span>
+            <h3 class="steps__title">Diseño UI</h3>
+            <p class="steps__text">Pantallas en alta fidelidad con contenido realista, incluidos los estados de error,
+              éxito, confirmación y las acciones destructivas.</p>
+          </li>
+          <li>
+            <span class="steps__num">05</span>
+            <h3 class="steps__title">Formatos de publicación</h3>
+            <p class="steps__text">Texto, imagen (con recorte), encuesta e hilo, cada uno con su propio flujo de
+              creación, opciones y descarte.</p>
+          </li>
+          <li>
+            <span class="steps__num">06</span>
+            <h3 class="steps__title">Seguridad y privacidad</h3>
+            <p class="steps__text">Cambio de contraseña, sesiones activas, autenticación en dos pasos, bloqueo de
+              usuarios, verificación y eliminación de cuenta.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 03 DESIGN SYSTEM -->
+    <section class="section section-light">
+      <div class="section-container">
+        <div class="case-block">
+          <div>
+            <span class="eyebrow"><b>03</b> · Sistema de diseño</span>
+            <h2 class="title-primary">Una base consistente</h2>
+          </div>
+          <div class="case-block__body">
+            <p>Un rojo intenso como color de marca y de acción, una escala de grises para la jerarquía del contenido y
+              dos azules alternativos para títulos y estados informativos. Los componentes se reutilizan en todas las
+              pantallas: publicaciones, comentarios, encuestas, tarjetas de usuario, botones y formularios.</p>
+          </div>
+        </div>
+
+        <div class="case-ds">
+          <div>
+            <h3 class="case-ds__title">Color</h3>
+            <div class="swatches">
+              <div class="swatch">
+                <div class="swatch__color" style="--swatch: #E81F1F"></div>
+                <div class="swatch__info"><span class="swatch__name">Primario</span><span class="swatch__hex">#E81F1F</span></div>
+              </div>
+              <div class="swatch">
+                <div class="swatch__color" style="--swatch: #CA2121"></div>
+                <div class="swatch__info"><span class="swatch__name">Primario alterno</span><span class="swatch__hex">#CA2121</span></div>
+              </div>
+              <div class="swatch">
+                <div class="swatch__color" style="--swatch: #454545"></div>
+                <div class="swatch__info"><span class="swatch__name">Negro</span><span class="swatch__hex">#454545</span></div>
+              </div>
+              <div class="swatch">
+                <div class="swatch__color" style="--swatch: #565656"></div>
+                <div class="swatch__info"><span class="swatch__name">Negro 2</span><span class="swatch__hex">#565656</span></div>
+              </div>
+              <div class="swatch">
+                <div class="swatch__color" style="--swatch: #7E8493"></div>
+                <div class="swatch__info"><span class="swatch__name">Gris 1</span><span class="swatch__hex">#7E8493</span></div>
+              </div>
+              <div class="swatch">
+                <div class="swatch__color" style="--swatch: #ABABAB"></div>
+                <div class="swatch__info"><span class="swatch__name">Gris 2</span><span class="swatch__hex">#ABABAB</span></div>
+              </div>
+              <div class="swatch">
+                <div class="swatch__color" style="--swatch: #E3E3E3"></div>
+                <div class="swatch__info"><span class="swatch__name">Gris 3</span><span class="swatch__hex">#E3E3E3</span></div>
+              </div>
+              <div class="swatch">
+                <div class="swatch__color" style="--swatch: #F7F7F7"></div>
+                <div class="swatch__info"><span class="swatch__name">Blanco 2</span><span class="swatch__hex">#F7F7F7</span></div>
+              </div>
+              <div class="swatch">
+                <div class="swatch__color" style="--swatch: #1A3B84"></div>
+                <div class="swatch__info"><span class="swatch__name">Azul</span><span class="swatch__hex">#1A3B84</span></div>
+              </div>
+              <div class="swatch">
+                <div class="swatch__color" style="--swatch: #1492E6"></div>
+                <div class="swatch__info"><span class="swatch__name">Azul alterno</span><span class="swatch__hex">#1492E6</span></div>
+              </div>
+            </div>
+
+            <h3 class="case-ds__title" style="margin-top: 2.5rem">Tipografía</h3>
+            <ul class="type-scale">
+              <li><span class="type-scale__sample" style="font-size: 1.5rem">Aa Título de pantalla</span><span
+                  class="type-scale__meta"><span class="todo">[Roboto]</span> · 24px</span></li>
+              <li><span class="type-scale__sample" style="font-size: 1.125rem">Aa Título de noticia</span><span
+                  class="type-scale__meta"><span class="todo">[Roboto]</span> · 18px</span></li>
+              <li><span class="type-scale__sample" style="font-size: 0.875rem; font-weight: 400">Aa Texto de
+                  publicación</span><span class="type-scale__meta"><span class="todo">[Roboto]</span> · 14px</span>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="case-ds__title">Componentes en uso</h3>
+            <figure class="case-ds__shot">
+              <img class="case-screen" src="../assets/images/tribune/login.webp" width="360" height="640"
+                alt="Pantalla de inicio de sesión de Tribune con campos de formulario y botones primario y secundario"
+                loading="lazy">
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 DISEÑO FINAL -->
+    <section class="section section-dark">
+      <div class="section-container">
+        <div class="case-block">
+          <div>
+            <span class="eyebrow"><b>04</b> · Diseño final</span>
+            <h2 class="title-primary">Las pantallas</h2>
+          </div>
+          <div class="case-block__body">
+            <p>Una selección de las 53 pantallas, ordenadas según el recorrido de una persona en la app: entra, se
+              informa, participa y se conecta con otros.</p>
+          </div>
+        </div>
+
+        <h3 class="case-ds__title">Entrar e informarse</h3>
+        <div class="case-gallery case-gallery--mobile">
+          <figure>
+            <img class="case-screen" src="../assets/images/tribune/onboarding.webp" width="360" height="640" alt="Pantalla de bienvenida de Tribune" loading="lazy">
+            <figcaption><b>Bienvenida.</b> Tres pasos que presentan la app.</figcaption>
+          </figure>
+          <figure>
+            <img class="case-screen" src="../assets/images/tribune/tendencias.webp" width="360" height="640" alt="Buscador de Tribune con tendencias y noticias" loading="lazy">
+            <figcaption><b>Tendencias.</b> Lo más comentado y las noticias del momento.</figcaption>
+          </figure>
+          <figure>
+            <img class="case-screen" src="../assets/images/tribune/noticia.webp" width="360" height="640" alt="Detalle de una noticia en Tribune" loading="lazy">
+            <figcaption><b>Noticia.</b> Lectura con la fuente y la fecha visibles.</figcaption>
+          </figure>
+          <figure>
+            <img class="case-screen" src="../assets/images/tribune/notificaciones.webp" width="360" height="640" alt="Lista de notificaciones en Tribune" loading="lazy">
+            <figcaption><b>Notificaciones.</b> La actividad de las personas que sigues.</figcaption>
+          </figure>
+        </div>
+
+        <h3 class="case-ds__title" style="margin-top: 3rem">Participar y conectar</h3>
+        <div class="case-gallery case-gallery--mobile">
+          <figure>
+            <img class="case-screen" src="../assets/images/tribune/encuesta.webp" width="360" height="640" alt="Creación de una publicación tipo encuesta en Tribune" loading="lazy">
+            <figcaption><b>Encuesta.</b> Uno de los cuatro formatos de publicación.</figcaption>
+          </figure>
+          <figure>
+            <img class="case-screen" src="../assets/images/tribune/perfil.webp" width="360" height="640" alt="Perfil de usuario en Tribune" loading="lazy">
+            <figcaption><b>Perfil.</b> Cronología, seguidos y seguidores.</figcaption>
+          </figure>
+          <figure>
+            <img class="case-screen" src="../assets/images/tribune/mensajes.webp" width="360" height="640" alt="Bandeja de mensajes de Tribune" loading="lazy">
+            <figcaption><b>Mensajes.</b> Contactos en línea y conversaciones.</figcaption>
+          </figure>
+          <figure>
+            <img class="case-screen" src="../assets/images/tribune/login.webp" width="360" height="640" alt="Inicio de sesión en Tribune" loading="lazy">
+            <figcaption><b>Inicio de sesión.</b> Con acceso directo para crear una cuenta.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 RESULTADOS -->
+    <section class="section section-light">
+      <div class="section-container">
+        <div class="case-block">
+          <div>
+            <span class="eyebrow"><b>05</b> · Resultados</span>
+            <h2 class="title-primary">Qué se logró</h2>
+          </div>
+          <div class="case-block__body">
+            <p>Un diseño completo y listo para desarrollo: todos los flujos principales resueltos, con sus estados, y
+              un sistema de componentes que permite sumar nuevas pantallas sin perder consistencia.</p>
+          </div>
+        </div>
+
+        <dl class="case-stats">
+          <div>
+            <dt>53</dt>
+            <dd>pantallas diseñadas, con sus estados de error, éxito y confirmación</dd>
+          </div>
+          <div>
+            <dt>4</dt>
+            <dd>formatos de publicación: texto, imagen, encuesta e hilo</dd>
+          </div>
+          <div>
+            <dt>10</dt>
+            <dd>colores en el design system, con componentes reutilizables en toda la app</dd>
+          </div>
+        </dl>
+
+        <div class="case-columns" style="margin-top: 3.5rem">
+          <div class="case-list">
+            <h3 class="case-list__title">Aprendizajes</h3>
+            <ul>
+              <li><span class="todo">[Qué aprendiste del proyecto. Ej: definir el design system antes de las pantallas
+                  aceleró el diseño de las 53 vistas.]</span></li>
+              <li><span class="todo">[Qué harías distinto hoy. Ej: validar los flujos con usuarios antes de pasar a
+                  alta fidelidad.]</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="contact">
+      <div class="section-container">
+        <div class="contact__card">
+          <div class="contact__intro">
+            <span class="eyebrow"><b>Disponible</b> · Freelance y full-time</span>
+            <h2 class="title-primary title-contact">Construyamos tu próximo mundo digital</h2>
+            <p class="text-k text-contact">Escríbeme si tienes una interfaz por diseñar, un sitio por construir o una idea que quieras llevar a pantalla.</p>
+          </div>
+          <div class="contact__flex">
+            <a href="https://www.linkedin.com/in/erick-caceres-m/" target="_blank" rel="noopener" class="link-k">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg>
+              <span>linkedin.com/in/erick-caceres-m</span>
+            </a>
+            <a href="mailto:erickcaceresm@gmail.com?subject=Contact from erickcaceres website" class="link-k">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>
+              <span>erickcaceresm@gmail.com</span>
+            </a>
+            <a href="https://wa.me/51982287199" target="_blank" rel="noopener" class="link-k" aria-label="Escríbeme por WhatsApp al +51 982287199">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" /><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" /></svg>
+              <span>+51 982287199</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer-credit">© 2026 Diseñado y construido por Erick Caceres</p>
+      <a class="footer__top" href="#">Volver arriba<svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg></a>
+    </div>
+  </footer>
+
+  <script src="../assets/js/script.js"></script>
+</body>
+
+</html>

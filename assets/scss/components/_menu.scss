@@ -1,28 +1,39 @@
+@use '../abstracts' as *;
 
 .nav-k{
   align-items: center;
   display: flex;
   justify-content: space-between;
   margin: auto;
-  max-width: 1200px;
+  max-width: 1280px;
   width: 100%;
 
   &__menu{
     align-items: center;
     display: flex;
-    gap: 40px;
-    margin: 0;
+    gap: 28px;
+    margin: 0 0 0 auto; // empuja el menú a la derecha, junto a .nav-k__actions
     padding: 0;
 
+    @include mq(xl) {
+      gap: 40px;
+    }
+
     &-item{
-      color: var(--gray-two);
-      font-size: 16px;
-      font-family: "Otomanopee One Regular", sans-serif;
+      color: var(--color-gray-200);
+      font-size: var(--fs-base);
+      font-family: var(--font-base);
+      font-weight: 500;
     }
   }
 
+  // Página actual (ej. experiencia.html)
+  &__menu-item[aria-current="page"]{
+    color: var(--color-primary-alt);
+  }
+
   &__menu-item:hover{
-  color: var(--clr-primary-alt);
+  color: var(--color-primary-alt);
 }
 }
 
@@ -34,13 +45,15 @@
   cursor: pointer;
   height: 39px;
   display: none;
+  position: relative; // queda sobre el panel del menú abierto
+  z-index: 1;
 }
 .nav__toggler span,
 .nav__toggler span:before,
 .nav__toggler span:after {
   // width: 28px;
   height: 2px;
-  background-color: var(--clr-primary);
+  background-color: var(--color-primary);
   display: block;
   transition: .3s;
 }
@@ -78,4 +91,50 @@
   transform: translateY(2px) rotate(-45deg);
   width: 32px;
 }
-/* nav__toggler css start */
+
+// Menú móvil y tablet: panel lateral con botón hamburguesa
+@include mq-down(lg) {
+  .nav__toggler {
+    display: block;
+  }
+
+  .nav-k__menu {
+    align-items: center;
+    background-color: var(--color-surface-300);
+    border-left: 1px solid var(--color-line);
+    flex-direction: column;
+    gap: 28px;
+    height: 100vh;
+    height: 100dvh;
+    justify-content: center;
+    margin: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    transform: translateX(100%);
+    transition: transform 0.3s, visibility 0.3s;
+    visibility: hidden; // cerrado: sus links no reciben foco con Tab
+    width: min(75vw, 400px);
+
+    &.open {
+      box-shadow: -10px 0 30px -15px rgba(0, 0, 0, 0.7);
+      transform: translateX(0);
+      visibility: visible;
+    }
+  }
+
+  .nav-k__menu-item {
+    font-size: var(--fs-md);
+    padding: 12px 24px;
+  }
+
+  body.blur {
+    overflow-y: hidden;
+  }
+
+  body.blur main > *,
+  body.blur .footer {
+    filter: blur(5px);
+    pointer-events: none;
+  }
+}

@@ -1,0 +1,47 @@
+@use '../abstracts' as *;
+
+// Link con ícono (contacto): texto plano con subrayado animado en hover
+.link-k {
+  align-items: center;
+  color: var(--color-gray-200);
+  display: inline-flex;
+  font-size: var(--fs-base);
+  gap: 10px;
+  width: fit-content;
+
+  svg {
+    flex-shrink: 0;
+    height: 24px;
+    width: 24px;
+  }
+
+  span {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0% 1px;
+    height: 22px;
+    line-height: 24px;
+    padding-bottom: 2px;
+    transition: background-size 0.3s ease, color 0.3s ease;
+  }
+
+  // Móvil: el texto largo (URL de LinkedIn) puede bajar de línea
+  @include mq-down(sm) {
+    font-size: var(--fs-base);
+
+    span {
+      height: auto;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--color-primary);
+
+    span {
+      background-size: 100% 1px;
+    }
+  }
+}

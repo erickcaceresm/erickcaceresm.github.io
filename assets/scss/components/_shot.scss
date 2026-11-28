@@ -1,0 +1,90 @@
+// Captura del proyecto con barra de ventana (portado de Portfolio v1, sección misiones)
+.shot {
+  position: relative;
+  margin: 0;
+  border: 1px solid var(--color-line);
+  background: var(--color-surface-200);
+  // Sombra neutra (antes con brillo azul y anillo rojo)
+  box-shadow: var(--shot-shadow);
+
+  // Esquinas tipo "visor": neutras, se colorean al pasar por el proyecto
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    border: 2px solid var(--color-gray-100);
+    z-index: 1;
+    pointer-events: none;
+    transition: border-color 0.3s ease;
+  }
+
+  .card-project:hover &::before,
+  .card-project:hover &::after {
+    border-color: var(--color-primary-alt);
+  }
+
+  &::before {
+    top: -7px;
+    left: -7px;
+    border-right: 0;
+    border-bottom: 0;
+  }
+
+  &::after {
+    bottom: -7px;
+    right: -7px;
+    border-left: 0;
+    border-top: 0;
+  }
+
+  &__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.55rem 0.8rem;
+    border-bottom: 1px solid var(--color-line);
+    font-family: var(--font-base);
+    font-weight: 500;
+    font-size: var(--fs-xs);
+    letter-spacing: 0.12em;
+    color: var(--color-gray-100);
+
+    i {
+      width: 8px;
+      height: 8px;
+      background: var(--color-line);
+
+      &:first-child {
+        background: var(--color-gray-100);
+      }
+    }
+
+    span {
+      margin-left: 0.6rem;
+    }
+  }
+
+  // Flecha ↗ al final de la barra, como un enlace en la barra del navegador
+  &__arrow {
+    fill: none; // el reset aplica fill: currentColor a todos los svg
+    height: 14px;
+    margin-left: auto;
+    transition: color 0.3s ease, transform 0.3s ease;
+    width: 14px;
+  }
+
+  .card-project:hover &__arrow {
+    color: var(--color-primary-alt);
+    transform: translate(2px, -2px);
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: top;
+  }
+}

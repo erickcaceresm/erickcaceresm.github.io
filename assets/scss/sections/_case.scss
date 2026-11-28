@@ -1,0 +1,457 @@
+@use '../abstracts' as *;
+
+// Caso de estudio (proyectos/*.html)
+// Usa .section + .section-light / .section-dark para la alternancia, igual que el home.
+
+// Texto pendiente de completar (borrar la clase al reemplazarlo)
+.todo {
+  background: rgba(245, 52, 63, 0.1);
+  color: inherit;
+  outline: 1px dashed rgba(245, 52, 63, 0.5);
+  padding: 0 0.2em;
+}
+
+// ---------- Portada ----------
+.case-hero {
+  background: var(--color-surface-100);
+  padding: 64px var(--gutter) 64px; // 64px superiores = alto del header
+
+  @include mq(lg) {
+    padding-top: 80px;
+    padding-bottom: 96px;
+  }
+
+  &__inner {
+    margin: auto;
+    max-width: 1280px;
+    padding-top: 2.5rem;
+
+    @include mq(md) {
+      padding-top: 4.5rem;
+    }
+  }
+
+  &__back {
+    @include caption(var(--fs-xs));
+    align-items: center;
+    display: inline-flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    transition: color 0.3s ease;
+
+    svg {
+      fill: none;
+      height: 16px;
+      width: 16px;
+    }
+
+    &:hover {
+      color: var(--color-primary-alt);
+    }
+  }
+
+  &__title {
+    color: var(--color-gray-300);
+    font-family: var(--font-oto);
+    font-size: var(--fs-display);
+    line-height: 1.08;
+    margin-bottom: 1rem;
+  }
+
+  &__lead {
+    color: var(--color-gray-200);
+    font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
+    line-height: 1.55;
+    max-width: 42rem;
+  }
+
+  &__shot {
+    margin-top: 3rem;
+
+    @include mq(lg) {
+      margin-top: 4rem;
+    }
+  }
+}
+
+// Ficha del proyecto (rol, periodo, equipo...)
+.case-facts {
+  border-top: 1px solid var(--color-line);
+  display: grid;
+  gap: 1.25rem 2rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 2.5rem 0 0;
+  padding-top: 2rem;
+
+  @include mq(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include mq(lg) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  dt {
+    @include caption(var(--fs-xs));
+  }
+
+  dd {
+    color: var(--color-gray-300);
+    font-weight: 500;
+    font-size: var(--fs-sm);
+    line-height: 1.4;
+    margin: 0.4rem 0 0;
+
+    a {
+      color: var(--color-primary-alt);
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+// ---------- Bloque editorial: título a la izquierda, texto a la derecha ----------
+.case-block {
+  display: grid;
+  gap: 1rem 4rem;
+
+  @include mq(lg) {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
+
+  .title-primary {
+    margin-bottom: 0;
+  }
+
+  &__body {
+    display: grid;
+    gap: 1.25rem;
+
+    p {
+      color: var(--color-gray-200);
+      line-height: 1.7;
+      max-width: 44rem;
+    }
+  }
+
+  & + * {
+    margin-top: 3rem;
+
+    @include mq(lg) {
+      margin-top: 4rem;
+    }
+  }
+}
+
+// ---------- Listas (mi rol / equipo, decisiones) ----------
+.case-columns {
+  display: grid;
+  gap: 2.5rem;
+
+  @include mq(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem 4rem;
+  }
+}
+
+.case-list {
+  &__title {
+    color: var(--color-gray-300);
+    font-family: var(--font-oto);
+    font-size: var(--fs-md);
+    margin-bottom: 1.25rem;
+  }
+
+  ul {
+    display: grid;
+    gap: 0.9rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    color: var(--color-gray-200);
+    line-height: 1.6;
+    padding-left: 1.5rem;
+    position: relative;
+
+    // Rombo, mismo lenguaje que los nodos de la línea de tiempo
+    &::before {
+      border: 2px solid var(--color-primary);
+      content: "";
+      height: 7px;
+      left: 0;
+      position: absolute;
+      top: 0.55em;
+      transform: rotate(45deg);
+      width: 7px;
+    }
+  }
+}
+
+// ---------- Proceso: pasos numerados ----------
+.steps {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+
+  @include mq(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include mq(lg) {
+    gap: 1.5rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  li {
+    background: var(--color-surface-200);
+    border: 1px solid var(--color-line);
+    display: grid;
+    gap: 0.6rem;
+    padding: 1.5rem 1.25rem;
+
+    @include mq(md) {
+      padding: 1.75rem;
+    }
+  }
+
+  &__num {
+    color: var(--color-primary-alt);
+    font-family: var(--font-base);
+    font-weight: 700;
+    font-size: var(--fs-sm);
+    letter-spacing: 0.1em;
+  }
+
+  &__title {
+    color: var(--color-gray-300);
+    font-family: var(--font-oto);
+    font-size: var(--fs-md);
+    line-height: 1.3;
+  }
+
+  &__text {
+    color: var(--color-gray-200);
+    font-size: var(--fs-base);
+    line-height: 1.6;
+  }
+
+  // Lo que se revisó a mano (IA en el proceso)
+  &__check {
+    border-top: 1px solid var(--color-line);
+    font-size: var(--fs-sm);
+    margin-top: 0.4rem;
+    padding-top: 0.75rem;
+
+    b {
+      color: var(--color-gray-300);
+      font-weight: 600;
+    }
+  }
+}
+
+// ---------- Imágenes pendientes ----------
+.placeholder {
+  align-content: center;
+  aspect-ratio: var(--ratio, 16 / 10);
+  background: repeating-linear-gradient(45deg, transparent 0 10px, rgba(127, 127, 127, 0.07) 10px 11px);
+  border: 1px dashed var(--color-gray-100);
+  color: var(--color-gray-100);
+  display: grid;
+  font-size: var(--fs-sm);
+  gap: 0.25rem;
+  justify-items: center;
+  line-height: 1.4;
+  padding: 1rem;
+  text-align: center;
+
+  strong {
+    @include caption(var(--fs-xs));
+    color: inherit;
+  }
+}
+
+// Galerías: wireframes, pantallas, comparación Figma vs código
+.case-gallery {
+  display: grid;
+  gap: 2rem 1.5rem;
+
+  @include mq(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  figcaption {
+    color: var(--color-gray-100);
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+    margin-top: 0.75rem;
+
+    b {
+      color: var(--color-gray-300);
+      font-weight: 600;
+    }
+  }
+
+  // Pantallas móviles: 2 columnas en móvil, 4 desde tablet
+  &--mobile {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+
+    @include mq(md) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .placeholder {
+      --ratio: 9 / 19;
+    }
+  }
+
+  & + & {
+    margin-top: 2rem;
+  }
+}
+
+// ---------- Design system ----------
+.case-ds {
+  display: grid;
+  gap: 3rem;
+
+  @include mq(lg) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4rem;
+  }
+
+  &__title {
+    @include caption(var(--fs-xs));
+    margin-bottom: 1.25rem;
+  }
+}
+
+.swatches {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+}
+
+.swatch {
+  border: 1px solid var(--color-line);
+
+  &__color {
+    aspect-ratio: 4 / 3;
+    // Sin color definido: muestra la trama de "pendiente"
+    background: var(--swatch, repeating-linear-gradient(45deg, transparent 0 8px, rgba(127, 127, 127, 0.12) 8px 9px));
+  }
+
+  &__info {
+    display: grid;
+    gap: 0.15rem;
+    padding: 0.6rem 0.75rem;
+  }
+
+  &__name {
+    color: var(--color-gray-300);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+  }
+
+  &__hex {
+    @include caption(var(--fs-xs));
+  }
+}
+
+.type-scale {
+  display: grid;
+  margin: 0;
+  padding: 0;
+
+  li {
+    align-items: baseline;
+    border-bottom: 1px solid var(--color-line);
+    display: flex;
+    gap: 1.5rem;
+    justify-content: space-between;
+    padding-block: 0.9rem;
+  }
+
+  &__sample {
+    color: var(--color-gray-300);
+    font-weight: 600;
+    line-height: 1.1;
+  }
+
+  &__meta {
+    @include caption(var(--fs-xs));
+    flex-shrink: 0;
+    text-align: right;
+  }
+}
+
+// ---------- Resultados ----------
+.case-stats {
+  border-top: 1px solid var(--color-line);
+  display: grid;
+  gap: 2rem;
+  margin: 0;
+  padding-top: 2.5rem;
+
+  @include mq(md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  div {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  dt {
+    color: var(--color-primary-alt);
+    font-family: var(--font-oto);
+    font-size: clamp(2.25rem, 1.75rem + 2vw, 3.25rem);
+    line-height: 1;
+  }
+
+  dd {
+    color: var(--color-gray-200);
+    line-height: 1.5;
+    margin: 0;
+  }
+}
+
+// ---------- Capturas reales (apps móviles) ----------
+// Portada compuesta (ej. tres teléfonos sobre fondo)
+.case-hero__cover {
+  img {
+    display: block;
+    height: auto;
+    width: 100%;
+  }
+}
+
+// Pantalla de celular: 9:16, recortada desde arriba, con borde y esquinas suaves
+.case-screen {
+  aspect-ratio: 9 / 16;
+  background: #FFFFFF;
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  box-shadow: var(--shot-shadow);
+  display: block;
+  height: auto;
+  object-fit: cover;
+  object-position: top;
+  width: 100%;
+}
+
+// Una pantalla sola dentro del design system
+.case-ds__shot {
+  margin: 0;
+  max-width: 300px;
+}

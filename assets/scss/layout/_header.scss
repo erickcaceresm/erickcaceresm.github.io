@@ -1,31 +1,38 @@
+@use '../abstracts' as *;
 
 .header-k{
   align-items: center;
   backdrop-filter: blur(10px);
-  background-color: rgb(21 27 49 / 70%);
-  border-bottom: solid 1px var(--clr-complement-four);
+  background-color: var(--color-header-bg);
+  border-bottom: solid 1px var(--color-line);
   box-sizing: border-box;
   display: flex;
   justify-content: space-between;
-  height: 80px;
-  padding: 15px 20px;
+  height: 64px;
+  padding: 0 var(--gutter);
   position: fixed;
   top: 0;
   width: 100%;
   z-index: 2;
-}
 
-.figure__logo{
-  height: 34px;
-  width: 38px;
-
-  img{
-    width: fit-content;
+  @include mq(lg) {
+    height: 80px;
   }
 }
 
-.nav-k__menu-ul{
+// Logo: imagen SVG (assets/images/logo-ec.svg): "EC" en Otomanopee One convertido a trazados.
+// Solo las letras en rojo, sin fondo, marco ni efectos. El color está dentro del archivo.
+.logo {
   align-items: center;
-  display: flex;
-  gap: 40px;
+  display: inline-flex;
+}
+
+.logo__img {
+  display: block;
+  height: 24px;
+  width: auto;
+
+  @include mq(lg) {
+    height: 24px;
+  }
 }

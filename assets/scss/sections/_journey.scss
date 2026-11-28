@@ -1,0 +1,159 @@
+@use '../abstracts' as *;
+
+// Trayectoria: línea de tiempo vertical (Portfolio v1) con filas
+// "fecha | cargo · empresa + descripción" (estructura de rubenvasquez.site/#experiencia)
+.journey {
+  &__summary {
+    @include caption(var(--fs-sm));
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin: -1rem 0 2.5rem;
+
+    strong {
+      color: var(--color-gray-300);
+      font-weight: inherit;
+    }
+  }
+}
+
+.map {
+  position: relative;
+
+  @include mq(md) {
+    padding: clamp(1.5rem, 4vw, 3rem);
+    padding-bottom: 0;
+  }
+}
+
+.route {
+  position: relative;
+  display: grid;
+  margin: 0;
+  padding: 0;
+  // Ancho del riel de la línea de tiempo (más angosto en móvil)
+  --rail: 32px;
+  padding-left: var(--rail);
+
+  @include mq(md) {
+    --rail: 60px;
+  }
+}
+
+.stop {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem 2.5rem;
+  padding: 0 0 2.5rem 0;
+
+  & + & {
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--color-line);
+  }
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+
+  // Línea vertical neutra, un tramo por puesto: va de su nodo al siguiente,
+  // así termina exactamente en el último nodo en cualquier ancho de pantalla
+  &:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: calc(var(--rail) * -1 + 5px);
+    top: 0.3rem;
+    bottom: calc(-2.6rem - 6px);
+    width: 2px;
+    background: var(--color-line);
+  }
+
+  & + &:not(:last-child)::before {
+    top: 2.6rem;
+  }
+
+  @include mq(md) {
+    grid-template-columns: 11rem minmax(0, 1fr);
+  }
+
+  &__node {
+    background: var(--color-surface-100);
+    border: 2px solid var(--color-gray-100);
+    box-shadow: 0 0 0px 4px var(--color-surface-100);
+    left: calc(var(--rail) * -1);
+    height: 12px;
+    position: absolute;
+    transform: rotate(45deg);
+    top: 0.3rem;
+    width: 12px;
+  }
+
+  & + & &__node {
+    top: calc(2.3rem + 0.3rem);
+  }
+
+  // Posición actual (primer elemento): único nodo con color
+  &:first-child &__node {
+    background: var(--color-primary-alt);
+    border-color: var(--color-primary-alt);
+    box-shadow: 0 0 0 4px var(--color-surface-100), 0 0 14px rgba(var(--color-secondary-rgb), 0.6);
+  }
+
+  // Columna izquierda: fechas y ubicación
+  &__years {
+    color: var(--color-primary-alt);
+    font-family: var(--font-base);
+    font-weight: 600;
+    font-size: var(--fs-sm);
+  }
+
+  &__place {
+    font-size: var(--fs-sm);
+    color: var(--color-steel);
+    margin-top: 0.35rem;
+  }
+
+  // Columna derecha
+  &__role {
+    color: var(--color-gray-300);
+    font-family: var(--font-oto);
+    font-size: var(--fs-md);
+    line-height: 1.3;
+  }
+
+  // Empresa · Sector en una sola línea
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    margin-top: 0.4rem;
+  }
+
+  &__co {
+    color: var(--color-gray-200);
+    font-size: var(--fs-base);
+    font-weight: 600;
+  }
+
+  &__sector {
+    @include caption(var(--fs-xs));
+    color: var(--color-steel);
+
+    &::before {
+      content: "·";
+      color: var(--color-gray-100);
+      font-size: var(--fs-base);
+      margin: 0 0.5rem;
+    }
+  }
+
+  // Resumen del puesto (un párrafo)
+  &__text {
+    color: var(--color-gray-200);
+    font-size: var(--fs-base);
+    line-height: 1.6;
+    margin-top: 0.9rem;
+    max-width: 44rem;
+  }
+
+}

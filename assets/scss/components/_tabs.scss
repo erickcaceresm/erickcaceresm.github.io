@@ -13,14 +13,14 @@
 }
 	
 .vertical-tab{
-	// border-right: 1px solid var(--black-two);
+	// border-right: 1px solid var(--color-black-200);
   width: 190px;
 }
 
 .vertical-tab button {
 	border: none;
-	border-right: 3px solid var(--clr-complement-two);
-	color: var(--gray-two);
+	border-right: 3px solid var(--color-surface-300);
+	color: var(--color-gray-200);
 	cursor: pointer;
 	display: flex;
 	font-size: 14px;
@@ -30,16 +30,16 @@
 	width: 190px;
 
 	&:hover{
-		background-color: var(--clr-complement-two);
+		background-color: var(--color-surface-300);
 	}
 }
 .vertical-tab button:hover {
-	border-right: 3px solid var(--clr-complement-two);
+	border-right: 3px solid var(--color-surface-300);
 }
 
 .vertical-tab button.active {
-	border-right: 3px solid var(--clr-primary-alt);
-	color: var(--clr-primary-alt);
+	border-right: 3px solid var(--color-primary-alt);
+	color: var(--color-primary-alt);
 }
 	
 /* Style the tab content */
@@ -52,14 +52,14 @@
 	width: 100%;
 }
 .tabcontent-title{
-	color: var(--gray-three);
+	color: var(--color-gray-300);
 	font-size: 20px;
 	// font-weight: 600;
 	font-family: var(--font-oto);
 	margin-bottom: 8px;
 }
 .tabcontent-date{
-	color: var(--gray-one);
+	color: var(--color-gray-100);
 	font-size: 14px;
 }
 .tabcontent-ul{
@@ -67,7 +67,7 @@
 	padding: 0;
 
 	li{
-		color: var(--gray-two);
+		color: var(--color-gray-200);
 		line-height: 24px;
 		padding-left: 24px;
 		margin-bottom: 12px;
@@ -75,7 +75,7 @@
 
 		&::before{
 			content: "▹";
-			color: var(--clr-primary-alt);
+			color: var(--color-primary-alt);
 			left: 0px;
 			font-size: 20px;
 			position: absolute;

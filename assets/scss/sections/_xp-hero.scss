@@ -1,0 +1,245 @@
+@use '../abstracts' as *;
+
+// Portada de experiencia.html: "tablero de trayectoria"
+// Cifras con contador, barra de carrera proporcional a cada puesto y kana 経歴.
+.xp-hero {
+  background:
+    radial-gradient(ellipse at 85% 0%, rgba(245, 52, 63, 0.12), transparent 55%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0 / 100% 48px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0 / 48px 100%,
+    var(--color-surface-100);
+  overflow: hidden;
+  padding: 64px var(--gutter) 56px; // 64px superiores = alto del header
+  position: relative;
+
+  @include mq(lg) {
+    padding-bottom: 88px;
+    padding-top: 80px;
+  }
+
+  &__inner {
+    margin: auto;
+    max-width: 1280px;
+    padding-top: 2.5rem;
+    position: relative;
+
+    @include mq(md) {
+      padding-top: 4.5rem;
+    }
+  }
+
+  // 経歴 (keireki: trayectoria) en contorno, decorativo
+  &__kana {
+    -webkit-text-stroke: 1px var(--color-line);
+    color: transparent;
+    display: none;
+    font-size: clamp(4rem, 2rem + 5vw, 7.5rem);
+    letter-spacing: 0.08em;
+    line-height: 1;
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+    top: 4.5rem;
+    user-select: none;
+    writing-mode: vertical-rl;
+
+    @include mq(md) {
+      display: block;
+    }
+  }
+
+  &__title {
+    color: var(--color-gray-300);
+    font-family: var(--font-oto);
+    font-size: var(--fs-display);
+    line-height: 1;
+    margin-bottom: 1.25rem;
+
+    span {
+      color: var(--color-primary);
+    }
+  }
+
+  &__lead {
+    color: var(--color-gray-200);
+    font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
+    line-height: 1.55;
+    max-width: 40rem;
+  }
+}
+
+// Enlace "← Inicio" (genérico)
+.back-link {
+  @include caption(var(--fs-xs));
+  align-items: center;
+  display: inline-flex;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  transition: color 0.3s ease;
+
+  svg {
+    fill: none;
+    height: 16px;
+    width: 16px;
+  }
+
+  &:hover {
+    color: var(--color-primary-alt);
+  }
+}
+
+// ---------- Cifras ----------
+.xp-stats {
+  display: grid;
+  gap: 1.5rem 2rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 2.75rem 0 0;
+
+  @include mq(md) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: 3.5rem;
+  }
+
+  div {
+    border-left: 2px solid var(--color-line);
+    display: flex;
+    flex-direction: column-reverse; // la cifra arriba, el rótulo abajo
+    gap: 0.4rem;
+    padding-left: 1rem;
+  }
+
+  dt {
+    @include caption(var(--fs-xs));
+  }
+
+  dd {
+    color: var(--color-gray-300);
+    font-family: var(--font-oto);
+    font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+    line-height: 1;
+    margin: 0;
+  }
+
+  // Puesto actual: en rojo
+  &__now {
+    border-color: var(--color-primary) !important;
+
+    dd {
+      color: var(--color-primary-alt);
+      font-size: clamp(1.375rem, 1rem + 1.2vw, 2rem);
+      line-height: 1.5; // alinea su base con las cifras grandes
+    }
+  }
+}
+
+// ---------- Barra de carrera ----------
+// Cada segmento crece según los meses del puesto (--m) y entra en secuencia (--i).
+.career-bar {
+  margin-top: 3rem;
+
+  @include mq(md) {
+    margin-top: 3.5rem;
+  }
+
+  &__track {
+    display: flex;
+    gap: 3px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__seg {
+    flex: var(--m) 1 0;
+    min-width: 0;
+
+    // La barra
+    &::before {
+      animation: seg-grow 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      animation-delay: calc(var(--i) * 140ms + 300ms);
+      background: var(--color-surface-400);
+      content: "";
+      display: block;
+      height: 10px;
+      transform-origin: left;
+      transition: background-color 0.3s ease;
+    }
+
+    &:nth-child(even)::before {
+      background: var(--color-line);
+    }
+
+    &:hover::before {
+      background: var(--color-gray-100);
+    }
+
+    // Puesto actual: encendido y con pulso
+    &.is-current::before {
+      animation:
+        seg-grow 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both,
+        seg-pulse 2.4s ease-in-out 1.6s infinite;
+      animation-delay: calc(var(--i) * 140ms + 300ms), 1.6s;
+      background: var(--color-primary);
+    }
+
+    &:hover .career-bar__label b {
+      color: var(--color-primary-alt);
+    }
+  }
+
+  // Empresa y años bajo cada segmento (solo desktop: en pantallas chicas no entran)
+  &__label {
+    display: none;
+
+    @include mq(lg) {
+      display: grid;
+      gap: 0.2rem;
+      padding: 0.75rem 0.5rem 0 0;
+    }
+
+    b {
+      color: var(--color-gray-300);
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color 0.3s ease;
+      white-space: nowrap;
+    }
+
+    span {
+      @include caption(var(--fs-xs));
+      letter-spacing: 0.12em;
+      white-space: nowrap;
+    }
+  }
+
+  // Extremos 2017 / Hoy (móvil y tablet)
+  &__ends {
+    @include caption(var(--fs-xs));
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.75rem;
+
+    @include mq(lg) {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__seg::before,
+    &__seg.is-current::before {
+      animation: none;
+    }
+  }
+}
+
+@keyframes seg-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes seg-pulse {
+  0%, 100% { box-shadow: 0 0 6px rgba(245, 52, 63, 0.45); }
+  50% { box-shadow: 0 0 18px rgba(245, 52, 63, 0.9); }
+}

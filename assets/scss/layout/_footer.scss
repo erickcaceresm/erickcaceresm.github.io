@@ -1,21 +1,54 @@
-.footer{
-  background-color: var(--clr-complement-two);
-  background-color: var(--clr-complement-three);
-  border-top: solid 1px var(--black-three);
-  padding: 32px 0;
-  text-align: center;
+@use '../abstracts' as *;
 
-  h3{
-    color: var(--gray-one);
-    font-size: 12px;
+// Footer: continúa el bloque de contacto (mismo fondo), separado por una línea
+.footer{
+  @include side-padding;
+  background-color: var(--color-surface-100);
+
+  &__inner{
+    align-items: center;
+    border-top: 1px solid var(--color-line);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: auto;
+    max-width: 1280px;
+    padding-block: 24px 32px;
+    text-align: center;
+
+    @include mq(md) {
+      flex-direction: row;
+      justify-content: space-between;
+      text-align: left;
+    }
+  }
+
+  &-credit{
+    color: var(--color-steel);
+    font-size: var(--fs-xs);
     font-weight: 500;
   }
-}
 
-.footer-contact{
-  display: flex;
-  justify-content: center;
-  gap: 24px;
-  padding: 20px 0;
-}
+  // Volver arriba
+  &__top{
+    @include caption;
+    align-items: center;
+    display: inline-flex;
+    gap: 0.4rem;
+    transition: color 0.3s ease;
 
+    svg {
+      height: 14px;
+      transition: transform 0.3s ease;
+      width: 14px;
+    }
+
+    &:hover {
+      color: var(--color-primary-alt);
+
+      svg {
+        transform: translateY(-3px);
+      }
+    }
+  }
+}

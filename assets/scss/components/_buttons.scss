@@ -1,14 +1,16 @@
-@use '../utils/variables';
+@use '../abstracts' as *;
 
 .btn-k{
   align-items: center;
   border-radius: 4px;
   border: solid 1px;
-  color: var(--white);
+  color: var(--color-white);
   display: flex;
   // font-weight: 600;
-  font-size: 1rem;
-  font-family: "Otomanopee One Regular", sans-serif;
+  font-size: var(--fs-base);
+  font-family: var(--font-base);
+  font-weight: 600;
+  letter-spacing: 0.02em;
   justify-content: center;
   gap: 12px;
   padding: 16px 28px;
@@ -19,9 +21,13 @@
   width: fit-content;
   z-index: 0;
 
+  span {
+    line-height: 20px;
+  }
+
   &::before{
     content: '';
-    background: var(--clr-primary);
+    background: var(--color-primary);
     bottom: 0;
     left: 0;
     position: absolute;
@@ -34,8 +40,8 @@
   }
 
   &:hover{
-    border-color: var(--clr-primary);
-    color: var(--white);
+    border-color: var(--color-primary);
+    color: var(--color-white);
     opacity: 0.9;
   }
 
@@ -46,19 +52,33 @@
 }
 
 .btn-k--primary{
-  border-color: var(--clr-primary);
-  color: var(--clr-primary);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
 }
-.btn-k--outline{
-  // border-color: var(--clr-primary-alt);
-  // color: var(--clr-primary-alt);
-  border-color: var(--clr-neutral-100);
-  color: var(--clr-neutral-100);
+// Botón ghost (portado de Portfolio v1): fondo rojo tenue + borde interior
+.btn-k--ghost{
+  background: rgba(245, 52, 63, 0.08);
+  border-color: transparent;
+  box-shadow: inset 0 0 0 1px rgba(245, 52, 63, 0.45);
+  color: var(--color-primary);
+  transition: color .3s, background-color .3s;
+
+  // sin el relleno animado del .btn-k
+  &::before{
+    content: none;
+  }
+
+  &:hover{
+    background: rgba(245, 52, 63, 0.18);
+    border-color: transparent;
+    color: var(--color-gray-300);
+    opacity: 1;
+  }
 }
 .btn-k--secondary{
-  background-color: var(--clr-primary);
-  border-color: var(--clr-primary);
-  color: var(--white);
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-white);
 }
 
 button:focus:not(:focus-visible) {

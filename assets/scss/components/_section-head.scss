@@ -1,0 +1,47 @@
+@use '../abstracts' as *;
+
+// Etiqueta sobre los títulos: "<b>dato</b> · contexto" (2 a 5 palabras)
+.eyebrow {
+  @include caption(var(--fs-xs));
+  display: block;
+  margin-bottom: 0.75rem;
+
+  b {
+    color: var(--color-primary-alt);
+    font-weight: inherit;
+  }
+}
+
+// Encabezado de sección: etiqueta + título.
+// Con párrafo (--split) se divide en dos columnas desde desktop.
+.section-head {
+  display: grid;
+  gap: 1rem 4rem;
+  margin-bottom: 1.5rem;
+
+  @include mq(md) {
+    margin-bottom: 2.25rem;
+  }
+
+  @include mq(lg) {
+    margin-bottom: 3rem;
+  }
+
+  .title-primary {
+    margin-bottom: 0;
+  }
+
+  &--split {
+    @include mq(lg) {
+      align-items: end;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-bottom: 3.5rem;
+    }
+  }
+
+  &__intro {
+    color: var(--color-gray-200);
+    line-height: 1.7;
+    max-width: 34rem;
+  }
+}

@@ -1,0 +1,65 @@
+// Breakpoints (Sass) -> se usan con @include mq(lg)
+$bp-sm: 37.5rem; // 600px
+$bp-md: 48rem;   // 768px
+$bp-lg: 60rem;   // 960px
+$bp-xl: 68rem;   // 1088px
+$bp-xxl: 81.25rem; // 1300px: desde aquí el contenedor (1280px) ya deja margen
+
+// Colores del tema oscuro. Se usan en :root y en elementos oscuros que viven
+// dentro de una .section-light (ej. la tarjeta de contacto), para que no
+// hereden los colores claros de la sección.
+@mixin colors-dark {
+  --color-primary: #F6343F;
+  --color-primary-alt: #ff5151;
+  --color-secondary: #BDBDBD; // gris claro: detalles sin competir con el rojo
+  --color-secondary-rgb: 189, 189, 189;
+
+  // Superficies oscuras: una sola familia, con el leve tinte azul de la ciudad del hero.
+  // Regla: cada elemento va un nivel por encima de lo que lo contiene.
+  --color-surface-100: #0A0C0F; // fondo: hero, secciones oscuras, body, tarjeta de contacto
+  --color-surface-200: #101317; // footer
+  --color-surface-300: #14181D; // tarjetas (Perfil, afinidades), panel del menú móvil
+  --color-surface-400: #1B2027; // elementos sobre tarjetas
+  --color-line: #262D36;        // bordes y separadores
+
+  // Texto
+  --color-white: #FFFFFF;
+  --color-neutral-100: #D4D4D4;
+  --color-gray-100: #949494;    // texto terciario
+  --color-gray-200: #C9D3DD;    // texto de párrafo
+  --color-gray-300: #EDEDED;    // títulos
+  --color-steel: #9A9A9A;       // etiquetas y datos
+}
+
+// Custom properties
+:root{
+  @include colors-dark;
+
+  --color-header-bg: rgb(10 12 15 / 94%); // casi opaco: el logo rojo se lee sobre secciones claras
+  --shot-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.6);
+  // Velo del hero con leve tinte azul (acompaña la ciudad) y menos denso
+  --hero-veil-start: rgba(7, 11, 20, 0.82);
+  --hero-veil-mid: rgba(7, 11, 20, 0.55);
+  --hero-veil-end: rgba(7, 11, 20, 0.25);
+  color-scheme: dark;
+
+  // Tipografía: Otomanopee solo para títulos, números grandes y logo;
+  // Montserrat para texto, etiquetas, menú y botones.
+  --font-oto: 'Otomanopee One Regular', sans-serif;
+  --font-base: 'Montserrat', sans-serif;
+
+  // Escala tipográfica
+  --fs-xs: 0.75rem;   // 12px · etiquetas, datos
+  --fs-sm: 0.875rem;  // 14px · texto secundario
+  --fs-base: 1rem;    // 16px · párrafos
+  --fs-md: 1.125rem;  // 18px · títulos chicos
+  --fs-lg: 1.25rem;   // 20px · bajadas
+  --fs-xl: 1.5rem;    // 24px · títulos de tarjeta
+  --fs-h2: clamp(1.75rem, 1.25rem + 2vw, 2.75rem);     // 28 -> 44px · títulos de sección
+  --fs-display: clamp(2.5rem, 1.5rem + 5vw, 4rem);   // 40 -> 64px · portadas internas
+  --fs-hero: clamp(2.75rem, 1.2rem + 7vw, 5rem);       // 44 -> 80px · nombre en el hero
+  --gutter: clamp(1.125rem, 5vw, 5rem);
+  --max: 80rem;
+  --cut: 14px;
+}
+

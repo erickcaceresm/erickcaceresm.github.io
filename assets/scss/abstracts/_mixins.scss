@@ -1,0 +1,58 @@
+@use 'sass:map';
+@use 'variables' as *;
+
+// Media query mobile-first. Uso: @include mq(lg) { ... }
+$breakpoints: (
+  sm: $bp-sm,
+  md: $bp-md,
+  lg: $bp-lg,
+  xl: $bp-xl,
+  xxl: $bp-xxl,
+);
+
+@mixin mq($size) {
+  @media (min-width: map.get($breakpoints, $size)) {
+    @content;
+  }
+}
+
+// Media query por debajo de un breakpoint (solo para lo exclusivo de móvil/tablet,
+// como el menú hamburguesa). Uso: @include mq-down(lg) { ... }
+@mixin mq-down($size) {
+  @media (max-width: #{map.get($breakpoints, $size) - 0.0625rem}) {
+    @content;
+  }
+}
+
+// Margen lateral de los bloques: con aire en pantallas menores a 1300px;
+// desde 1300px el contenedor de 1280px ya queda centrado con margen propio.
+@mixin side-padding {
+  padding-inline: 20px;
+
+  @include mq(md) {
+    padding-inline: 32px;
+  }
+
+  @include mq(lg) {
+    padding-inline: 48px;
+  }
+
+  @include mq(xxl) {
+    padding-inline: 0;
+  }
+}
+
+// Esquinas cortadas (paneles), usa --cut
+@mixin cut-corners {
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+}
+
+// Texto pequeño en mayúsculas con tracking (dt, etiquetas de datos)
+@mixin caption($size: var(--fs-xs)) {
+  font-family: var(--font-base);
+  font-weight: 600;
+  font-size: $size;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-steel);
+}
