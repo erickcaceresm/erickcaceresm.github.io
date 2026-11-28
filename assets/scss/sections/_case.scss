@@ -195,7 +195,9 @@
 .steps {
   display: grid;
   gap: 1rem;
-  margin: 0;
+  // Sin margin-top: lo pone .case-block + * (separa el título de los pasos)
+  margin-bottom: 0;
+  margin-inline: 0;
   padding: 0;
 
   @include mq(md) {

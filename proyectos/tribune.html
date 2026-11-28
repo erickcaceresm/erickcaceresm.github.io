@@ -4,17 +4,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Caso de estudio de diseño UI: Tribune, red social latinoamericana para debatir noticias y temas de actualidad. 53 pantallas móviles diseñadas en Figma con su design system.">
+  <meta name="description" content="Caso de estudio de diseño UI: Tribune, red social latinoamericana para debatir noticias y temas de actualidad. 59 pantallas móviles diseñadas en Figma con su design system.">
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon-ec.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/main.css">
+  <!-- Las pantallas de Tribune se muestran completas (360×800), no recortadas a 9:16 -->
+  <style>.case-screen { aspect-ratio: 9 / 20; }</style>
   <title>Tribune · Caso de estudio de diseño UI | Erick Caceres</title>
   <link rel="canonical" href="https://erickcaceresm.github.io/proyectos/tribune.html">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Tribune · Caso de estudio de diseño UI">
-  <meta property="og:description" content="Caso de estudio de diseño UI: Tribune, red social latinoamericana para debatir noticias y temas de actualidad. 53 pantallas móviles diseñadas en Figma con su design system.">
+  <meta property="og:description" content="Caso de estudio de diseño UI: Tribune, red social latinoamericana para debatir noticias y temas de actualidad. 59 pantallas móviles diseñadas en Figma con su design system.">
   <meta property="og:url" content="https://erickcaceresm.github.io/proyectos/tribune.html">
   <meta property="og:image" content="https://erickcaceresm.github.io/assets/images/tribune/tribune-portada.webp">
   <meta name="twitter:card" content="summary_large_image">
@@ -67,7 +69,7 @@
           </div>
           <div>
             <dt>Alcance</dt>
-            <dd>53 pantallas</dd>
+            <dd>59 pantallas</dd>
           </div>
           <div>
             <dt>Herramienta</dt>
@@ -77,7 +79,7 @@
 
         <figure class="case-hero__shot case-hero__cover">
           <img src="../assets/images/tribune/tribune-portada.webp" width="1600" height="900"
-            alt="Tres pantallas de la app Tribune: bienvenida, perfil de usuario y notificaciones">
+            alt="Cinco pantallas de la app Tribune en teléfonos: inicio de sesión, bienvenida, perfil de usuario, notificaciones y tendencias">
         </figure>
       </div>
     </section>
@@ -104,19 +106,22 @@
           <div class="case-list">
             <h3 class="case-list__title">Lo que hice</h3>
             <ul>
-              <li>Definí la arquitectura y los flujos principales: onboarding, registro, publicación, perfil y
-                configuración.</li>
-              <li>Diseñé las 53 pantallas de la app, incluidos sus estados (error, éxito y confirmación).</li>
-              <li>Armé el design system: paleta de color y componentes reutilizables como publicaciones, comentarios,
-                encuestas, tarjetas de usuario y formularios.</li>
+              <li>Definí la arquitectura de la app en 8 flujos: acceso, inicio, crear publicación, buscar,
+                notificaciones, mensajes, perfil y configuración.</li>
+              <li>Diseñé las 59 pantallas de la app, incluidos sus estados: vacío, carga, sin conexión, error y
+                éxito.</li>
+              <li>Construí el design system en Figma: variables de color y espaciado, tipografía, íconos y 36
+                componentes reutilizables, desde botones y formularios hasta publicaciones y chats.</li>
+              <li>Diseñé la identidad de la app: logo vectorial, ícono y sus versiones.</li>
             </ul>
           </div>
           <div class="case-list">
             <h3 class="case-list__title">Con quién</h3>
             <ul>
-              <li><span class="todo">[Ej: fundadores o product owner: definieron el alcance y validaron las
-                  propuestas]</span></li>
-              <li><span class="todo">[Ej: equipo de desarrollo móvil: implementó la app]</span></li>
+              <li><strong>El cliente</strong> definió la visión del producto y su alcance, y validó las propuestas en
+                cada etapa.</li>
+              <li>Entregué el archivo de Figma listo para desarrollo: organizado por flujos, con los componentes y
+                una guía de uso del sistema.</li>
             </ul>
           </div>
         </div>
@@ -147,20 +152,21 @@
           <li>
             <span class="steps__num">02</span>
             <h3 class="steps__title">Arquitectura y flujos</h3>
-            <p class="steps__text">Navegación inferior con cuatro secciones (Inicio, Buscar, Notificaciones y Perfil) y
-              flujos completos de registro, recuperación de contraseña y verificación en dos pasos.</p>
+            <p class="steps__text">Navegación inferior con cuatro secciones (Inicio, Buscar, Notificaciones y Perfil),
+              menú lateral para la cuenta y flujos completos de registro en seis pasos, recuperación de contraseña y
+              verificación en dos pasos.</p>
           </li>
           <li>
             <span class="steps__num">03</span>
             <h3 class="steps__title">Design system</h3>
-            <p class="steps__text">Paleta, tipografía y componentes base antes de las pantallas, para mantener la
-              consistencia en las 53 vistas.</p>
+            <p class="steps__text">Variables de color, espaciado y radios, estilos de texto y componentes con Auto
+              Layout antes de las pantallas, para mantener la consistencia en las 59 vistas.</p>
           </li>
           <li>
             <span class="steps__num">04</span>
             <h3 class="steps__title">Diseño UI</h3>
-            <p class="steps__text">Pantallas en alta fidelidad con contenido realista, incluidos los estados de error,
-              éxito, confirmación y las acciones destructivas.</p>
+            <p class="steps__text">Pantallas en alta fidelidad con contenido realista, cada una junto a sus estados:
+              vacío, carga, sin conexión, error, éxito y confirmación de acciones destructivas.</p>
           </li>
           <li>
             <span class="steps__num">05</span>
@@ -187,9 +193,13 @@
             <h2 class="title-primary">Una base consistente</h2>
           </div>
           <div class="case-block__body">
-            <p>Un rojo intenso como color de marca y de acción, una escala de grises para la jerarquía del contenido y
-              dos azules alternativos para títulos y estados informativos. Los componentes se reutilizan en todas las
-              pantallas: publicaciones, comentarios, encuestas, tarjetas de usuario, botones y formularios.</p>
+            <p>El color vive en variables de dos niveles: 38 primitivos (la paleta) y 41 semánticos que dicen para qué
+              se usa cada uno (fondo, texto, ícono, borde, estado). Un rojo intenso es el color de marca y de acción,
+              una escala de grises ordena la jerarquía del contenido y un azul marca enlaces y estados informativos.
+              Los contrastes de texto cumplen WCAG AA.</p>
+            <p>Sobre esa base hay 36 componentes con Auto Layout y variantes, como publicaciones (texto, imagen,
+              galería, video, enlace, encuesta y cita), comentarios, tarjetas de usuario, chats, botones y
+              formularios, más un set de íconos Phosphor.</p>
           </div>
         </div>
 
@@ -199,62 +209,68 @@
             <div class="swatches">
               <div class="swatch">
                 <div class="swatch__color" style="--swatch: #E81F1F"></div>
-                <div class="swatch__info"><span class="swatch__name">Primario</span><span class="swatch__hex">#E81F1F</span></div>
+                <div class="swatch__info"><span class="swatch__name">Marca · bg/brand</span><span class="swatch__hex">#E81F1F</span></div>
               </div>
               <div class="swatch">
-                <div class="swatch__color" style="--swatch: #CA2121"></div>
-                <div class="swatch__info"><span class="swatch__name">Primario alterno</span><span class="swatch__hex">#CA2121</span></div>
+                <div class="swatch__color" style="--swatch: #D31C1C"></div>
+                <div class="swatch__info"><span class="swatch__name">Marca fuerte · text/brand</span><span class="swatch__hex">#D31C1C</span></div>
               </div>
               <div class="swatch">
-                <div class="swatch__color" style="--swatch: #454545"></div>
-                <div class="swatch__info"><span class="swatch__name">Negro</span><span class="swatch__hex">#454545</span></div>
+                <div class="swatch__color" style="--swatch: #FDE9E9"></div>
+                <div class="swatch__info"><span class="swatch__name">Marca suave · bg/brand-subtle</span><span class="swatch__hex">#FDE9E9</span></div>
               </div>
               <div class="swatch">
                 <div class="swatch__color" style="--swatch: #565656"></div>
-                <div class="swatch__info"><span class="swatch__name">Negro 2</span><span class="swatch__hex">#565656</span></div>
+                <div class="swatch__info"><span class="swatch__name">Texto · text/primary</span><span class="swatch__hex">#565656</span></div>
+              </div>
+              <div class="swatch">
+                <div class="swatch__color" style="--swatch: #5F6573"></div>
+                <div class="swatch__info"><span class="swatch__name">Texto secundario · text/secondary</span><span class="swatch__hex">#5F6573</span></div>
               </div>
               <div class="swatch">
                 <div class="swatch__color" style="--swatch: #7E8493"></div>
-                <div class="swatch__info"><span class="swatch__name">Gris 1</span><span class="swatch__hex">#7E8493</span></div>
-              </div>
-              <div class="swatch">
-                <div class="swatch__color" style="--swatch: #ABABAB"></div>
-                <div class="swatch__info"><span class="swatch__name">Gris 2</span><span class="swatch__hex">#ABABAB</span></div>
+                <div class="swatch__info"><span class="swatch__name">Ícono · icon/default</span><span class="swatch__hex">#7E8493</span></div>
               </div>
               <div class="swatch">
                 <div class="swatch__color" style="--swatch: #E3E3E3"></div>
-                <div class="swatch__info"><span class="swatch__name">Gris 3</span><span class="swatch__hex">#E3E3E3</span></div>
+                <div class="swatch__info"><span class="swatch__name">Borde · border/default</span><span class="swatch__hex">#E3E3E3</span></div>
               </div>
               <div class="swatch">
                 <div class="swatch__color" style="--swatch: #F7F7F7"></div>
-                <div class="swatch__info"><span class="swatch__name">Blanco 2</span><span class="swatch__hex">#F7F7F7</span></div>
+                <div class="swatch__info"><span class="swatch__name">Fondo suave · bg/subtle</span><span class="swatch__hex">#F7F7F7</span></div>
               </div>
               <div class="swatch">
                 <div class="swatch__color" style="--swatch: #1A3B84"></div>
-                <div class="swatch__info"><span class="swatch__name">Azul</span><span class="swatch__hex">#1A3B84</span></div>
+                <div class="swatch__info"><span class="swatch__name">Enlace · text/link</span><span class="swatch__hex">#1A3B84</span></div>
               </div>
               <div class="swatch">
                 <div class="swatch__color" style="--swatch: #1492E6"></div>
-                <div class="swatch__info"><span class="swatch__name">Azul alterno</span><span class="swatch__hex">#1492E6</span></div>
+                <div class="swatch__info"><span class="swatch__name">Información · status/info</span><span class="swatch__hex">#1492E6</span></div>
+              </div>
+              <div class="swatch">
+                <div class="swatch__color" style="--swatch: #2E7D32"></div>
+                <div class="swatch__info"><span class="swatch__name">Éxito · text/success</span><span class="swatch__hex">#2E7D32</span></div>
               </div>
             </div>
 
-            <h3 class="case-ds__title" style="margin-top: 2.5rem">Tipografía</h3>
+            <h3 class="case-ds__title" style="margin-top: 2.5rem">Tipografía · Inter</h3>
             <ul class="type-scale">
-              <li><span class="type-scale__sample" style="font-size: 1.5rem">Aa Título de pantalla</span><span
-                  class="type-scale__meta"><span class="todo">[Roboto]</span> · 24px</span></li>
-              <li><span class="type-scale__sample" style="font-size: 1.125rem">Aa Título de noticia</span><span
-                  class="type-scale__meta"><span class="todo">[Roboto]</span> · 18px</span></li>
-              <li><span class="type-scale__sample" style="font-size: 0.875rem; font-weight: 400">Aa Texto de
-                  publicación</span><span class="type-scale__meta"><span class="todo">[Roboto]</span> · 14px</span>
-              </li>
+              <li><span class="type-scale__sample" style="font-family: 'Inter', sans-serif; font-size: 1.5rem; font-weight: 500">Aa Título de pantalla</span><span
+                  class="type-scale__meta">Heading 1 · 24/32 · Medium</span></li>
+              <li><span class="type-scale__sample" style="font-family: 'Inter', sans-serif; font-size: 1.125rem; font-weight: 700">Aa Título de noticia</span><span
+                  class="type-scale__meta">Heading 3 · 18/24 · Bold</span></li>
+              <li><span class="type-scale__sample" style="font-family: 'Inter', sans-serif; font-size: 0.875rem; font-weight: 400">Aa Texto de
+                  publicación</span><span class="type-scale__meta">Body 2 · 14/20 · Regular</span></li>
+              <li><span class="type-scale__sample" style="font-family: 'Inter', sans-serif; font-size: 0.75rem; font-weight: 400">Aa Fecha y metadatos</span><span
+                  class="type-scale__meta">Caption · 12/16 · Regular</span></li>
             </ul>
+            <p class="type-scale__meta" style="margin-top: 1rem">16 estilos de texto sobre una escala de 4 pt.</p>
           </div>
 
           <div>
             <h3 class="case-ds__title">Componentes en uso</h3>
             <figure class="case-ds__shot">
-              <img class="case-screen" src="../assets/images/tribune/login.webp" width="360" height="640"
+              <img class="case-screen" src="../assets/images/tribune/login.webp" width="360" height="800"
                 alt="Pantalla de inicio de sesión de Tribune con campos de formulario y botones primario y secundario"
                 loading="lazy">
             </figure>
@@ -272,7 +288,7 @@
             <h2 class="title-primary">Las pantallas</h2>
           </div>
           <div class="case-block__body">
-            <p>Una selección de las 53 pantallas, ordenadas según el recorrido de una persona en la app: entra, se
+            <p>Una selección de las 59 pantallas, ordenadas según el recorrido de una persona en la app: entra, se
               informa, participa y se conecta con otros.</p>
           </div>
         </div>
@@ -280,19 +296,19 @@
         <h3 class="case-ds__title">Entrar e informarse</h3>
         <div class="case-gallery case-gallery--mobile">
           <figure>
-            <img class="case-screen" src="../assets/images/tribune/onboarding.webp" width="360" height="640" alt="Pantalla de bienvenida de Tribune" loading="lazy">
+            <img class="case-screen" src="../assets/images/tribune/onboarding.webp" width="360" height="800" alt="Pantalla de bienvenida de Tribune" loading="lazy">
             <figcaption><b>Bienvenida.</b> Tres pasos que presentan la app.</figcaption>
           </figure>
           <figure>
-            <img class="case-screen" src="../assets/images/tribune/tendencias.webp" width="360" height="640" alt="Buscador de Tribune con tendencias y noticias" loading="lazy">
+            <img class="case-screen" src="../assets/images/tribune/tendencias.webp" width="360" height="800" alt="Buscador de Tribune con tendencias y noticias" loading="lazy">
             <figcaption><b>Tendencias.</b> Lo más comentado y las noticias del momento.</figcaption>
           </figure>
           <figure>
-            <img class="case-screen" src="../assets/images/tribune/noticia.webp" width="360" height="640" alt="Detalle de una noticia en Tribune" loading="lazy">
+            <img class="case-screen" src="../assets/images/tribune/noticia.webp" width="360" height="800" alt="Detalle de una noticia en Tribune" loading="lazy">
             <figcaption><b>Noticia.</b> Lectura con la fuente y la fecha visibles.</figcaption>
           </figure>
           <figure>
-            <img class="case-screen" src="../assets/images/tribune/notificaciones.webp" width="360" height="640" alt="Lista de notificaciones en Tribune" loading="lazy">
+            <img class="case-screen" src="../assets/images/tribune/notificaciones.webp" width="360" height="800" alt="Lista de notificaciones en Tribune" loading="lazy">
             <figcaption><b>Notificaciones.</b> La actividad de las personas que sigues.</figcaption>
           </figure>
         </div>
@@ -300,20 +316,22 @@
         <h3 class="case-ds__title" style="margin-top: 3rem">Participar y conectar</h3>
         <div class="case-gallery case-gallery--mobile">
           <figure>
-            <img class="case-screen" src="../assets/images/tribune/encuesta.webp" width="360" height="640" alt="Creación de una publicación tipo encuesta en Tribune" loading="lazy">
+            <img class="case-screen" src="../assets/images/tribune/encuesta.webp" width="360" height="800" alt="Creación de una publicación tipo encuesta en Tribune" loading="lazy">
             <figcaption><b>Encuesta.</b> Uno de los cuatro formatos de publicación.</figcaption>
           </figure>
           <figure>
-            <img class="case-screen" src="../assets/images/tribune/perfil.webp" width="360" height="640" alt="Perfil de usuario en Tribune" loading="lazy">
-            <figcaption><b>Perfil.</b> Cronología, seguidos y seguidores.</figcaption>
+            <img class="case-screen" src="../assets/images/tribune/perfil.webp" width="360" height="800" alt="Perfil de usuario en Tribune" loading="lazy">
+            <figcaption><b>Perfil.</b> Contadores que llevan a seguidores y seguidos, y pestañas de publicaciones,
+              respuestas y multimedia.</figcaption>
           </figure>
           <figure>
-            <img class="case-screen" src="../assets/images/tribune/mensajes.webp" width="360" height="640" alt="Bandeja de mensajes de Tribune" loading="lazy">
+            <img class="case-screen" src="../assets/images/tribune/mensajes.webp" width="360" height="800" alt="Bandeja de mensajes de Tribune" loading="lazy">
             <figcaption><b>Mensajes.</b> Contactos en línea y conversaciones.</figcaption>
           </figure>
           <figure>
-            <img class="case-screen" src="../assets/images/tribune/login.webp" width="360" height="640" alt="Inicio de sesión en Tribune" loading="lazy">
-            <figcaption><b>Inicio de sesión.</b> Con acceso directo para crear una cuenta.</figcaption>
+            <img class="case-screen" src="../assets/images/tribune/login.webp" width="360" height="800" alt="Inicio de sesión en Tribune" loading="lazy">
+            <figcaption><b>Inicio de sesión.</b> Con correo, Google o Apple, y acceso directo para crear una
+              cuenta.</figcaption>
           </figure>
         </div>
       </div>
@@ -328,23 +346,23 @@
             <h2 class="title-primary">Qué se logró</h2>
           </div>
           <div class="case-block__body">
-            <p>Un diseño completo y listo para desarrollo: todos los flujos principales resueltos, con sus estados, y
-              un sistema de componentes que permite sumar nuevas pantallas sin perder consistencia.</p>
+            <p>Un diseño completo y listo para desarrollo: los 8 flujos resueltos con sus estados, y un sistema de
+              variables y componentes que permite sumar nuevas pantallas sin perder consistencia.</p>
           </div>
         </div>
 
         <dl class="case-stats">
           <div>
-            <dt>53</dt>
-            <dd>pantallas diseñadas, con sus estados de error, éxito y confirmación</dd>
+            <dt>59</dt>
+            <dd>pantallas en 8 flujos, con sus estados vacío, carga, sin conexión, error y éxito</dd>
           </div>
           <div>
-            <dt>4</dt>
-            <dd>formatos de publicación: texto, imagen, encuesta e hilo</dd>
+            <dt>36</dt>
+            <dd>componentes reutilizables con Auto Layout y variantes</dd>
           </div>
           <div>
-            <dt>10</dt>
-            <dd>colores en el design system, con componentes reutilizables en toda la app</dd>
+            <dt>79</dt>
+            <dd>variables de color: 38 primitivas y 41 semánticas</dd>
           </div>
         </dl>
 
@@ -352,10 +370,12 @@
           <div class="case-list">
             <h3 class="case-list__title">Aprendizajes</h3>
             <ul>
-              <li><span class="todo">[Qué aprendiste del proyecto. Ej: definir el design system antes de las pantallas
-                  aceleró el diseño de las 53 vistas.]</span></li>
-              <li><span class="todo">[Qué harías distinto hoy. Ej: validar los flujos con usuarios antes de pasar a
-                  alta fidelidad.]</span></li>
+              <li>Construir primero la base (variables y componentes con Auto Layout) permitió sumar flujos nuevos,
+                como el registro con intereses y sugerencias, sin rehacer pantallas.</li>
+              <li>Diseñar cada estado junto a su pantalla (vacío, carga, sin conexión, error) evita huecos cuando el
+                diseño pasa a desarrollo.</li>
+              <li>Hoy validaría los flujos principales con usuarios en baja fidelidad antes de pasar al detalle
+                visual.</li>
             </ul>
           </div>
         </div>
