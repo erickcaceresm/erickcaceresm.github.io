@@ -291,7 +291,8 @@
   }
 
   figcaption {
-    color: var(--color-gray-100);
+    // Gris de párrafo (no el terciario): legible a 14px en secciones claras y oscuras
+    color: var(--color-gray-200);
     font-size: var(--fs-sm);
     line-height: 1.5;
     margin-top: 0.75rem;
@@ -304,16 +305,25 @@
 
   // Pantallas móviles: 2 columnas en móvil, 4 desde tablet
   &--mobile {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 2rem;
 
     @include mq(md) {
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 1.5rem;
+      gap: 3rem;
     }
 
     .placeholder {
       --ratio: 9 / 19;
+    }
+
+    // Móvil: el epígrafe acompaña al teléfono centrado, con su mismo ancho
+    @include mq-down(md) {
+      figcaption {
+        margin-inline: auto;
+        max-width: 300px;
+        text-align: center;
+      }
     }
   }
 
@@ -346,6 +356,7 @@
 
 .swatch {
   border: 1px solid var(--color-line);
+  min-width: 0;
 
   &__color {
     aspect-ratio: 4 / 3;
@@ -363,6 +374,8 @@
     color: var(--color-gray-300);
     font-size: var(--fs-sm);
     font-weight: 600;
+    // Los nombres de token (bg/warning/primary) no tienen espacios: se cortan donde haga falta
+    overflow-wrap: anywhere;
   }
 
   &__hex {
@@ -382,6 +395,11 @@
     gap: 1.5rem;
     justify-content: space-between;
     padding-block: 0.9rem;
+
+    @include mq-down(md) {
+      flex-direction: column;
+      gap: 0.4rem;
+    }
   }
 
   &__sample {
@@ -394,6 +412,10 @@
     @include caption(var(--fs-xs));
     flex-shrink: 0;
     text-align: right;
+
+    @include mq-down(md) {
+      text-align: left;
+    }
   }
 }
 
@@ -452,8 +474,135 @@
   width: 100%;
 }
 
-// Una pantalla sola dentro del design system
+// Marco de teléfono dibujado en CSS: bisel, borde metálico, isla de cámara y botones.
+// Todo escala con el ancho del marco (unidades cqw).
+// Uso: <div class="case-phone"><img class="case-screen" ...></div>
+.case-phone {
+  $frame: #0B0C0E;
+  $metal: #3A3F47;
+
+  // El marco es el contenedor: sus hijos y pseudo-elementos miden en cqw
+  container-type: inline-size;
+  // Alineado a la izquierda: comparte el eje con el epígrafe y los títulos de fila
+  margin-inline: 0 auto;
+  // Tope según la resolución de las capturas (720px de ancho): más grande y el navegador las agranda
+  max-width: 300px;
+  position: relative;
+
+  // Móvil (1 columna): centrado, para no dejar el hueco a la derecha
+  @include mq-down(md) {
+    margin-inline: auto;
+  }
+
+  // El bisel es el borde de la imagen; el radio interior sale solo (radio − borde)
+  .case-screen {
+    border: 3.6cqw solid $frame;
+    // Radio interior ≈ 8cqw: las capturas son rectangulares y una curva mayor
+    // se come la hora de la barra de estado (queda a ~5cqw del borde)
+    border-radius: 11.6cqw;
+    box-shadow:
+      0 0 0 1.5px $metal,
+      var(--shot-shadow);
+    box-sizing: border-box;
+    max-width: none;
+  }
+
+  // Isla de la cámara
+  &::before {
+    background: $frame;
+    border-radius: 999px;
+    content: "";
+    height: 3cqw;
+    left: 50%;
+    position: absolute;
+    top: 4.5cqw;
+    transform: translateX(-50%);
+    width: 22cqw;
+    z-index: 1;
+  }
+
+  // Botones: encendido a la derecha, volumen a la izquierda (dos sombras del mismo elemento)
+  &::after {
+    background: $metal;
+    border-radius: 0 2px 2px 0;
+    box-shadow:
+      calc(-100cqw - 1.3cqw) -8cqw 0 0 $metal,
+      calc(-100cqw - 1.3cqw) 14cqw 0 0 $metal;
+    content: "";
+    height: 18cqw;
+    position: absolute;
+    right: -1.3cqw;
+    top: 42cqw;
+    width: 1.3cqw;
+  }
+}
+
+// Una pantalla sola dentro del design system (mismo ancho que .case-phone)
 .case-ds__shot {
   margin: 0;
   max-width: 300px;
+
+  @include mq-down(md) {
+   margin: auto;
+  }
+}
+
+// ---------- Capturas reales (productos de escritorio) ----------
+// Pantalla de escritorio 1440×840, recortada desde arriba si es más alta
+.case-desktop {
+  aspect-ratio: 12 / 7;
+  background: #FFFFFF;
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  box-shadow: var(--shot-shadow);
+  display: block;
+  height: auto;
+  object-fit: cover;
+  object-position: top;
+  width: 100%;
+}
+
+// Comparación antes / después de una misma pantalla
+.case-compare {
+  display: grid;
+  gap: 1.5rem;
+
+  @include mq(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  figcaption {
+    color: var(--color-gray-200);
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+    margin-top: 0.75rem;
+  }
+}
+
+.case-compare + .case-compare {
+  margin-top: 3rem;
+}
+
+.case-compare__title {
+  grid-column: 1 / -1;
+  margin-bottom: -0.5rem;
+}
+
+.case-compare__tag {
+  color: var(--color-steel);
+  display: block;
+  font-family: var(--font-base);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  margin-bottom: 0.6rem;
+  text-transform: uppercase;
+
+  &--after {
+    color: var(--color-primary-alt);
+  }
 }

@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Caso de estudio de diseño UI: rediseño de Aptimo, sistema de gestión de Todotek, sobre una librería de componentes y variables construida en Figma.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon-ec.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <title>Aptimo · Caso de estudio de diseño UI | Erick Caceres</title>
+  <link rel="canonical" href="https://erickcaceresm.github.io/proyectos/aptimo.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Aptimo · Caso de estudio de diseño UI">
+  <meta property="og:description" content="Rediseño de Aptimo, sistema de gestión de Todotek, sobre una librería de componentes y variables construida en Figma.">
+  <meta property="og:url" content="https://erickcaceresm.github.io/proyectos/aptimo.html">
+  <meta property="og:image" content="https://erickcaceresm.github.io/assets/images/aptimo/aptimo-portada.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+
+<!--
+  Textos con class="todo": datos por confirmar. Reemplazar y quitar la clase antes de publicar.
+-->
+
+<body>
+  <header class="header-k">
+    <nav class="nav-k">
+      <a class="logo" href="../index.html" aria-label="Erick Caceres, ir al inicio"><img class="logo__img" src="../assets/images/logo-ec.svg" width="53" height="32" alt=""></a>
+      <ul class="nav-k__menu">
+        <li><a class="nav-k__menu-item" href="../index.html#proyectos">Proyectos</a></li>
+        <li><a class="nav-k__menu-item" href="../index.html#que-hago">Qué hago</a></li>
+        <li><a class="nav-k__menu-item" href="../index.html#perfil">Perfil</a></li>
+        <li><a class="nav-k__menu-item" href="../experiencia.html">Experiencia</a></li>
+        <li><a class="nav-k__menu-item" href="#contacto">Contacto</a></li>
+        <li><a href="../cv-erick-caceres.pdf" target="_blank" class="btn-k btn-k--secondary btn-k--small">Ver CV</a></li>
+      </ul>
+      <div class="nav-k__actions">
+        <button class="nav__toggler" aria-label="Abrir menú">
+          <span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- PORTADA -->
+    <section class="case-hero">
+      <div class="case-hero__inner">
+        <a class="case-hero__back" href="../index.html#proyectos">
+          <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+          </svg>
+          Proyectos
+        </a>
+        <span class="eyebrow"><b>Caso de estudio</b> · Diseño UI y sistema de diseño</span>
+        <h1 class="case-hero__title">Aptimo</h1>
+        <p class="case-hero__lead">Rediseño de un sistema de gestión con módulos de rentas, contabilidad y recursos
+          humanos: de pantallas que resolvía cada una a su manera a una interfaz construida sobre una sola librería de
+          componentes en Figma.</p>
+
+        <dl class="case-facts">
+          <div>
+            <dt>Cliente</dt>
+            <dd>Todotek</dd>
+          </div>
+          <div>
+            <dt>Plataforma</dt>
+            <dd>Aplicación web</dd>
+          </div>
+          <div>
+            <dt>Rol</dt>
+            <dd>Diseñador UI</dd>
+          </div>
+          <div>
+            <dt>Herramienta</dt>
+            <dd>Figma</dd>
+          </div>
+        </dl>
+
+        <figure class="case-hero__shot case-hero__cover">
+          <img src="../assets/images/aptimo/aptimo-portada.png" width="1600" height="900"
+            alt="Dos pantallas de Aptimo sobre fondo azul marino: generación de liquidación con su resumen y, detrás, la bandeja de locales comerciales">
+        </figure>
+      </div>
+    </section>
+
+    <!-- 01 CONTEXTO + ROL -->
+    <section class="section section-light">
+      <div class="section-container">
+        <div class="case-block">
+          <div>
+            <span class="eyebrow"><b>01</b> · Contexto</span>
+            <h2 class="title-primary">El reto</h2>
+          </div>
+          <div class="case-block__body">
+            <p>Aptimo es el sistema de gestión de Todotek. Reúne en una sola aplicación los módulos de Caja-Bancos,
+              Contabilidad, Recursos Humanos, Planificación y Rentas, donde se registran contribuyentes, se generan
+              liquidaciones y se consultan estados de cuenta.</p>
+            <p>Con los años, cada pantalla había resuelto sus problemas por su cuenta: barras de botones de colores
+              (Nuevo naranja, Guardar verde, Modificar morado, Cancelar rojo), formularios armados como tablas de dos
+              columnas, resúmenes en tablas grises y pantallas de hasta 2.200 px de alto. Nada estaba roto, pero nada
+              se parecía entre sí.</p>
+            <p>El objetivo era darle a Aptimo <strong>una base común</strong>: una librería de variables y
+              componentes que ordenara la jerarquía de cada pantalla y permitiera diseñar las siguientes sin volver a
+              empezar.</p>
+          </div>
+        </div>
+
+        <div class="case-columns">
+          <div class="case-list">
+            <h3 class="case-list__title">Lo que hice</h3>
+            <ul>
+              <li>Recreé en Figma las pantallas del sistema actual como referencia fija del «antes» y audité sus
+                inconsistencias.</li>
+              <li>Construí la Librería Aptimo Privado: 339 variables, 16 estilos de texto y 21 familias de
+                componentes documentadas.</li>
+              <li>Rediseñé seis pantallas representativas de Rentas, Contabilidad y Recursos Humanos sobre esa
+                librería.</li>
+              <li>Definí reglas de consistencia para los patrones que se repiten: estados, acciones, resúmenes y
+                navegación.</li>
+            </ul>
+          </div>
+          <div class="case-list">
+            <h3 class="case-list__title">Con quién</h3>
+            <ul>
+              <li><span class="todo">[Ej: Líder de producto: definió prioridades y validó las propuestas]</span></li>
+              <li><span class="todo">[Ej: Equipo de desarrollo: implementación y factibilidad técnica]</span></li>
+              <li><span class="todo">[Ej: Usuarios del área de Rentas: revisión de los flujos]</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 PROCESO -->
+    <section class="section section-dark">
+      <div class="section-container">
+        <div class="case-block">
+          <div>
+            <span class="eyebrow"><b>02</b> · Proceso</span>
+            <h2 class="title-primary">Cómo lo abordé</h2>
+          </div>
+          <div class="case-block__body">
+            <p>Primero el sistema, después las pantallas. Cada pantalla rediseñada se armó solo con componentes de la
+              librería, y cuando faltaba algo, el cambio se hacía en la librería, no en la pantalla.</p>
+          </div>
+        </div>
+
+        <ol class="steps">
+          <li>
+            <span class="steps__num">01</span>
+            <h3 class="steps__title">Auditoría del sistema actual</h3>
+            <p class="steps__text">Recreación de las pantallas en Figma como un «antes» que no se modifica, y un
+              inventario de cómo resolvía cada una los mismos problemas.</p>
+          </li>
+          <li>
+            <span class="steps__num">02</span>
+            <h3 class="steps__title">Fundaciones</h3>
+            <p class="steps__text">Variables de color en dos niveles, con modo claro y oscuro; espaciado y radios;
+              valores responsive para escritorio y móvil, y una escala tipográfica en Roboto.</p>
+          </li>
+          <li>
+            <span class="steps__num">03</span>
+            <h3 class="steps__title">Componentes</h3>
+            <p class="steps__text">21 familias con variantes y propiedades: de botones, campos y tablas a la
+              navegación lateral, el encabezado de página con su indicador de estados, las tarjetas y los modales.</p>
+          </li>
+          <li>
+            <span class="steps__num">04</span>
+            <h3 class="steps__title">Pantallas</h3>
+            <p class="steps__text">Seis flujos representativos: bandeja de trámites, mayor de cuentas, generación de
+              liquidación, ficha del empleado, estado de cuenta y creación de conceptos.</p>
+          </li>
+          <li>
+            <span class="steps__num">05</span>
+            <h3 class="steps__title">Reglas de consistencia</h3>
+            <p class="steps__text">Revisión de las pantallas una al lado de la otra. Cada inconsistencia se cerró con
+              una regla que vale para todo el sistema.</p>
+          </li>
+          <li>
+            <span class="steps__num">06</span>
+            <h3 class="steps__title">Datos que cuadran</h3>
+            <p class="steps__text">Contenido realista y coherente entre pantallas: los totales del resumen coinciden
+              con la tabla, y los estados, con las acciones disponibles.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 03 DECISIONES -->
+    <section class="section section-light">
+      <div class="section-container">
+        <div class="case-block">
+          <div>
+            <span class="eyebrow"><b>03</b> · Decisiones</span>
+            <h2 class="title-primary">Una regla por problema</h2>
+          </div>
+          <div class="case-block__body">
+            <p>Al comparar las pantallas aparecieron los mismos problemas una y otra vez. En vez de corregirlos uno
+              por uno, cada uno se resolvió con una regla:</p>
+          </div>
+        </div>
+
+        <div class="case-columns">
+          <div class="case-list">
+            <h3 class="case-list__title">Reglas del sistema</h3>
+            <ul>
+              <li><strong>Acciones con nombre.</strong> Una acción principal con texto a la derecha del título, en vez
+                de barras de íconos o de botones de colores.</li>
+              <li><strong>Un solo lenguaje de estados.</strong> Todos los estados en tablas usan la misma etiqueta de
+                color: aprobado, pendiente, anulado o en validación.</li>
+              <li><strong>Un mismo resumen.</strong> La tarjeta de resumen tiene el mismo orden, los mismos signos y
+                el mismo total destacado en todas las pantallas donde aparece.</li>
+              <li><strong>Navegación con contexto.</strong> El menú lateral abre solo el módulo en uso y marca la
+                pantalla actual.</li>
+            </ul>
+          </div>
+          <div class="case-list">
+            <h3 class="case-list__title">Identidad antes que título</h3>
+            <ul>
+              <li>En el estado de cuenta, los datos del contribuyente estaban en una grilla al pie de la página.
+                Exploré dos alternativas: subirlos al encabezado o moverlos a una tarjeta lateral.</li>
+              <li>Elegí el encabezado: el nombre del contribuyente es lo primero que la persona necesita confirmar, y
+                deja la columna lateral solo para los números. La ficha del empleado sigue el mismo patrón.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="case-compare" style="margin-top: 3rem">
+          <figure>
+            <span class="case-compare__tag">Alternativa descartada</span>
+            <img class="case-desktop" src="../assets/images/aptimo/opcion-b.png" width="1440" height="840"
+              alt="Variante del estado de cuenta con los datos del contribuyente en una tarjeta lateral sobre el resumen"
+              loading="lazy">
+            <figcaption><b>Tarjeta lateral.</b> Agrupa todo el contexto en una columna, pero la alarga hasta el borde
+              de la pantalla.</figcaption>
+          </figure>
+          <figure>
+            <span class="case-compare__tag case-compare__tag--after">Alternativa elegida</span>
+            <img class="case-desktop" src="../assets/images/aptimo/estado-despues.png" width="1440" height="840"
+              alt="Estado de cuenta con el nombre del contribuyente y su estado en el encabezado de la página"
+              loading="lazy">
+            <figcaption><b>Encabezado.</b> El nombre y el estado del contribuyente quedan donde se leen primero, sin
+              ocupar espacio extra.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 DESIGN SYSTEM -->
+    <section class="section section-dark">
+      <div class="section-container">
+        <div class="case-block">
+          <div>
+            <span class="eyebrow"><b>04</b> · Sistema de diseño</span>
+            <h2 class="title-primary">Una base consistente</h2>
+          </div>
+          <div class="case-block__body">
+            <p>El color vive en variables de dos niveles: 107 primitivos (la paleta) y 113 semánticos que dicen para
+              qué se usa cada uno (fondo, texto, borde, estado), con modo claro y oscuro. Un azul marca la acción y la
+              selección, un azul marino da identidad a la navegación y una escala de grises ordena la información.</p>
+            <p>Sobre esa base hay 21 familias de componentes con variantes y propiedades, documentadas página por
+              página en la librería. Cuando una pantalla necesitaba un cambio, como abrir los submódulos de Contabilidad
+              en el menú, se hacía en el componente y se publicaba para todas.</p>
+          </div>
+        </div>
+
+        <div class="case-ds">
+          <div>
+            <h3 class="case-ds__title">Color</h3>
+            <div class="swatches">
+              <div class="swatch">
+                <div class="swatch__color" style="--swatch: #3F64E4"></div>
+                <div class="swatch__info"><span class="swatch__name">Acción · bg/<wbr>fill/<wbr>primary</span><span class="swatch__hex">#3F64E4</span></div>
+              </div>
+              <div class="swatch">
+                <div class="swatch__color" style="--swatch: #456EFA"></div>
+                <div class="swatch__info"><span class="swatch__name">Activo · text/<wbr>active</span><span class="swatch__hex">#456EFA</span></div>
+              </div>
+              <div class="swatch">
+                <div class="swatch__color" style="--swatch: #1D2E69"></div>
+                <div class="swatch__info"><span class="swatch__name">Navegación · bg/<wbr>nav/<wbr>primary</span><span class="swatch__hex">#1D2E69</span></div>
+              </div>
+              <div class="swatch">
+                <div class="swatch__color" style="--swatch: #0E131F"></div>
+                <div class="swatch__info"><span class="swatch__name">Texto · text/<wbr>primary</span><span class="swatch__hex">#0E131F</span></div>
+              </div>
+              <div class="swatch">
+                <div class="swatch__color" style="--swatch: #626671"></div>
+                <div class="swatch__info"><span class="swatch__name">Texto secundario · text/<wbr>secondary</span><span class="swatch__hex">#626671</span></div>
+              </div>
+              <div class="swatch">
+                <div class="swatch__color" style="--swatch: #D8DEE9"></div>
+                <div class="swatch__info"><span class="swatch__name">Borde · border/<wbr>default</span><span class="swatch__hex">#D8DEE9</span></div>
+              </div>
+              <div class="swatch">
+                <div class="swatch__color" style="--swatch: #F4F7FA"></div>
+                <div class="swatch__info"><span class="swatch__name">Fondo · bg/<wbr>surface/<wbr>page</span><span class="swatch__hex">#F4F7FA</span></div>
+              </div>
+              <div class="swatch">
+                <div class="swatch__color" style="--swatch: #38A86A"></div>
+                <div class="swatch__info"><span class="swatch__name">Éxito · bg/<wbr>success/<wbr>primary</span><span class="swatch__hex">#38A86A</span></div>
+              </div>
+              <div class="swatch">
+                <div class="swatch__color" style="--swatch: #FEB238"></div>
+                <div class="swatch__info"><span class="swatch__name">Advertencia · bg/<wbr>warning/<wbr>primary</span><span class="swatch__hex">#FEB238</span></div>
+              </div>
+              <div class="swatch">
+                <div class="swatch__color" style="--swatch: #B50000"></div>
+                <div class="swatch__info"><span class="swatch__name">Error · text/<wbr>error</span><span class="swatch__hex">#B50000</span></div>
+              </div>
+            </div>
+
+            <h3 class="case-ds__title" style="margin-top: 2.5rem">Tipografía · Roboto</h3>
+            <ul class="type-scale">
+              <li><span class="type-scale__sample" style="font-family: 'Roboto', sans-serif; font-size: 1.5rem; font-weight: 600">Aa Título de página</span><span
+                  class="type-scale__meta">Headline 2xl · 24/32 · SemiBold</span></li>
+              <li><span class="type-scale__sample" style="font-family: 'Roboto', sans-serif; font-size: 1rem; font-weight: 600">Aa Título de tarjeta</span><span
+                  class="type-scale__meta">Title md · 16/20 · SemiBold</span></li>
+              <li><span class="type-scale__sample" style="font-family: 'Roboto', sans-serif; font-size: 0.875rem; font-weight: 400">Aa Texto y campos</span><span
+                  class="type-scale__meta">Body sm · 14/20 · Regular</span></li>
+              <li><span class="type-scale__sample" style="font-family: 'Roboto', sans-serif; font-size: 0.8125rem; font-weight: 500">Aa Encabezado de tabla</span><span
+                  class="type-scale__meta">Label table · 13/16 · Medium</span></li>
+            </ul>
+            <p class="type-scale__meta" style="margin-top: 1rem">16 estilos de texto en una sola familia.</p>
+          </div>
+
+          <div>
+            <h3 class="case-ds__title">Componentes en uso</h3>
+            <figure style="margin: 0">
+              <img class="case-desktop" src="../assets/images/aptimo/nuevo-concepto.png" width="1440" height="840"
+                alt="Modal para crear un concepto en Aptimo, con campos de texto, buscadores, selectores, interruptores y botones"
+                loading="lazy">
+            </figure>
+            <p class="type-scale__meta" style="margin-top: 1rem; text-align: left">Modal, campos, selectores,
+              interruptores, etiquetas de estado y botones de la librería.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 ANTES Y DESPUÉS -->
+    <section class="section section-light">
+      <div class="section-container">
+        <div class="case-block">
+          <div>
+            <span class="eyebrow"><b>05</b> · Diseño final</span>
+            <h2 class="title-primary">Antes y después</h2>
+          </div>
+          <div class="case-block__body">
+            <p>Tres de las seis pantallas, frente a su versión original. En las tres el contenido es el mismo; lo que
+              cambia es la jerarquía.</p>
+          </div>
+        </div>
+
+        <div class="case-compare">
+          <h3 class="case-ds__title case-compare__title">Generación de liquidación</h3>
+          <figure>
+            <span class="case-compare__tag">Antes</span>
+            <img class="case-desktop" src="../assets/images/aptimo/liquidacion-antes.png" width="1440" height="1403"
+              alt="Pantalla original de generación de liquidación, con botones de colores y el resumen en tablas grises al pie"
+              loading="lazy">
+            <figcaption>Botones de colores sin jerarquía, y el total a pagar al final de una pantalla de 1.400 px.</figcaption>
+          </figure>
+          <figure>
+            <span class="case-compare__tag case-compare__tag--after">Después</span>
+            <img class="case-desktop" src="../assets/images/aptimo/liquidacion-despues.png" width="1440" height="880"
+              alt="Generación de liquidación rediseñada, con un indicador de estados y el resumen fijo a la derecha"
+              loading="lazy">
+            <figcaption>El estado del documento visible en el encabezado, y el resumen con el total y la acción
+              principal siempre a la vista.</figcaption>
+          </figure>
+        </div>
+
+        <div class="case-compare">
+          <h3 class="case-ds__title case-compare__title">Estado de cuenta</h3>
+          <figure>
+            <span class="case-compare__tag">Antes</span>
+            <img class="case-desktop" src="../assets/images/aptimo/estado-antes.png" width="1440" height="1454"
+              alt="Pantalla original de estado de cuenta, con dos filas de pestañas y el desglose de valores debajo de la tabla"
+              loading="lazy">
+            <figcaption>Dieciséis pestañas en dos filas, y el desglose de valores separado de la tabla que lo
+              explica.</figcaption>
+          </figure>
+          <figure>
+            <span class="case-compare__tag case-compare__tag--after">Después</span>
+            <img class="case-desktop" src="../assets/images/aptimo/estado-despues.png" width="1440" height="840"
+              alt="Estado de cuenta rediseñado, con el resumen y los últimos pagos junto a la tabla"
+              loading="lazy">
+            <figcaption>El resumen junto a la tabla, del valor facturado al saldo pendiente, y los últimos pagos
+              debajo.</figcaption>
+          </figure>
+        </div>
+
+        <div class="case-compare">
+          <h3 class="case-ds__title case-compare__title">Mayor de cuentas</h3>
+          <figure>
+            <span class="case-compare__tag">Antes</span>
+            <img class="case-desktop" src="../assets/images/aptimo/mayor-antes.png" width="1440" height="1521"
+              alt="Pantalla original del mayor de cuentas, con filtros en tablas y todas las cuentas expandidas"
+              loading="lazy">
+            <figcaption>Filtros dentro de una tabla y todas las cuentas abiertas a la vez.</figcaption>
+          </figure>
+          <figure>
+            <span class="case-compare__tag case-compare__tag--after">Después</span>
+            <img class="case-desktop" src="../assets/images/aptimo/mayor-despues.png" width="1440" height="840"
+              alt="Mayor de cuentas rediseñado, con filtros en una tarjeta y las cuentas en acordeones ordenados por código"
+              loading="lazy">
+            <figcaption>Filtros en una sola fila y las cuentas ordenadas por código, cada una con su saldo anterior a
+              la vista.</figcaption>
+          </figure>
+        </div>
+
+        <h3 class="case-ds__title" style="margin-top: 4rem">Más pantallas</h3>
+        <div class="case-gallery">
+          <figure>
+            <img class="case-desktop" src="../assets/images/aptimo/bandeja.png" width="1440" height="840"
+              alt="Bandeja de locales comerciales con la tabla de trámites y sus estados" loading="lazy">
+            <figcaption><b>Bandeja.</b> Trámites con su estado de flujo y su estado financiero, cada uno en su
+              columna.</figcaption>
+          </figure>
+          <figure>
+            <img class="case-desktop" src="../assets/images/aptimo/ficha-empleado.png" width="1440" height="840"
+              alt="Ficha del empleado con el nombre en el encabezado y el formulario de datos personales en pestañas"
+              loading="lazy">
+            <figcaption><b>Ficha del empleado.</b> El nombre como título, una sola acción para guardar y los datos
+              agrupados en pestañas.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 RESULTADOS -->
+    <section class="section section-dark">
+      <div class="section-container">
+        <div class="case-block">
+          <div>
+            <span class="eyebrow"><b>06</b> · Resultados</span>
+            <h2 class="title-primary">Qué se logró</h2>
+          </div>
+          <div class="case-block__body">
+            <p>Una librería publicada y documentada, y seis pantallas que demuestran cómo se aplica: cada una construida
+              solo con sus componentes, con las mismas reglas para acciones, estados, resúmenes y navegación.</p>
+            <p><span class="todo">[Impacto: ej. el equipo adoptó la librería para las pantallas nuevas, o el tiempo de
+                diseño de una pantalla bajó de X a Y.]</span></p>
+          </div>
+        </div>
+
+        <dl class="case-stats">
+          <div>
+            <dt>339</dt>
+            <dd>variables en cinco colecciones, con modo claro y oscuro y valores para escritorio y móvil</dd>
+          </div>
+          <div>
+            <dt>21</dt>
+            <dd>familias de componentes con variantes, documentadas en la librería</dd>
+          </div>
+          <div>
+            <dt>6</dt>
+            <dd>pantallas rediseñadas en los módulos de Rentas, Contabilidad y Recursos Humanos</dd>
+          </div>
+        </dl>
+
+        <div class="case-columns" style="margin-top: 3.5rem">
+          <div class="case-list">
+            <h3 class="case-list__title">Aprendizajes</h3>
+            <ul>
+              <li>Las inconsistencias no aparecen dentro de una pantalla, sino entre pantallas. Revisarlas una al lado
+                de la otra fue lo que reveló los patrones a unificar.</li>
+              <li>Corregir en la librería y no en la pantalla cuesta más al principio, pero hace que cada pantalla nueva
+                herede las decisiones.</li>
+              <li>Los datos de ejemplo también se diseñan: cuando los totales cuadran, el diseño se revisa en serio y
+                no como una maqueta.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="contact">
+      <div class="section-container">
+        <div class="contact__card">
+          <div class="contact__intro">
+            <span class="eyebrow"><b>Disponible</b> · Freelance y full-time</span>
+            <h2 class="title-primary title-contact">Construyamos tu próximo mundo digital</h2>
+            <p class="text-k text-contact">Escríbeme si tienes una interfaz por diseñar, un sitio por construir o una idea que quieras llevar a pantalla.</p>
+          </div>
+          <div class="contact__flex">
+            <a href="https://www.linkedin.com/in/erick-caceres-m/" target="_blank" rel="noopener" class="link-k">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg>
+              <span>linkedin.com/in/erick-caceres-m</span>
+            </a>
+            <a href="mailto:erickcaceresm@gmail.com?subject=Contact from erickcaceres website" class="link-k">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>
+              <span>erickcaceresm@gmail.com</span>
+            </a>
+            <a href="https://wa.me/51982287199" target="_blank" rel="noopener" class="link-k" aria-label="Escríbeme por WhatsApp al +51 982287199">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" /><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" /></svg>
+              <span>+51 982287199</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer-credit">© 2026 Diseñado y construido por Erick Caceres</p>
+      <a class="footer__top" href="#">Volver arriba<svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg></a>
+    </div>
+  </footer>
+
+  <script src="../assets/js/script.js"></script>
+</body>
+
+</html>
