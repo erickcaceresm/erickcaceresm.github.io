@@ -3,7 +3,6 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/svg+xml" href="./assets/images/favicon-ec.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,10 +21,12 @@
   <meta property="og:description"
     content="Erick Caceres, diseñador UI y desarrollador front-end en Lima, Perú. Diseño interfaces en Figma y las llevo a código. Disponible para proyectos freelance y posiciones full-time.">
   <meta property="og:url" content="https://erickcaceresm.github.io/">
-  <!-- Ideal: una imagen propia de 1200x630 (ej. assets/images/og-image.jpg) -->
-  <meta property="og:image" content="https://erickcaceresm.github.io/assets/images/erick-caceres-photo.png">
-  <meta property="og:image:alt" content="Erick Caceres">
-  <meta name="twitter:card" content="summary">
+  <!-- Imagen para redes en JPEG 1200×630: no todas las plataformas muestran WebP en la vista previa -->
+  <meta property="og:image" content="https://erickcaceresm.github.io/assets/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Erick Caceres, diseñador UI y desarrollador front-end, junto a las portadas de los casos Aptimo y Tribune">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
 
 <body>
@@ -42,7 +43,7 @@
         <li><a href="cv-erick-caceres.pdf" target="_blank" class="btn-k btn-k--secondary btn-k--small">Ver CV</a></li>
       </ul>
       <div class="nav-k__actions">
-        <button class="nav__toggler">
+        <button class="nav__toggler" aria-label="Abrir menú" aria-expanded="false">
           <span></span>
         </button>
       </div>
@@ -52,7 +53,7 @@
     <section class="hero">
       <canvas class="hero__city" id="city" aria-hidden="true"></canvas>
       <div class="hero__content">
-        <p class="hero__label">Diseñador UI &amp; Desarrollador Front-end</p>
+        <p class="hero__label">Diseñador UI &amp; Desarrollador <span style="white-space: nowrap">Front-end</span></p>
         <h1 class="hero__title"><span class="hero__name">Erick</span> Caceres</h1>
         <p class="hero__kana" lang="ja" aria-hidden="true">エリック・カセレス</p>
         <p class="hero__copy">Diseño mundos digitales y los construyo yo mismo: interfaces pensadas en Figma y llevadas
@@ -87,7 +88,7 @@
             <span class="eyebrow"><b>Trabajo seleccionado</b> · 6 proyectos</span>
             <h2 class="title-primary">Proyectos</h2>
           </div>
-          <p class="section-head__intro">Sitios web, landing pages y plataformas en los que diseñé la interfaz, la llevé
+          <p class="section-head__intro">Apps, plataformas, sitios web y landing pages en los que diseñé la interfaz, la llevé
             a código o ambas cosas.</p>
         </div>
         <div class="flex-card-project">
@@ -188,7 +189,7 @@
                   <path d="M7 17 17 7M8 7h9v9" />
                 </svg></div>
               <img src="./assets/images/smartbrands-portada.webp" width="1600" height="844"
-                alt="Portada de la website de Smart Brands" loading="lazy">
+                alt="Portada de la website de SmartBrands" loading="lazy">
             </figure>
             <div class="card-project__info">
               <h3 class="card-project__title">
@@ -221,7 +222,7 @@
             </figure>
             <div class="card-project__info">
               <h3 class="card-project__title">
-                <a class="card-project__link" href="https://biolink.site" target="_blank" rel="noopener">Biolink<svg
+                <a class="card-project__link" href="https://biolink.site" target="_blank" rel="noopener">BioLink<svg
                     class="card-project__arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                     aria-hidden="true">
@@ -309,7 +310,7 @@
               diseño la interfaz, armo su sistema de componentes y también la maqueto, para que la esencia del diseño no
               se pierda al pasar a código.</p>
             <p>En más de 9 años he pasado por plataformas de apuestas, educación, agencias, consultoría de datos y
-              sistemas CRM, trabajando con equipos de Perú, Colombia, Argentina y Ecuador.</p>
+              sistemas de gestión, trabajando con equipos de Perú, Colombia, Argentina y Ecuador.</p>
             <div class="affin">
               <p class="label">Afinidades</p>
               <ul class="affin__list">
@@ -378,7 +379,7 @@
                 </span>
                 <h4 class="service__title">Design Systems</h4>
                 <p class="service__text">Creo y documento design systems escalables: una sola fuente de verdad para
-                  diseño y desarrollo que acelera cada entrega</p>
+                  diseño y desarrollo que acelera cada entrega.</p>
               </li>
             </ul>
             <div class="phase__ai">
@@ -522,7 +523,7 @@
               </svg>
               <span>linkedin.com/in/erick-caceres-m</span>
             </a>
-            <a href="mailto:erickcaceresm@gmail.com?subject=Contact from erickcaceres website" class="link-k">
+            <a href="mailto:erickcaceresm@gmail.com?subject=Contacto%20desde%20tu%20portfolio" class="link-k">
               <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                 fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
                 aria-hidden="true">

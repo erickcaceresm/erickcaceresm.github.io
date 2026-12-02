@@ -21,7 +21,10 @@ function allEventListners() {
 // togglerClick function
 function togglerClick() {
   navToggler.classList.toggle('toggler-open');
-  navMenu.classList.toggle('open');
+  var open = navMenu.classList.toggle('open');
+  // Estado del menú para lectores de pantalla
+  navToggler.setAttribute('aria-expanded', open);
+  navToggler.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
 }
 
 // navLinkClick function
