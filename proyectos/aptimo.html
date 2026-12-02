@@ -20,7 +20,11 @@
   <meta property="og:description"
     content="Rediseño de Aptimo, sistema de gestión de Todotek, sobre una librería de componentes y variables construida en Figma.">
   <meta property="og:url" content="https://erickcaceresm.github.io/proyectos/aptimo.html">
-  <meta property="og:image" content="https://erickcaceresm.github.io/assets/images/aptimo/aptimo-portada.png">
+  <!-- Imagen para redes en JPEG 1200×630: no todas las plataformas muestran WebP en la vista previa -->
+  <meta property="og:image" content="https://erickcaceresm.github.io/assets/images/aptimo/aptimo-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dos pantallas de Aptimo sobre fondo azul marino: generación de liquidación y bandeja de locales comerciales">
   <meta name="twitter:card" content="summary_large_image">
 </head>
 
@@ -87,7 +91,7 @@
         </dl>
 
         <figure class="case-hero__shot case-hero__cover">
-          <img src="../assets/images/aptimo/aptimo-portada.png" width="1600" height="900"
+          <img src="../assets/images/aptimo/aptimo-portada.webp" width="1600" height="900" fetchpriority="high"
             alt="Dos pantallas de Aptimo sobre fondo azul marino: generación de liquidación con su resumen y, detrás, la bandeja de locales comerciales">
         </figure>
       </div>
@@ -238,7 +242,7 @@
         <div class="case-compare" style="margin-top: 3rem">
           <figure>
             <span class="case-compare__tag">Alternativa descartada</span>
-            <img class="case-desktop" src="../assets/images/aptimo/opcion-b.png" width="1440" height="840"
+            <img class="case-desktop" src="../assets/images/aptimo/opcion-b.webp" width="1440" height="840"
               alt="Variante del estado de cuenta con los datos del contribuyente en una tarjeta lateral sobre el resumen"
               loading="lazy">
             <figcaption><b>Tarjeta lateral.</b> Agrupa todo el contexto en una columna, pero la alarga hasta el borde
@@ -246,7 +250,7 @@
           </figure>
           <figure>
             <span class="case-compare__tag case-compare__tag--after">Alternativa elegida</span>
-            <img class="case-desktop" src="../assets/images/aptimo/estado-despues.png" width="1440" height="840"
+            <img class="case-desktop" src="../assets/images/aptimo/estado-despues.webp" width="1440" height="840"
               alt="Estado de cuenta con el nombre del contribuyente y su estado en el encabezado de la página"
               loading="lazy">
             <figcaption><b>Encabezado.</b> El nombre y el estado del contribuyente quedan donde se leen primero, sin
@@ -351,7 +355,7 @@
           <div>
             <h3 class="case-ds__title">Componentes en uso</h3>
             <figure style="margin: 0">
-              <img class="case-desktop" src="../assets/images/aptimo/nuevo-concepto.png" width="1440" height="840"
+              <img class="case-desktop" src="../assets/images/aptimo/nuevo-concepto.webp" width="1440" height="840"
                 alt="Modal para crear un concepto en Aptimo, con campos de texto, buscadores, selectores, interruptores y botones"
                 loading="lazy">
             </figure>
@@ -380,7 +384,7 @@
           <h3 class="case-ds__title case-compare__title">Generación de liquidación</h3>
           <figure>
             <span class="case-compare__tag">Antes</span>
-            <img class="case-desktop" src="../assets/images/aptimo/liquidacion-antes.png" width="1440" height="1403"
+            <img class="case-desktop" src="../assets/images/aptimo/liquidacion-antes.webp" width="1440" height="1403"
               alt="Pantalla original de generación de liquidación, con botones de colores y el resumen en tablas grises al pie"
               loading="lazy">
             <figcaption>Botones de colores sin jerarquía, y el total a pagar al final de una pantalla de 1.400 px.
@@ -388,7 +392,7 @@
           </figure>
           <figure>
             <span class="case-compare__tag case-compare__tag--after">Después</span>
-            <img class="case-desktop" src="../assets/images/aptimo/liquidacion-despues.png" width="1440" height="880"
+            <img class="case-desktop" src="../assets/images/aptimo/liquidacion-despues.webp" width="1440" height="880"
               alt="Generación de liquidación rediseñada, con un indicador de estados y el resumen fijo a la derecha"
               loading="lazy">
             <figcaption>El estado del documento visible en el encabezado, y el resumen con el total y la acción
@@ -400,7 +404,7 @@
           <h3 class="case-ds__title case-compare__title">Estado de cuenta</h3>
           <figure>
             <span class="case-compare__tag">Antes</span>
-            <img class="case-desktop" src="../assets/images/aptimo/estado-antes.png" width="1440" height="1454"
+            <img class="case-desktop" src="../assets/images/aptimo/estado-antes.webp" width="1440" height="1454"
               alt="Pantalla original de estado de cuenta, con dos filas de pestañas y el desglose de valores debajo de la tabla"
               loading="lazy">
             <figcaption>Dieciséis pestañas en dos filas, y el desglose de valores separado de la tabla que lo
@@ -408,7 +412,7 @@
           </figure>
           <figure>
             <span class="case-compare__tag case-compare__tag--after">Después</span>
-            <img class="case-desktop" src="../assets/images/aptimo/estado-despues.png" width="1440" height="840"
+            <img class="case-desktop" src="../assets/images/aptimo/estado-despues.webp" width="1440" height="840"
               alt="Estado de cuenta rediseñado, con el resumen y los últimos pagos junto a la tabla" loading="lazy">
             <figcaption>El resumen junto a la tabla, del valor facturado al saldo pendiente, y los últimos pagos
               debajo.</figcaption>
@@ -419,14 +423,14 @@
           <h3 class="case-ds__title case-compare__title">Mayor de cuentas</h3>
           <figure>
             <span class="case-compare__tag">Antes</span>
-            <img class="case-desktop" src="../assets/images/aptimo/mayor-antes.png" width="1440" height="1521"
+            <img class="case-desktop" src="../assets/images/aptimo/mayor-antes.webp" width="1440" height="1521"
               alt="Pantalla original del mayor de cuentas, con filtros en tablas y todas las cuentas expandidas"
               loading="lazy">
             <figcaption>Filtros dentro de una tabla y todas las cuentas abiertas a la vez.</figcaption>
           </figure>
           <figure>
             <span class="case-compare__tag case-compare__tag--after">Después</span>
-            <img class="case-desktop" src="../assets/images/aptimo/mayor-despues.png" width="1440" height="840"
+            <img class="case-desktop" src="../assets/images/aptimo/mayor-despues.webp" width="1440" height="840"
               alt="Mayor de cuentas rediseñado, con filtros en una tarjeta y las cuentas en acordeones ordenados por código"
               loading="lazy">
             <figcaption>Filtros en una sola fila y las cuentas ordenadas por código, cada una con su saldo anterior a
@@ -437,13 +441,13 @@
         <h3 class="case-ds__title" style="margin-top: 4rem">Más pantallas</h3>
         <div class="case-gallery">
           <figure>
-            <img class="case-desktop" src="../assets/images/aptimo/bandeja.png" width="1440" height="840"
+            <img class="case-desktop" src="../assets/images/aptimo/bandeja.webp" width="1440" height="840"
               alt="Bandeja de locales comerciales con la tabla de trámites y sus estados" loading="lazy">
             <figcaption><b>Bandeja.</b> Trámites con su estado de flujo y su estado financiero, cada uno en su
               columna.</figcaption>
           </figure>
           <figure>
-            <img class="case-desktop" src="../assets/images/aptimo/ficha-empleado.png" width="1440" height="840"
+            <img class="case-desktop" src="../assets/images/aptimo/ficha-empleado.webp" width="1440" height="840"
               alt="Ficha del empleado con el nombre en el encabezado y el formulario de datos personales en pestañas"
               loading="lazy">
             <figcaption><b>Ficha del empleado.</b> El nombre como título, una sola acción para guardar y los datos

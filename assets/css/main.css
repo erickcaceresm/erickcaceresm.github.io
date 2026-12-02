@@ -2194,8 +2194,9 @@ button:focus:not(:focus-visible) {
   border: 3.6cqw solid #0B0C0E;
   border-radius: 11.6cqw;
   box-shadow: 0 0 0 1.5px #3A3F47, var(--shot-shadow);
-  box-sizing: border-box;
+  box-sizing: content-box;
   max-width: none;
+  width: calc(100% - 7.2cqw);
 }
 .case-phone::before {
   background: #0B0C0E;
@@ -2229,6 +2230,32 @@ button:focus:not(:focus-visible) {
   .case-ds__shot {
     margin: auto;
   }
+}
+
+.case-sheet {
+  margin: 3rem 0 0;
+}
+@media (min-width: 60rem) {
+  .case-sheet {
+    margin-top: 4rem;
+  }
+}
+.case-sheet img {
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  display: block;
+  height: auto;
+  width: 100%;
+}
+.case-sheet figcaption {
+  color: var(--color-gray-200);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  margin-top: 0.75rem;
+}
+.case-sheet figcaption b {
+  color: var(--color-gray-300);
+  font-weight: 600;
 }
 
 .case-desktop {

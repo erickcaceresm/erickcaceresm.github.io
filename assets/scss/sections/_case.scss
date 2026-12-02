@@ -496,17 +496,23 @@
     margin-inline: auto;
   }
 
-  // El bisel es el borde de la imagen; el radio interior sale solo (radio − borde)
+  // El bisel es el borde de la imagen; el radio interior sale solo (radio − borde).
+  // content-box: la proporción (9:16 o 9:20) se aplica solo a la pantalla y el bisel
+  // se suma por fuera. Con border-box la pantalla quedaba más angosta que la captura
+  // y object-fit: cover recortaba los costados.
   .case-screen {
-    border: 3.6cqw solid $frame;
+    $bezel: 3.6cqw;
+
+    border: $bezel solid $frame;
     // Radio interior ≈ 8cqw: las capturas son rectangulares y una curva mayor
     // se come la hora de la barra de estado (queda a ~5cqw del borde)
     border-radius: 11.6cqw;
     box-shadow:
       0 0 0 1.5px $metal,
       var(--shot-shadow);
-    box-sizing: border-box;
+    box-sizing: content-box;
     max-width: none;
+    width: calc(100% - #{$bezel * 2});
   }
 
   // Isla de la cámara
@@ -546,6 +552,35 @@
 
   @include mq-down(md) {
    margin: auto;
+  }
+}
+
+// Lámina a todo el ancho (ej. muestra de componentes), debajo de .case-ds
+.case-sheet {
+  margin: 3rem 0 0;
+
+  @include mq(lg) {
+    margin-top: 4rem;
+  }
+
+  img {
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+    display: block;
+    height: auto;
+    width: 100%;
+  }
+
+  figcaption {
+    color: var(--color-gray-200);
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+    margin-top: 0.75rem;
+
+    b {
+      color: var(--color-gray-300);
+      font-weight: 600;
+    }
   }
 }
 

@@ -18,7 +18,11 @@
   <meta property="og:title" content="Tribune · Caso de estudio de diseño UI">
   <meta property="og:description" content="Caso de estudio de diseño UI: Tribune, red social latinoamericana para debatir noticias y temas de actualidad. 59 pantallas móviles diseñadas en Figma con su design system.">
   <meta property="og:url" content="https://erickcaceresm.github.io/proyectos/tribune.html">
-  <meta property="og:image" content="https://erickcaceresm.github.io/assets/images/tribune/tribune-portada.jpg">
+  <!-- Imagen para redes en JPEG 1200×630: no todas las plataformas muestran WebP en la vista previa -->
+  <meta property="og:image" content="https://erickcaceresm.github.io/assets/images/tribune/tribune-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cinco pantallas de la app Tribune en teléfonos: inicio de sesión, bienvenida, perfil, notificaciones y tendencias">
   <meta name="twitter:card" content="summary_large_image">
 </head>
 
@@ -78,7 +82,7 @@
         </dl>
 
         <figure class="case-hero__shot case-hero__cover">
-          <img src="../assets/images/tribune/tribune-portada.jpg" width="1600" height="900"
+          <img src="../assets/images/tribune/tribune-portada.webp" width="1600" height="900" fetchpriority="high"
             alt="Cinco pantallas de la app Tribune en teléfonos: inicio de sesión, bienvenida, perfil de usuario, notificaciones y tendencias">
         </figure>
       </div>
@@ -280,6 +284,14 @@
             </figure>
           </div>
         </div>
+
+        <figure class="case-sheet">
+          <img src="../assets/images/tribune/componentes.webp" width="1600" height="900"
+            alt="Componentes de Tribune agrupados en tres tarjetas: publicaciones de texto y encuesta; filas de usuario, notificación, tendencia y burbujas de chat; y botones, campos, pestañas, chips y avatares"
+            loading="lazy">
+          <figcaption><b>Una muestra de los 36 componentes.</b> Publicaciones, personas y actividad, y la base de
+            controles, con el contenido real de la app.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -300,7 +312,7 @@
         <h3 class="case-ds__title">Entrar e informarse</h3>
         <div class="case-gallery case-gallery--mobile">
           <figure>
-            <div class="case-phone"><img class="case-screen" src="../assets/images/tribune/onboarding.jpg" width="360" height="800" alt="Pantalla de bienvenida de Tribune" loading="lazy"></div>
+            <div class="case-phone"><img class="case-screen" src="../assets/images/tribune/onboarding.webp" width="360" height="800" alt="Pantalla de bienvenida de Tribune" loading="lazy"></div>
             <figcaption><b>Bienvenida.</b> Tres pasos que presentan la app.</figcaption>
           </figure>
           <figure>
@@ -308,11 +320,11 @@
             <figcaption><b>Tendencias.</b> Lo más comentado y las noticias del momento.</figcaption>
           </figure>
           <figure>
-            <div class="case-phone"><img class="case-screen" src="../assets/images/tribune/noticia.jpg" width="360" height="800" alt="Detalle de una noticia en Tribune" loading="lazy"></div>
+            <div class="case-phone"><img class="case-screen" src="../assets/images/tribune/noticia.webp" width="360" height="800" alt="Detalle de una noticia en Tribune" loading="lazy"></div>
             <figcaption><b>Noticia.</b> Lectura con la fuente y la fecha visibles.</figcaption>
           </figure>
           <figure>
-            <div class="case-phone"><img class="case-screen" src="../assets/images/tribune/notificaciones.jpg" width="360" height="800" alt="Lista de notificaciones en Tribune" loading="lazy"></div>
+            <div class="case-phone"><img class="case-screen" src="../assets/images/tribune/notificaciones.webp" width="360" height="800" alt="Lista de notificaciones en Tribune" loading="lazy"></div>
             <figcaption><b>Notificaciones.</b> La actividad de las personas que sigues.</figcaption>
           </figure>
         </div>
@@ -320,7 +332,7 @@
         <h3 class="case-ds__title" style="margin-top: 3rem">Participar y conectar</h3>
         <div class="case-gallery case-gallery--mobile">
           <figure>
-            <div class="case-phone"><img class="case-screen" src="../assets/images/tribune/encuesta.png" width="360" height="800" alt="Compositor de Tribune con una encuesta: pregunta, tres opciones y duración de un día" loading="lazy"></div>
+            <div class="case-phone"><img class="case-screen" src="../assets/images/tribune/encuesta.webp" width="360" height="800" alt="Compositor de Tribune con una encuesta: pregunta, tres opciones y duración de un día" loading="lazy"></div>
             <figcaption><b>Encuesta.</b> Uno de los cuatro formatos de publicación.</figcaption>
           </figure>
           <figure>
@@ -329,11 +341,11 @@
               respuestas y multimedia.</figcaption>
           </figure>
           <figure>
-            <div class="case-phone"><img class="case-screen" src="../assets/images/tribune/mensajes.jpg" width="360" height="800" alt="Bandeja de mensajes de Tribune" loading="lazy"></div>
+            <div class="case-phone"><img class="case-screen" src="../assets/images/tribune/mensajes.webp" width="360" height="800" alt="Bandeja de mensajes de Tribune" loading="lazy"></div>
             <figcaption><b>Mensajes.</b> Contactos en línea y conversaciones.</figcaption>
           </figure>
           <figure>
-            <div class="case-phone"><img class="case-screen" src="../assets/images/tribune/sin-conexion.png" width="360" height="800" alt="Pantalla de inicio de Tribune sin conexión, con un ícono de wifi tachado y un botón para reintentar" loading="lazy"></div>
+            <div class="case-phone"><img class="case-screen" src="../assets/images/tribune/sin-conexion.webp" width="360" height="800" alt="Pantalla de inicio de Tribune sin conexión, con un ícono de wifi tachado y un botón para reintentar" loading="lazy"></div>
             <figcaption><b>Sin conexión.</b> Uno de los estados de la app: qué pasó y cómo volver a
               intentarlo.</figcaption>
           </figure>
