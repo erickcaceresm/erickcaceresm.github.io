@@ -73,7 +73,9 @@ var acc = document.getElementsByClassName("accordion");
   if (!cv) return; // páginas sin hero (ej. casos de estudio)
   var ctx = cv.getContext('2d');
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var W = 0, H = 0, bg = null, parts = [], raf = 0;
+  var W = 0, H = 0, sky = null, layers = [], parts = [], raf = 0;
+  /* Parallax: cuánto se demora cada plano respecto del scroll (más lejos = más lento) */
+  var DEPTH = { sky: 0.5, layers: [0.38, 0.25, 0.12], parts: 0.2 };
 
   function rng(seed) { return function () { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }; }
 
@@ -89,14 +91,20 @@ var acc = document.getElementsByClassName("accordion");
     parts: ['91,155,255', '245,52,63']
   };
 
-  function paintCity() {
-    var P = PALETTE;
+  function plane() {
     var c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height;
     var g = c.getContext('2d'); var s = cv.width / W; g.scale(s, s);
+    return { c: c, g: g };
+  }
+
+  /* Cielo y tres capas de estructuras en lienzos separados, para moverlos a distinta velocidad */
+  function paintCity() {
+    var P = PALETTE;
+    var base = plane(), g = base.g;
     var r = rng(77);
-    var sky = g.createLinearGradient(0, 0, 0, H);
-    sky.addColorStop(0, P.sky[0]); sky.addColorStop(0.55, P.sky[1]); sky.addColorStop(0.82, P.sky[2]); sky.addColorStop(1, P.sky[3]);
-    g.fillStyle = sky; g.fillRect(0, 0, W, H);
+    var grad = g.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, P.sky[0]); grad.addColorStop(0.55, P.sky[1]); grad.addColorStop(0.82, P.sky[2]); grad.addColorStop(1, P.sky[3]);
+    g.fillStyle = grad; g.fillRect(0, 0, W, H);
     /* resplandor del horizonte */
     var glow = g.createRadialGradient(W * 0.72, H * 0.82, 0, W * 0.72, H * 0.82, W * 0.55);
     glow.addColorStop(0, P.glow[0]); glow.addColorStop(0.45, P.glow[1]); glow.addColorStop(1, P.glow[2]);
@@ -107,9 +115,11 @@ var acc = document.getElementsByClassName("accordion");
       g.beginPath(); g.moveTo(x - 6, H * 0.86); g.lineTo(top - 70, 0); g.lineTo(top + 70, 0); g.lineTo(x + 6, H * 0.86); g.closePath();
       g.fillStyle = b[2]; g.fill();
     });
+    sky = base.c; layers = [];
     var lights = ['#F5343F', '#2F7BFF', '#DCEBFF', '#F5343F', '#FFFFFF']; // rojo, azul y blanco
     /* tres capas de estructuras */
     [[0.34, P.layers[0], 0.42, 26, 70, 0.10], [0.52, P.layers[1], 0.56, 34, 96, 0.16], [0.72, P.layers[2], 0.74, 46, 130, 0.22]].forEach(function (L, li) {
+      var layer = plane(); g = layer.g;
       var x = -20;
       while (x < W + 40) {
         var w = L[3] + r() * L[4];
@@ -139,8 +149,8 @@ var acc = document.getElementsByClassName("accordion");
       var fog = g.createLinearGradient(0, H * 0.55, 0, H);
       fog.addColorStop(0, 'rgba(' + P.fog + ',0)'); fog.addColorStop(1, 'rgba(' + P.fog + ',' + (P.fogAlpha - li * 0.08) + ')');
       g.fillStyle = fog; g.fillRect(0, H * 0.55, W, H * 0.45);
+      layers.push(layer.c);
     });
-    bg = c;
   }
 
   function seedParts() {
@@ -150,12 +160,19 @@ var acc = document.getElementsByClassName("accordion");
   }
 
   function frame(t) {
+    // Con el hero fuera de pantalla no se dibuja, pero el bucle sigue para retomar al volver
+    var sy = still ? 0 : Math.max(0, window.scrollY || 0);
+    if (sy > H) { raf = requestAnimationFrame(frame); return; }
+    var s = cv.width / W;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.drawImage(bg, 0, 0);
-    var s = cv.width / W; ctx.scale(s, s);
+    ctx.fillStyle = PALETTE.sky[0]; ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.drawImage(sky, 0, Math.round(sy * DEPTH.sky * s));
+    for (var l = 0; l < layers.length; l++) ctx.drawImage(layers[l], 0, Math.round(sy * DEPTH.layers[l] * s));
+    ctx.scale(s, s);
+    var py = sy * DEPTH.parts;
     for (var i = 0; i < parts.length; i++) {
       var p = parts[i];
-      var y = still ? p.y : ((p.y - t * 0.001 * p.v) % H + H) % H;
+      var y = (still ? p.y : ((p.y - t * 0.001 * p.v) % H + H) % H) + py;
       var x = p.x + (still ? 0 : Math.sin(t * 0.0006 + p.p) * 8);
       ctx.fillStyle = 'rgba(' + p.c + ',' + (p.a * 0.25) + ')';
       ctx.beginPath(); ctx.arc(x, y, p.s * 3.2, 0, 6.3); ctx.fill();
@@ -195,5 +212,30 @@ var acc = document.getElementsByClassName("accordion");
       if (p < 1) requestAnimationFrame(step);
     }
     setTimeout(function () { requestAnimationFrame(step); }, 300);
+  });
+})();
+
+
+// CASOS DE ESTUDIO: imágenes y bloques aparecen con un fundido suave al entrar en pantalla, una sola vez
+(function () {
+  if (!document.querySelector('.case-hero')) return;
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var items = document.querySelectorAll(
+    '.case-compare > figure, .case-gallery > figure, .case-sheet, .case-ds > div, .steps > li, .case-stats > div, .case-columns > .case-list'
+  );
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('is-visible');
+      io.unobserve(e.target);
+    });
+  }, { rootMargin: '0px 0px -10% 0px' });
+  items.forEach(function (el) {
+    // Escalonado entre hermanos (máx. 3 pasos) para que una fila no aparezca de golpe
+    var i = Array.prototype.indexOf.call(el.parentNode.children, el);
+    el.style.transitionDelay = Math.min(i, 3) * 90 + 'ms';
+    el.classList.add('reveal');
+    io.observe(el);
   });
 })();

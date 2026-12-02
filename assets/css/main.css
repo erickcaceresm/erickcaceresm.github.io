@@ -2313,6 +2313,41 @@ button:focus:not(:focus-visible) {
   color: var(--color-primary-alt);
 }
 
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .case-hero__cover {
+      overflow: clip;
+    }
+    .case-hero__cover img {
+      animation: cover-drift linear both;
+      animation-range: cover 50% cover 100%;
+      animation-timeline: view();
+      will-change: transform;
+    }
+  }
+}
+@keyframes cover-drift {
+  to {
+    transform: translateY(5%) scale(1.12);
+  }
+}
 .xp-hero {
   background: radial-gradient(ellipse at 85% 0%, rgba(245, 52, 63, 0.12), transparent 55%), linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0/100% 48px, linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0/48px 100%, var(--color-surface-100);
   overflow: hidden;

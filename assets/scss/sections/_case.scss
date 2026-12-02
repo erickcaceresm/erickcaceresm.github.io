@@ -643,3 +643,49 @@
     color: var(--color-primary-alt);
   }
 }
+
+// ---------------------------------------------------------------------------
+// Movimiento (se desactiva con "reducir movimiento" del sistema)
+// ---------------------------------------------------------------------------
+
+// Entrada suave: la clase .reveal la agrega script.js, así sin JS todo queda visible
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  &.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+// Portada del caso: al salir de pantalla la imagen se aleja y se agranda un poco (parallax).
+// Escala 1.12 y desplazamiento 5%: el borde superior nunca deja ver un hueco.
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .case-hero__cover {
+      // clip (no hidden): hidden crea un contenedor de scroll y view() mediría la figura, no la página
+      overflow: clip;
+
+      img {
+        animation: cover-drift linear both;
+        animation-range: cover 50% cover 100%;
+        animation-timeline: view();
+        will-change: transform;
+      }
+    }
+  }
+}
+
+@keyframes cover-drift {
+  to {
+    transform: translateY(5%) scale(1.12);
+  }
+}
