@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Caso de estudio de diseño UI y maquetación en React: InboxVIP, plataforma de chat de pago para creadores de contenido, diseñada desde cero a partir de un boceto.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon-ec.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <!-- Capturas de InboxVIP: móvil 375×900 y escritorio 1440×900, sin recortar el campo de mensaje -->
+  <style>
+    .case-screen { aspect-ratio: 5 / 12; }
+    .case-desktop { aspect-ratio: 16 / 10; }
+  </style>
+  <title>InboxVIP · Caso de estudio de diseño UI | Erick Caceres</title>
+  <link rel="canonical" href="https://erickcaceresm.github.io/proyectos/inboxvip.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="InboxVIP · Caso de estudio de diseño UI">
+  <meta property="og:description"
+    content="Plataforma de chat de pago para creadores de contenido: del boceto del fundador al producto en producción, diseñado en Figma y maquetado en React.">
+  <meta property="og:url" content="https://erickcaceresm.github.io/proyectos/inboxvip.html">
+  <!-- Imagen para redes en JPEG 1200×630: no todas las plataformas muestran WebP en la vista previa -->
+  <meta property="og:image" content="https://erickcaceresm.github.io/assets/images/inboxvip/inboxvip-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt"
+    content="Chat de InboxVIP en escritorio y en un teléfono, con interfaz oscura y mensajes en rojo">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body>
+  <header class="header-k">
+    <nav class="nav-k">
+      <a class="logo" href="../index.html" aria-label="Erick Caceres, ir al inicio"><img class="logo__img"
+          src="../assets/images/logo-ec.svg" width="53" height="32" alt=""></a>
+      <ul class="nav-k__menu">
+        <li><a class="nav-k__menu-item" href="../index.html#proyectos">Proyectos</a></li>
+        <li><a class="nav-k__menu-item" href="../index.html#perfil">Perfil</a></li>
+        <li><a class="nav-k__menu-item" href="../index.html#que-hago">Qué hago</a></li>
+        <li><a class="nav-k__menu-item" href="../experiencia.html">Experiencia</a></li>
+        <li><a class="nav-k__menu-item" href="#contacto">Contacto</a></li>
+        <li><a href="../cv-erick-caceres.pdf" target="_blank" class="btn-k btn-k--secondary btn-k--small">Ver CV</a>
+        </li>
+      </ul>
+      <div class="nav-k__actions">
+        <button class="nav__toggler" aria-label="Abrir menú" aria-expanded="false">
+          <span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- PORTADA -->
+    <section class="case-hero">
+      <div class="case-hero__inner">
+        <a class="case-hero__back" href="../index.html#proyectos">
+          <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+          </svg>
+          Proyectos
+        </a>
+        <span class="eyebrow"><b>Caso de estudio</b> · Diseño UI, sistema de diseño y maquetación</span>
+        <h1 class="case-hero__title">InboxVIP</h1>
+        <p class="case-hero__lead">Una plataforma de chat de pago para creadores de contenido: sus seguidores se
+          suscriben para conversar con ellos, enviarles propinas y hacer videollamadas. La diseñé desde cero, a
+          partir de un boceto del fundador, y la maqueté en React hasta su salida a producción.</p>
+
+        <dl class="case-facts">
+          <div>
+            <dt>Cliente</dt>
+            <dd>InboxVIP</dd>
+          </div>
+          <div>
+            <dt>Plataforma</dt>
+            <dd>Aplicación web instalable,</dd>
+            <dd>escritorio y móvil</dd>
+          </div>
+          <div>
+            <dt>Rol</dt>
+            <dd>Diseñador UI</dd>
+            <dd>Maquetador front-end</dd>
+          </div>
+          <div>
+            <dt>Herramienta</dt>
+            <dd>Figma</dd>
+            <dd>React</dd>
+          </div>
+        </dl>
+
+        <figure class="case-hero__shot case-hero__cover">
+          <img src="../assets/images/inboxvip/inboxvip-portada.webp" width="1600" height="900" fetchpriority="high"
+            alt="Chat de InboxVIP en escritorio, con la lista de conversaciones a la izquierda, y en un teléfono con una invitación a videollamada">
+        </figure>
+      </div>
+    </section>
+
+    <!-- 01 CONTEXTO + ROL -->
+    <section class="section section-light">
+      <div class="section-container">
+        <div class="case-block">
+          <div>
+            <span class="eyebrow"><b>01</b> · Contexto</span>
+            <h2 class="title-primary">El reto</h2>
+          </div>
+          <div class="case-block__body">
+            <p>InboxVIP es una mensajería como WhatsApp o Telegram con una diferencia: los seguidores pagan una
+              suscripción semanal para chatear con su creador favorito, y el creador se compromete a responder en un
+              tiempo definido. Si no cumple, el seguidor recupera su dinero.</p>
+            <p>El proyecto empezó con un boceto del fundador y ninguna pantalla diseñada. Había que convertir esa idea
+              en un producto completo para <strong>dos tipos de usuario con necesidades opuestas</strong>: el creador,
+              que configura lo que ofrece, cobra y retira su dinero, y el seguidor, que descubre creadores, paga y
+              conversa.</p>
+            <p>Y como en el centro había pagos (suscripciones, propinas y videollamadas por minuto), el objetivo no era
+              solo que la app se viera bien: cada cobro tenía que ser <strong>claro antes de que ocurriera</strong>.</p>
+          </div>
+        </div>
+
+        <div class="case-columns">
+          <div class="case-list">
+            <h3 class="case-list__title">Lo que hice</h3>
+            <ul>
+              <li>Traduje el boceto del fundador en los flujos completos del creador y del seguidor.</li>
+              <li>Diseñé los wireframes y, sobre ellos, la interfaz de escritorio y móvil en Figma.</li>
+              <li>Definí la identidad visual de la app y su sistema de componentes: encabezados, botones, ventanas
+                emergentes, campos con estados y etiquetas de estado.</li>
+              <li>Diseñé los flujos de pago, videollamada, finanzas, validación de identidad y configuración de
+                cuenta, con sus estados de error y casos límite.</li>
+              <li>Maqueté la interfaz en React y acompañé su salida a producción.</li>
+            </ul>
+          </div>
+          <div class="case-list">
+            <h3 class="case-list__title">Con quién</h3>
+            <ul>
+              <li>Fundador: visión del producto, boceto inicial y validación de cada propuesta</li>
+              <li>Líder de desarrollo: arquitectura, pagos e integración con la interfaz</li>
+              <li>Marketing: comunicación del lanzamiento y presencia en redes</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 PROCESO -->
+    <section class="section section-dark">
+      <div class="section-container">
+        <div class="case-block">
+          <div>
+            <span class="eyebrow"><b>02</b> · Proceso</span>
+            <h2 class="title-primary">Del boceto al producto</h2>
+          </div>
+          <div class="case-block__body">
+            <p>Antes de dibujar pantallas ordené qué podía hacer cada tipo de usuario. Con esos dos mapas, cada
+              pantalla nueva tenía un lugar claro dentro del producto.</p>
+          </div>
+        </div>
+
+        <ol class="steps">
+          <li>
+            <span class="steps__num">01</span>
+            <h3 class="steps__title">Flujos por usuario</h3>
+            <p class="steps__text">Dos recorridos separados, creador y seguidor, con los módulos de cada uno: del
+              ingreso y el registro a las finanzas, la validación de cuenta y la ayuda.</p>
+          </li>
+          <li>
+            <span class="steps__num">02</span>
+            <h3 class="steps__title">Wireframes</h3>
+            <p class="steps__text">Pantallas en escala de grises para validar estructura y contenido con el fundador
+              antes de invertir en lo visual.</p>
+          </li>
+          <li>
+            <span class="steps__num">03</span>
+            <h3 class="steps__title">Identidad y componentes</h3>
+            <p class="steps__text">Una interfaz oscura con un solo color de acción, el rojo de la marca, y una
+              familia tipográfica. Los componentes se armaron a medida que el producto los pedía.</p>
+          </li>
+          <li>
+            <span class="steps__num">04</span>
+            <h3 class="steps__title">Diseño UI</h3>
+            <p class="steps__text">Cada flujo en escritorio y en móvil: chat, perfiles, propuestas, suscripciones,
+              finanzas, videollamadas y configuración.</p>
+          </li>
+          <li>
+            <span class="steps__num">05</span>
+            <h3 class="steps__title">Casos límite</h3>
+            <p class="steps__text">Lo que pasa cuando algo sale mal: contenido rechazado en el registro, un creador
+              desconectado en plena videollamada, uno que ya no acepta seguidores, una cuenta sin suscriptores.</p>
+          </li>
+          <li>
+            <span class="steps__num">06</span>
+            <h3 class="steps__title">Maquetación en React</h3>
+            <p class="steps__text">La interfaz llevada a código, como aplicación web instalable en Android e iOS, con
+              una guía paso a paso para agregarla a la pantalla de inicio.</p>
+          </li>
+        </ol>
+
+        <div class="case-columns" style="margin-top: 3.5rem">
+          <div class="case-list">
+            <h3 class="case-list__title">Flujo del creador</h3>
+            <ul>
+              <li>Ingreso, registro y recuperación de contraseña</li>
+              <li>Mi perfil y mis propuestas</li>
+              <li>Mis suscriptores y mis suscripciones</li>
+              <li>Mis finanzas: balances, transacciones y pagos</li>
+              <li>Validación de identidad y de teléfono</li>
+              <li>Configuración de cuenta, ayuda y cierre de sesión</li>
+            </ul>
+          </div>
+          <div class="case-list">
+            <h3 class="case-list__title">Flujo del seguidor</h3>
+            <ul>
+              <li>Ingreso, registro y recuperación de contraseña</li>
+              <li>Mi perfil y mis suscripciones</li>
+              <li>Activar la cuenta como creador</li>
+              <li>Mis finanzas: transacciones y ayuda con cargos</li>
+              <li>Configuración de cuenta, ayuda y cierre de sesión</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 DECISIONES -->
+    <section class="section section-light">
+      <div class="section-container">
+        <div class="case-block">
+          <div>
+            <span class="eyebrow"><b>03</b> · Decisiones</span>
+            <h2 class="title-primary">Confianza antes que pago</h2>
+          </div>
+          <div class="case-block__body">
+            <p>Pagar por conversar con alguien es una idea nueva para muchas personas. Por eso las decisiones de diseño
+              apuntaron a que cada paso se sintiera conocido y cada cobro, explicado.</p>
+          </div>
+        </div>
+
+        <div class="case-columns">
+          <div class="case-list">
+            <h3 class="case-list__title">Reglas del producto</h3>
+            <ul>
+              <li><strong>Un chat que ya conoces.</strong> Lista de conversaciones a la izquierda, mensajes a la
+                derecha y burbujas propias en rojo: el mismo modelo de las apps de mensajería, para no tener que
+                aprender nada.</li>
+              <li><strong>El precio antes del botón.</strong> La videollamada explica la preautorización y el costo por
+                minuto antes de pagar, y la propina aclara la moneda en la que se cobra.</li>
+              <li><strong>El compromiso a la vista.</strong> Cada creador muestra sus propuestas y su tiempo de
+                respuesta, y la app le recuerda que si no cumple, no cobra.</li>
+              <li><strong>Validar sin bloquear.</strong> La confirmación del correo aparece como un aviso en la bandeja,
+                no como una pantalla que impide usar la app.</li>
+            </ul>
+          </div>
+          <div class="case-list">
+            <h3 class="case-list__title">El registro, de pantalla a panel</h3>
+            <ul>
+              <li>En la primera versión, el registro era una pantalla aparte: dos botones a la izquierda y la
+                bienvenida a la derecha.</li>
+              <li>En la versión final, el formulario se abre como un panel lateral y deja la bienvenida a la vista. El
+                creador configura su precio y sus propuestas sin perder el contexto de qué es InboxVIP.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="case-compare" style="margin-top: 3rem">
+          <figure>
+            <span class="case-compare__tag">Primera versión</span>
+            <img class="case-desktop" src="../assets/images/inboxvip/registro-antes.webp" width="1440" height="900"
+              alt="Primera versión del registro de InboxVIP, con los botones para registrarse como creador o como seguidor a la izquierda y una ilustración de bienvenida a la derecha"
+              loading="lazy">
+            <figcaption><b>Pantalla de registro.</b> Elegir el tipo de cuenta era un paso en sí mismo.</figcaption>
+          </figure>
+          <figure>
+            <span class="case-compare__tag case-compare__tag--after">Versión final</span>
+            <img class="case-desktop" src="../assets/images/inboxvip/registro.webp" width="1440" height="900"
+              alt="Registro final de InboxVIP con un panel lateral donde el creador define el precio de la suscripción y elige sus propuestas"
+              loading="lazy">
+            <figcaption><b>Panel lateral.</b> El creador define precio y propuestas con la bienvenida todavía a la
+              vista.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 DESIGN SYSTEM -->
+    <section class="section section-dark">
+      <div class="section-container">
+        <div class="case-block">
+          <div>
+            <span class="eyebrow"><b>04</b> · Sistema de diseño</span>
+            <h2 class="title-primary">Oscuro, con un solo acento</h2>
+          </div>
+          <div class="case-block__body">
+            <p>La interfaz es oscura para que el contenido de cada conversación sea lo protagonista, y usa un solo
+              color de acción: el rojo de la marca. Una escala de grises separa los fondos, las tarjetas y los textos
+              secundarios.</p>
+            <p>Los estados de un pago o de una validación (exitosa, en curso, pendiente o cancelada) usan siempre la
+              misma etiqueta, para que se lean igual en las finanzas del creador y en las transacciones del
+              seguidor.</p>
+          </div>
+        </div>
+
+        <div class="case-ds">
+          <div>
+            <h3 class="case-ds__title">Color</h3>
+            <div class="swatches">
+              <div class="swatch">
+                <div class="swatch__color" style="--swatch: #E61E28"></div>
+                <div class="swatch__info"><span class="swatch__name">Acción · action/<wbr>primary</span><span
+                    class="swatch__hex">#E61E28</span></div>
+              </div>
+              <div class="swatch">
+                <div class="swatch__color" style="--swatch: #9F161D"></div>
+                <div class="swatch__info"><span class="swatch__name">Mensaje propio · action/<wbr>primary-dark</span><span
+                    class="swatch__hex">#9F161D</span></div>
+              </div>
+              <div class="swatch">
+                <div class="swatch__color" style="--swatch: #000000"></div>
+                <div class="swatch__info"><span class="swatch__name">Encabezado · surface/<wbr>header</span><span
+                    class="swatch__hex">#000000</span></div>
+              </div>
+              <div class="swatch">
+                <div class="swatch__color" style="--swatch: #121212"></div>
+                <div class="swatch__info"><span class="swatch__name">Campos · surface/<wbr>input</span><span
+                    class="swatch__hex">#121212</span></div>
+              </div>
+              <div class="swatch">
+                <div class="swatch__color" style="--swatch: #1A1B1C"></div>
+                <div class="swatch__info"><span class="swatch__name">Tarjetas · surface/<wbr>card</span><span
+                    class="swatch__hex">#1A1B1C</span></div>
+              </div>
+              <div class="swatch">
+                <div class="swatch__color" style="--swatch: #292929"></div>
+                <div class="swatch__info"><span class="swatch__name">Fondo · surface/<wbr>background</span><span
+                    class="swatch__hex">#292929</span></div>
+              </div>
+              <div class="swatch">
+                <div class="swatch__color" style="--swatch: #82888B"></div>
+                <div class="swatch__info"><span class="swatch__name">Acción secundaria · action/<wbr>secondary</span><span
+                    class="swatch__hex">#82888B</span></div>
+              </div>
+              <div class="swatch">
+                <div class="swatch__color" style="--swatch: #8E8E8E"></div>
+                <div class="swatch__info"><span class="swatch__name">Texto secundario · content/<wbr>secondary</span><span
+                    class="swatch__hex">#8E8E8E</span></div>
+              </div>
+              <div class="swatch">
+                <div class="swatch__color" style="--swatch: #ECECEC"></div>
+                <div class="swatch__info"><span class="swatch__name">Texto · content/<wbr>primary</span><span
+                    class="swatch__hex">#ECECEC</span></div>
+              </div>
+            </div>
+
+            <h3 class="case-ds__title" style="margin-top: 2.5rem">Tipografía · Gotham</h3>
+            <ul class="type-scale">
+              <li><span class="type-scale__sample" style="font-size: 1.5rem; font-weight: 900">Aa Logotipo y
+                  titulares</span><span class="type-scale__meta">Gotham Black</span></li>
+              <li><span class="type-scale__sample" style="font-size: 1.125rem; font-weight: 700">Aa Títulos y
+                  botones</span><span class="type-scale__meta">Gotham Bold</span></li>
+              <li><span class="type-scale__sample" style="font-size: 1rem; font-weight: 500">Aa Nombres y
+                  etiquetas</span><span class="type-scale__meta">Gotham Medium</span></li>
+              <li><span class="type-scale__sample" style="font-size: 0.875rem; font-weight: 400">Aa Mensajes y
+                  párrafos</span><span class="type-scale__meta">Gotham Book</span></li>
+            </ul>
+            <p class="type-scale__meta" style="margin-top: 1rem">Cinco pesos de una sola familia. Las muestras usan
+              Montserrat, la alternativa web más cercana.</p>
+          </div>
+
+          <div>
+            <h3 class="case-ds__title">Componentes en uso</h3>
+            <figure class="case-ds__shot">
+              <div class="case-phone">
+                <img class="case-screen" src="../assets/images/inboxvip/m-propuestas.webp" width="375" height="900"
+                  alt="Pantalla Mis propuestas de InboxVIP con el precio de la suscripción, cinco propuestas marcadas y el tiempo de respuesta comprometido"
+                  loading="lazy">
+              </div>
+            </figure>
+          </div>
+        </div>
+
+        <figure class="case-sheet">
+          <img src="../assets/images/inboxvip/componentes.webp" width="1600" height="800"
+            alt="Lámina de componentes de InboxVIP: cuatro variantes de encabezado, botones primario y de contorno, botones para volver, cinco ventanas emergentes, una tarjeta para editar o eliminar una red social y opciones con casilla"
+            loading="lazy">
+          <figcaption><b>Componentes base.</b> Encabezados, botones, ventanas emergentes, tarjetas y opciones con
+            casilla, reutilizados en el registro, el perfil y las propuestas.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 05 DISEÑO FINAL -->
+    <section class="section section-light">
+      <div class="section-container">
+        <div class="case-block">
+          <div>
+            <span class="eyebrow"><b>05</b> · Diseño final</span>
+            <h2 class="title-primary">Las pantallas</h2>
+          </div>
+          <div class="case-block__body">
+            <p>En escritorio, el chat y los pagos conviven en la misma vista: la lista de conversaciones queda fija y
+              cada pago se abre en el panel de la conversación, sin sacar a la persona del chat.</p>
+          </div>
+        </div>
+
+        <figure class="case-sheet" style="margin-top: 0">
+          <img src="../assets/images/inboxvip/chat.webp" width="1440" height="900"
+            alt="Chat de InboxVIP en escritorio con la lista de conversaciones y sus mensajes sin leer a la izquierda y una conversación a la derecha"
+            loading="lazy">
+          <figcaption><b>Chat.</b> Mensajes sin leer en la lista, buscador dentro de la conversación y la videollamada
+            a un clic desde el encabezado.</figcaption>
+        </figure>
+
+        <div class="case-gallery" style="margin-top: 3rem">
+          <figure>
+            <img class="case-desktop" src="../assets/images/inboxvip/videollamada-pago.webp" width="1440"
+              height="900"
+              alt="Pago de una videollamada en InboxVIP, con el aviso de preautorización y el costo por minuto sobre la selección de tarjeta"
+              loading="lazy">
+            <figcaption><b>Pagar videollamada.</b> La preautorización y el costo por minuto se explican antes del
+              botón de pago.</figcaption>
+          </figure>
+          <figure>
+            <img class="case-desktop" src="../assets/images/inboxvip/propina.webp" width="1440" height="900"
+              alt="Envío de una propina en InboxVIP con la moneda indicada, la selección de tarjeta y el campo de monto"
+              loading="lazy">
+            <figcaption><b>Enviar propina.</b> Moneda, tarjeta y monto en un solo panel, dentro de la
+              conversación.</figcaption>
+          </figure>
+        </div>
+
+        <h3 class="case-ds__title" style="margin-top: 4rem">En el teléfono</h3>
+        <div class="case-gallery case-gallery--mobile">
+          <figure>
+            <div class="case-phone"><img class="case-screen" src="../assets/images/inboxvip/m-chat-lista.webp"
+                width="375" height="900"
+                alt="Lista de conversaciones de InboxVIP en móvil con contadores de mensajes sin leer" loading="lazy">
+            </div>
+            <figcaption><b>Conversaciones.</b> La bandeja como pantalla de inicio.</figcaption>
+          </figure>
+          <figure>
+            <div class="case-phone"><img class="case-screen" src="../assets/images/inboxvip/m-chat.webp" width="375"
+                height="900" alt="Conversación de InboxVIP en móvil con burbujas propias en rojo" loading="lazy">
+            </div>
+            <figcaption><b>Chat.</b> Buscar, llamar y más opciones en el encabezado.</figcaption>
+          </figure>
+          <figure>
+            <div class="case-phone"><img class="case-screen" src="../assets/images/inboxvip/m-videollamada.webp"
+                width="375" height="900"
+                alt="Invitación a una videollamada dentro de una conversación de InboxVIP, con el enlace y la duración máxima"
+                loading="lazy"></div>
+            <figcaption><b>Videollamada.</b> La invitación llega como un mensaje más, con su duración máxima.
+            </figcaption>
+          </figure>
+          <figure>
+            <div class="case-phone"><img class="case-screen" src="../assets/images/inboxvip/m-validar-mail.webp"
+                width="375" height="900"
+                alt="Bandeja de InboxVIP con un aviso amarillo para validar el correo antes de recibir suscripciones"
+                loading="lazy"></div>
+            <figcaption><b>Validación.</b> Un aviso en la bandeja, no una pantalla que bloquea.</figcaption>
+          </figure>
+        </div>
+
+        <div class="case-gallery case-gallery--mobile" style="margin-top: 3rem">
+          <figure>
+            <div class="case-phone"><img class="case-screen" src="../assets/images/inboxvip/m-balances.webp"
+                width="375" height="900"
+                alt="Balances del creador en InboxVIP: suscripciones en proceso, saldo total y dinero disponible para retirar"
+                loading="lazy"></div>
+            <figcaption><b>Balances.</b> Cada monto explica cuándo se cobra y por qué.</figcaption>
+          </figure>
+          <figure>
+            <div class="case-phone"><img class="case-screen" src="../assets/images/inboxvip/wireframe-suscripciones.webp"
+                width="375" height="900"
+                alt="Wireframe en escala de grises de la lista de suscripciones con filtros para ordenar por precio"
+                loading="lazy"></div>
+            <figcaption><b>Wireframe.</b> Suscripciones con filtros, validada en grises antes del diseño final.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 IMPLEMENTACIÓN -->
+    <section class="section section-dark">
+      <div class="section-container">
+        <div class="case-block">
+          <div>
+            <span class="eyebrow"><b>06</b> · Implementación</span>
+            <h2 class="title-primary">De Figma a React</h2>
+          </div>
+          <div class="case-block__body">
+            <p>Como diseñé y maqueté la interfaz, el paso a código no perdió el detalle del diseño: los componentes de
+              Figma tienen su equivalente directo en React.</p>
+            <p>Cada pantalla se diseñó en escritorio y en móvil sobre los mismos componentes, así que el responsive se
+              resolvió en el diseño y no en el código: en el teléfono, la lista de conversaciones y el chat pasan a ser
+              dos pantallas, y los pagos se abren a pantalla completa.</p>
+            <p>InboxVIP se publicó como aplicación web instalable, sin pasar por las tiendas. Para eso diseñé una guía
+              paso a paso para agregarla a la pantalla de inicio en Android y en iOS.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 RESULTADOS -->
+    <section class="section section-light">
+      <div class="section-container">
+        <div class="case-block">
+          <div>
+            <span class="eyebrow"><b>07</b> · Resultados</span>
+            <h2 class="title-primary">Qué se logró</h2>
+          </div>
+          <div class="case-block__body">
+            <p><strong>InboxVIP salió a producción.</strong> El producto pasó de un boceto a una aplicación completa,
+              con registro, chat, tres formas de pago, finanzas para el creador y validación de identidad, diseñada y
+              maquetada por la misma persona.</p>
+            <p>Hoy la marca sigue activa en <a href="https://www.instagram.com/inboxvip.ok/" target="_blank"
+                rel="noopener">Instagram ↗</a>.</p>
+          </div>
+        </div>
+
+        <dl class="case-stats">
+          <div>
+            <dt>+200</dt>
+            <dd>pantallas y estados diseñados entre escritorio y móvil</dd>
+          </div>
+          <div>
+            <dt>2</dt>
+            <dd>tipos de usuario, creador y seguidor, cada uno con su flujo completo</dd>
+          </div>
+          <div>
+            <dt>3</dt>
+            <dd>formas de pago: suscripción semanal, propinas y videollamadas por minuto</dd>
+          </div>
+        </dl>
+
+        <div class="case-columns" style="margin-top: 3.5rem">
+          <div class="case-list">
+            <h3 class="case-list__title">Aprendizajes</h3>
+            <ul>
+              <li>Cuando hay dinero de por medio, el texto es parte del diseño: explicar un cobro antes del botón
+                evita más dudas que cualquier ajuste visual.</li>
+              <li>Mapear los flujos de cada usuario antes de diseñar hizo posible sostener más de doscientas pantallas
+                sin perder el orden.</li>
+              <li>Diseñar los casos límite desde el principio, y no al final, ahorró idas y vueltas con desarrollo.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="contact">
+      <div class="section-container">
+        <div class="contact__card">
+          <div class="contact__intro">
+            <span class="eyebrow"><b>Disponible</b> · Freelance y full-time</span>
+            <h2 class="title-primary title-contact">Construyamos tu próximo mundo digital</h2>
+            <p class="text-k text-contact">Escríbeme si tienes una interfaz por diseñar, un sitio por construir o una
+              idea que quieras llevar a pantalla.</p>
+          </div>
+          <div class="contact__flex">
+            <a href="https://www.linkedin.com/in/erick-caceres-m/" target="_blank" rel="noopener" class="link-k">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect x="2" y="9" width="4" height="12" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+              <span>linkedin.com/in/erick-caceres-m</span>
+            </a>
+            <a href="mailto:erickcaceresm@gmail.com?subject=Contacto%20desde%20tu%20portfolio" class="link-k">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              <span>erickcaceresm@gmail.com</span>
+            </a>
+            <a href="https://wa.me/51982287199" target="_blank" rel="noopener" class="link-k"
+              aria-label="Escríbeme por WhatsApp al +51 982287199">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+                <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+              </svg>
+              <span>+51 982287199</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer-credit">© 2026 Diseñado y construido por Erick Caceres</p>
+      <a class="footer__top" href="#">Volver arriba<svg class="icon" xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 19V5M5 12l7-7 7 7" />
+        </svg></a>
+    </div>
+  </footer>
+
+  <script src="../assets/js/script.js"></script>
+</body>
+
+</html>
