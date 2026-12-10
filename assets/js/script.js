@@ -225,7 +225,7 @@ var acc = document.getElementsByClassName("accordion");
   if (!('IntersectionObserver' in window)) return;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var items = document.querySelectorAll(
-    '.case-compare > figure, .case-gallery > figure, .case-sheet, .case-ds > div, .steps > li, .case-stats > div, .case-columns > .case-list'
+    '.case-compare > figure, .case-gallery > figure, .case-sheet, .case-ds > div, .steps > li, .case-stats > div, .case-columns > .case-list, .swatch-row > li, .ds-group'
   );
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
@@ -240,5 +240,53 @@ var acc = document.getElementsByClassName("accordion");
     el.style.transitionDelay = Math.min(i, 3) * 90 + 'ms';
     el.classList.add('reveal');
     io.observe(el);
+  });
+})();
+
+
+// RECORRIDO FIJO (.pay-flow): en escritorio la sección queda fija y la fila avanza de lado al bajar.
+// En móvil, con "reducir movimiento" o sin JS, la fila es un carrusel con scroll lateral.
+(function () {
+  var flows = document.querySelectorAll('.pay-flow');
+  if (!flows.length) return;
+  var wide = window.matchMedia('(min-width: 64rem) and (min-height: 40rem)');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  flows.forEach(function (flow) {
+    var track = flow.querySelector('.pay-flow__track');
+    var bar = flow.querySelector('.pay-flow__bar');
+    var dist = 0;
+
+    function layout() {
+      var on = wide.matches && !still.matches;
+      flow.classList.toggle('is-pinned', on);
+      track.style.transform = '';
+      flow.style.height = '';
+      if (!on) return;
+      // Recorrido lateral = lo que la fila se pasa del ancho de la ventana
+      // + margen derecho: el último paso no queda pegado al borde
+      dist = Math.max(0, track.scrollWidth - window.innerWidth + parseFloat(getComputedStyle(track).paddingLeft));
+      flow.style.height = (window.innerHeight + dist) + 'px';
+      update();
+    }
+
+    function update() {
+      if (!flow.classList.contains('is-pinned')) return;
+      var top = flow.getBoundingClientRect().top;
+      var p = dist ? Math.min(1, Math.max(0, -top / dist)) : 0;
+      track.style.transform = 'translateX(' + (-p * dist) + 'px)';
+      if (bar) bar.style.setProperty('--progress', p);
+    }
+
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { update(); ticking = false; });
+    }, { passive: true });
+    var timer;
+    window.addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(layout, 150); });
+    window.addEventListener('load', layout);
+    layout();
   });
 })();

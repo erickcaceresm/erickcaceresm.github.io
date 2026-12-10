@@ -236,50 +236,77 @@
           </div>
         </div>
 
+        <!-- Color a la izquierda, tipografía a la derecha; en móvil se apilan -->
         <div class="case-ds">
           <div>
             <h3 class="case-ds__title">Color</h3>
-            <!-- Para mostrar un color: style="--swatch: #HEX" en .swatch__color -->
-            <div class="swatches">
-              <div class="swatch">
-                <div class="swatch__color"></div>
-                <div class="swatch__info"><span class="swatch__name">Primario</span><span
-                    class="swatch__hex todo">#——</span></div>
+            <!-- Un grupo por función (acción, superficies, texto, estados). Cada color:
+                 style="--swatch: #HEX" en .palette__chip; nombre del estilo de Figma en .palette__name -->
+            <div class="palette">
+              <div class="palette__group">
+                <h4 class="palette__label">Acción</h4>
+                <ul class="palette__list">
+                  <li><span class="palette__chip"></span><span class="palette__name">action/primary</span><span
+                      class="palette__hex todo">#——</span></li>
+                  <li><span class="palette__chip"></span><span class="palette__name">action/secondary</span><span
+                      class="palette__hex todo">#——</span></li>
+                </ul>
               </div>
-              <div class="swatch">
-                <div class="swatch__color"></div>
-                <div class="swatch__info"><span class="swatch__name">Secundario</span><span
-                    class="swatch__hex todo">#——</span></div>
+              <div class="palette__group">
+                <h4 class="palette__label">Superficies</h4>
+                <ul class="palette__list">
+                  <li><span class="palette__chip"></span><span class="palette__name">surface/base</span><span
+                      class="palette__hex todo">#——</span></li>
+                  <li><span class="palette__chip"></span><span class="palette__name">surface/raised</span><span
+                      class="palette__hex todo">#——</span></li>
+                </ul>
               </div>
-              <div class="swatch">
-                <div class="swatch__color"></div>
-                <div class="swatch__info"><span class="swatch__name">Texto</span><span
-                    class="swatch__hex todo">#——</span></div>
+              <div class="palette__group">
+                <h4 class="palette__label">Texto</h4>
+                <ul class="palette__list">
+                  <li><span class="palette__chip"></span><span class="palette__name">content/primary</span><span
+                      class="palette__hex todo">#——</span></li>
+                  <li><span class="palette__chip"></span><span class="palette__name">content/secondary</span><span
+                      class="palette__hex todo">#——</span></li>
+                </ul>
               </div>
-              <div class="swatch">
-                <div class="swatch__color"></div>
-                <div class="swatch__info"><span class="swatch__name">Fondo</span><span
-                    class="swatch__hex todo">#——</span></div>
+              <div class="palette__group">
+                <h4 class="palette__label">Estados</h4>
+                <ul class="palette__list">
+                  <li><span class="palette__chip"></span><span class="palette__name">status/success</span><span
+                      class="palette__hex todo">#——</span></li>
+                  <li><span class="palette__chip"></span><span class="palette__name">status/error</span><span
+                      class="palette__hex todo">#——</span></li>
+                </ul>
               </div>
             </div>
-
-            <h3 class="case-ds__title" style="margin-top: 2.5rem">Tipografía</h3>
-            <ul class="type-scale">
-              <li><span class="type-scale__sample" style="font-size: 2rem">Aa Título</span><span
-                  class="type-scale__meta todo">[Fuente] · 32px</span></li>
-              <li><span class="type-scale__sample" style="font-size: 1.375rem">Aa Subtítulo</span><span
-                  class="type-scale__meta todo">[Fuente] · 22px</span></li>
-              <li><span class="type-scale__sample" style="font-size: 1rem; font-weight: 400">Aa Texto de
-                  párrafo</span><span class="type-scale__meta todo">[Fuente] · 16px</span></li>
-            </ul>
           </div>
 
           <div>
-            <h3 class="case-ds__title">Componentes</h3>
-            <div class="placeholder" style="--ratio: 4 / 5"><strong>Imagen pendiente</strong>Captura de Figma:
-              botones, inputs, tarjetas de enlace y estados</div>
+            <h3 class="case-ds__title">Tipografía</h3>
+            <!-- De mayor a menor. El tamaño de la muestra va en style; en .type-scale__meta, estilo y medida -->
+            <ul class="type-scale">
+              <li><span class="type-scale__sample" style="font-size: 2rem">Aa Título</span><span
+                  class="type-scale__meta todo">title/lg · [Fuente] 32</span></li>
+              <li><span class="type-scale__sample" style="font-size: 1.375rem">Aa Subtítulo</span><span
+                  class="type-scale__meta todo">title/md · [Fuente] 22</span></li>
+              <li><span class="type-scale__sample" style="font-size: 1rem">Aa Etiqueta</span><span
+                  class="type-scale__meta todo">label/md · [Fuente] 16</span></li>
+              <li><span class="type-scale__sample" style="font-size: 1rem; font-weight: 400">Aa Texto de
+                  párrafo</span><span class="type-scale__meta todo">body/md · [Fuente] 16</span></li>
+              <li><span class="type-scale__sample" style="font-size: 0.75rem; font-weight: 400">Aa Nota y
+                  hora</span><span class="type-scale__meta todo">caption · [Fuente] 12</span></li>
+            </ul>
           </div>
         </div>
+
+        <!-- Lámina del UI Kit exportada de Figma (2x, .webp), a todo el ancho -->
+        <figure class="case-sheet">
+          <div class="placeholder" style="--ratio: 2 / 1"><strong>Imagen pendiente</strong>Lámina de componentes del
+            UI Kit: botones, campos, tarjetas y estados</div>
+          <figcaption><b>Componentes.</b> <span class="todo">[Qué incluye la lámina y por qué esos
+              componentes.]</span></figcaption>
+        </figure>
       </div>
     </section>
 

@@ -281,63 +281,56 @@
           </div>
         </div>
 
+        <!-- Color a la izquierda, tipografía a la derecha; en móvil se apilan -->
         <div class="case-ds">
           <div>
             <h3 class="case-ds__title">Color</h3>
-            <div class="swatches">
-              <div class="swatch">
-                <div class="swatch__color" style="--swatch: #3F64E4"></div>
-                <div class="swatch__info"><span class="swatch__name">Acción · bg/<wbr>fill/<wbr>primary</span><span
-                    class="swatch__hex">#3F64E4</span></div>
+            <div class="palette">
+              <div class="palette__group">
+                <h4 class="palette__label">Acción y navegación</h4>
+                <ul class="palette__list">
+                  <li><span class="palette__chip" style="--swatch: #3F64E4"></span><span class="palette__name">bg/fill/primary</span><span
+                    class="palette__hex">#3F64E4</span></li>
+                  <li><span class="palette__chip" style="--swatch: #456EFA"></span><span class="palette__name">text/active</span><span
+                    class="palette__hex">#456EFA</span></li>
+                  <li><span class="palette__chip" style="--swatch: #1D2E69"></span><span class="palette__name">bg/nav/primary</span><span
+                    class="palette__hex">#1D2E69</span></li>
+                </ul>
               </div>
-              <div class="swatch">
-                <div class="swatch__color" style="--swatch: #456EFA"></div>
-                <div class="swatch__info"><span class="swatch__name">Activo · text/<wbr>active</span><span
-                    class="swatch__hex">#456EFA</span></div>
+              <div class="palette__group">
+                <h4 class="palette__label">Texto</h4>
+                <ul class="palette__list">
+                  <li><span class="palette__chip" style="--swatch: #0E131F"></span><span class="palette__name">text/primary</span><span
+                    class="palette__hex">#0E131F</span></li>
+                  <li><span class="palette__chip" style="--swatch: #626671"></span><span class="palette__name">text/secondary</span><span
+                    class="palette__hex">#626671</span></li>
+                </ul>
               </div>
-              <div class="swatch">
-                <div class="swatch__color" style="--swatch: #1D2E69"></div>
-                <div class="swatch__info"><span class="swatch__name">Navegación · bg/<wbr>nav/<wbr>primary</span><span
-                    class="swatch__hex">#1D2E69</span></div>
+              <div class="palette__group">
+                <h4 class="palette__label">Superficies</h4>
+                <ul class="palette__list">
+                  <li><span class="palette__chip" style="--swatch: #F4F7FA"></span><span class="palette__name">bg/surface/page</span><span
+                    class="palette__hex">#F4F7FA</span></li>
+                  <li><span class="palette__chip" style="--swatch: #D8DEE9"></span><span class="palette__name">border/default</span><span
+                    class="palette__hex">#D8DEE9</span></li>
+                </ul>
               </div>
-              <div class="swatch">
-                <div class="swatch__color" style="--swatch: #0E131F"></div>
-                <div class="swatch__info"><span class="swatch__name">Texto · text/<wbr>primary</span><span
-                    class="swatch__hex">#0E131F</span></div>
-              </div>
-              <div class="swatch">
-                <div class="swatch__color" style="--swatch: #626671"></div>
-                <div class="swatch__info"><span class="swatch__name">Texto secundario · text/<wbr>secondary</span><span
-                    class="swatch__hex">#626671</span></div>
-              </div>
-              <div class="swatch">
-                <div class="swatch__color" style="--swatch: #D8DEE9"></div>
-                <div class="swatch__info"><span class="swatch__name">Borde · border/<wbr>default</span><span
-                    class="swatch__hex">#D8DEE9</span></div>
-              </div>
-              <div class="swatch">
-                <div class="swatch__color" style="--swatch: #F4F7FA"></div>
-                <div class="swatch__info"><span class="swatch__name">Fondo · bg/<wbr>surface/<wbr>page</span><span
-                    class="swatch__hex">#F4F7FA</span></div>
-              </div>
-              <div class="swatch">
-                <div class="swatch__color" style="--swatch: #38A86A"></div>
-                <div class="swatch__info"><span class="swatch__name">Éxito · bg/<wbr>success/<wbr>primary</span><span
-                    class="swatch__hex">#38A86A</span></div>
-              </div>
-              <div class="swatch">
-                <div class="swatch__color" style="--swatch: #FEB238"></div>
-                <div class="swatch__info"><span class="swatch__name">Advertencia ·
-                    bg/<wbr>warning/<wbr>primary</span><span class="swatch__hex">#FEB238</span></div>
-              </div>
-              <div class="swatch">
-                <div class="swatch__color" style="--swatch: #B50000"></div>
-                <div class="swatch__info"><span class="swatch__name">Error · text/<wbr>error</span><span
-                    class="swatch__hex">#B50000</span></div>
+              <div class="palette__group">
+                <h4 class="palette__label">Estados</h4>
+                <ul class="palette__list">
+                  <li><span class="palette__chip" style="--swatch: #38A86A"></span><span class="palette__name">bg/success/primary</span><span
+                    class="palette__hex">#38A86A</span></li>
+                  <li><span class="palette__chip" style="--swatch: #FEB238"></span><span class="palette__name">bg/warning/primary</span><span
+                    class="palette__hex">#FEB238</span></li>
+                  <li><span class="palette__chip" style="--swatch: #B50000"></span><span class="palette__name">text/error</span><span
+                    class="palette__hex">#B50000</span></li>
+                </ul>
               </div>
             </div>
+          </div>
 
-            <h3 class="case-ds__title" style="margin-top: 2.5rem">Tipografía · Roboto</h3>
+          <div>
+            <h3 class="case-ds__title">Tipografía · Roboto</h3>
             <ul class="type-scale">
               <li><span class="type-scale__sample"
                   style="font-family: 'Roboto', sans-serif; font-size: 1.5rem; font-weight: 600">Aa Título de
@@ -354,18 +347,16 @@
             </ul>
             <p class="type-scale__meta" style="margin-top: 1rem">16 estilos de texto en una sola familia.</p>
           </div>
-
-          <div>
-            <h3 class="case-ds__title">Componentes en uso</h3>
-            <figure style="margin: 0">
-              <img class="case-desktop" src="../assets/images/aptimo/nuevo-concepto.webp" width="1440" height="840"
-                alt="Modal para crear un concepto en Aptimo, con campos de texto, buscadores, selectores, interruptores y botones"
-                loading="lazy">
-            </figure>
-            <p class="type-scale__meta" style="margin-top: 1rem; text-align: left">Modal, campos, selectores,
-              interruptores, etiquetas de estado y botones de la librería.</p>
-          </div>
         </div>
+
+        <!-- Pantalla de la librería en uso, a todo el ancho -->
+        <figure class="case-sheet">
+          <img src="../assets/images/aptimo/nuevo-concepto.webp" width="1440" height="840"
+            alt="Modal para crear un concepto en Aptimo, con campos de texto, buscadores, selectores, interruptores y botones"
+            loading="lazy">
+          <figcaption><b>Componentes en uso.</b> Modal, campos, selectores, interruptores, etiquetas de estado y
+            botones de la librería.</figcaption>
+        </figure>
       </div>
     </section>
 

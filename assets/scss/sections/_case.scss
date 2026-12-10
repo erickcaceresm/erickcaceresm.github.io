@@ -348,38 +348,60 @@
   }
 }
 
-.swatches {
+// Paleta agrupada por función: filas como las de .type-scale (muestra · nombre · código)
+.palette {
   display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
-}
+  gap: 1.75rem 2rem;
 
-.swatch {
-  border: 1px solid var(--color-line);
-  min-width: 0;
-
-  &__color {
-    aspect-ratio: 4 / 3;
-    // Sin color definido: muestra la trama de "pendiente"
-    background: var(--swatch, repeating-linear-gradient(45deg, transparent 0 8px, rgba(127, 127, 127, 0.12) 8px 9px));
+  // Dos grupos por fila: la columna de color queda a la altura de la de tipografía
+  @include mq(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  &__info {
+  // Rótulo del grupo: más discreto que el título de la columna (.case-ds__title)
+  &__label {
+    color: var(--color-gray-200);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    margin: 0 0 0.25rem;
+  }
+
+  &__list {
     display: grid;
-    gap: 0.15rem;
-    padding: 0.6rem 0.75rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    li {
+      align-items: center;
+      border-bottom: 1px solid var(--color-line);
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      padding-block: 0.7rem;
+    }
+  }
+
+  &__chip {
+    // Sin color definido: trama de "pendiente"
+    background: var(--swatch, repeating-linear-gradient(45deg, transparent 0 4px, rgba(127, 127, 127, 0.18) 4px 5px));
+    border: 1px solid var(--color-line);
+    border-radius: 8px;
+    height: 2.25rem;
+    width: 2.25rem;
   }
 
   &__name {
     color: var(--color-gray-300);
     font-size: var(--fs-sm);
     font-weight: 600;
-    // Los nombres de token (bg/warning/primary) no tienen espacios: se cortan donde haga falta
+    // Los nombres de estilo (surface/raised) no tienen espacios: se cortan donde haga falta
     overflow-wrap: anywhere;
   }
 
   &__hex {
     @include caption(var(--fs-xs));
+    font-variant-numeric: tabular-nums;
   }
 }
 
@@ -545,16 +567,6 @@
   }
 }
 
-// Una pantalla sola dentro del design system (mismo ancho que .case-phone)
-.case-ds__shot {
-  margin: 0;
-  max-width: 300px;
-
-  @include mq-down(md) {
-   margin: auto;
-  }
-}
-
 // Lámina a todo el ancho (ej. muestra de componentes), debajo de .case-ds
 .case-sheet {
   margin: 3rem 0 0;
@@ -687,5 +699,590 @@
 @keyframes cover-drift {
   to {
     transform: translateY(5%) scale(1.12);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Bloques a pantalla completa (estilo presentación)
+// Se combinan con los bloques en columna: cada caso usa solo los que necesita.
+// ---------------------------------------------------------------------------
+
+// Portada a pantalla completa: texto a la izquierda, teléfonos a la derecha
+.case-hero--full {
+  align-items: center;
+  background:
+    radial-gradient(55% 65% at 78% 58%, rgba(230, 30, 40, 0.2), transparent 70%),
+    var(--color-surface-100);
+  display: grid;
+  min-height: 100svh;
+  overflow: clip;
+
+  .case-hero__inner {
+    display: grid;
+    gap: 3.5rem;
+    width: 100%;
+
+    @include mq(lg) {
+      align-items: center;
+      gap: 4rem;
+      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+      padding-top: 0;
+    }
+  }
+
+  .case-facts {
+    @include mq(lg) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
+// Tres teléfonos superpuestos; el del centro adelante
+.case-hero__phones {
+  align-items: flex-end;
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  padding-bottom: 4%;
+
+  .case-phone {
+    flex: none;
+    margin: 0;
+    width: 36%;
+  }
+
+  .case-phone:nth-child(1) {
+    margin-right: -9%;
+    transform: translateY(6%) rotate(-7deg);
+  }
+
+  .case-phone:nth-child(2) {
+    width: 40%;
+    z-index: 1;
+  }
+
+  .case-phone:nth-child(3) {
+    margin-left: -9%;
+    transform: translateY(6%) rotate(7deg);
+  }
+}
+
+// Banda roja a todo el ancho: la regla central del producto, con cifra grande y pantallas
+.case-statement {
+  @include side-padding;
+  background: #E61E28; // rojo de InboxVIP (action/primary)
+  color: #FFFFFF;
+  overflow: clip;
+  padding-block: clamp(4.5rem, 9vw, 8rem);
+
+  &__inner {
+    align-items: center;
+    display: grid;
+    gap: 3rem;
+    margin: auto;
+    max-width: 1280px;
+
+    @include mq(lg) {
+      gap: 4rem;
+      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    }
+  }
+
+  &__eyebrow {
+    @include caption(var(--fs-xs));
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  &__big {
+    color: #FFFFFF;
+    font-family: var(--font-oto);
+    font-size: clamp(5rem, 3rem + 9vw, 10.5rem);
+    line-height: 0.9;
+    margin: 0.75rem 0 1rem;
+  }
+
+  &__title {
+    color: #FFFFFF;
+    font-family: var(--font-oto);
+    font-size: clamp(1.5rem, 1rem + 1.6vw, 2.25rem);
+    line-height: 1.15;
+    margin: 0 0 1.25rem;
+    max-width: 24ch;
+  }
+
+  &__text {
+    color: rgba(255, 255, 255, 0.92);
+    line-height: 1.65;
+    max-width: 36rem;
+  }
+
+  // Dos pantallas: seguidor y creador, la segunda un poco más abajo
+  &__phones {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0 auto;
+    max-width: 34rem;
+    width: 100%;
+
+    figure {
+      margin: 0;
+    }
+
+    figure:nth-child(2) {
+      margin-top: 3rem;
+    }
+
+    .case-phone {
+      margin: 0;
+      max-width: none;
+      width: 100%;
+    }
+
+    figcaption {
+      color: rgba(255, 255, 255, 0.92);
+      font-size: var(--fs-sm);
+      line-height: 1.5;
+      margin-top: 1rem;
+
+      b {
+        color: #FFFFFF;
+      }
+    }
+  }
+}
+
+// Variante clara en gris muy suave: separa dos secciones claras seguidas
+.section-light.section-tint {
+  --color-surface-100: #F5F5F3;
+  --color-surface-300: #FFFFFF;
+}
+
+// Recorrido: pasos con teléfono y nota en una fila horizontal.
+// Sin JS, en móvil o con "reducir movimiento" es un carrusel con scroll lateral.
+// En escritorio, script.js agrega .is-pinned: la sección queda fija y avanza de lado al bajar.
+.pay-flow {
+  background: var(--color-surface-100);
+  padding-block: 72px;
+  position: relative;
+
+  @include mq(md) {
+    padding-block: 100px;
+  }
+
+  &__head {
+    @include side-padding;
+    box-sizing: border-box;
+    margin-inline: auto; // solo horizontal: en el modo fijo es un hijo flex y un auto vertical lo empuja
+    max-width: 1280px;
+    width: 100%;
+
+    .title-primary {
+      margin-bottom: 0.75rem;
+    }
+
+    p {
+      color: var(--color-gray-200);
+      line-height: 1.6;
+      max-width: 40rem;
+    }
+  }
+
+  &__track {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+    margin: 2.5rem 0 0;
+    overflow-x: auto;
+    padding: 0 var(--gutter) 1.5rem;
+    scroll-padding-inline: var(--gutter);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+
+    > li {
+      flex: none;
+      scroll-snap-align: start;
+    }
+  }
+
+  // Portada de cada capítulo (seguidor / creador)
+  &__chapter {
+    align-self: start;
+    border-left: 2px solid var(--color-primary);
+    padding-left: 1.5rem;
+    // En el carrusel deja asomar el primer teléfono: se nota que hay más a la derecha
+    width: min(60vw, 20rem);
+
+    h3 {
+      color: var(--color-gray-300);
+      font-family: var(--font-oto);
+      font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
+      line-height: 1.1;
+      margin: 0.5rem 0 1rem;
+    }
+
+    p {
+      color: var(--color-gray-200);
+      line-height: 1.6;
+    }
+  }
+
+  &__tag {
+    @include caption(var(--fs-xs));
+    color: var(--color-primary-alt);
+  }
+
+  &__step {
+    display: grid;
+    gap: 1.25rem;
+    width: min(70vw, 17rem);
+
+    .case-phone {
+      margin: 0;
+      width: 100%;
+    }
+  }
+
+  &__num {
+    @include caption(var(--fs-xs));
+  }
+
+  &__note {
+    h4 {
+      color: var(--color-gray-300);
+      font-size: var(--fs-md);
+      font-weight: 700;
+      margin: 0.35rem 0 0.4rem;
+    }
+
+    p {
+      color: var(--color-gray-200);
+      font-size: var(--fs-sm);
+      line-height: 1.55;
+    }
+  }
+
+  &__bar {
+    display: none;
+  }
+
+  // Modo fijo (escritorio): alto extra = recorrido lateral; la vista queda pegada arriba
+  &.is-pinned {
+    padding-block: 0;
+
+    .pay-flow__pin {
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      justify-content: center;
+      overflow: hidden;
+      padding-top: 64px; // alto del header fijo
+      position: sticky;
+      top: 0;
+    }
+
+    .pay-flow__track {
+      align-items: center;
+      gap: 4rem;
+      overflow: visible;
+      padding-bottom: 0;
+      will-change: transform;
+    }
+
+    // Teléfono a la izquierda y nota a la derecha; el alto manda para que entre en pantalla
+    .pay-flow__step {
+      align-items: end;
+      gap: 1.75rem;
+      grid-template-columns: auto 14rem;
+      width: auto;
+
+      // Alto disponible = ventana − header − encabezado − barra; el teléfono mide ~2,2 veces su ancho
+      .case-phone {
+        width: clamp(170px, calc((100vh - 380px) * 0.44), 250px);
+      }
+    }
+
+    .pay-flow__chapter {
+      align-self: center;
+      width: 22rem;
+    }
+
+    .pay-flow__bar {
+      background: var(--color-line);
+      display: block;
+      height: 2px;
+      margin: 2.5rem auto 0;
+      max-width: 1280px;
+      width: calc(100% - 2 * var(--gutter));
+
+      span {
+        background: var(--color-primary);
+        display: block;
+        height: 100%;
+        transform: scaleX(var(--progress, 0));
+        transform-origin: left;
+      }
+    }
+  }
+}
+
+// Lámina a sangre: sale del contenedor y ocupa todo el ancho de la ventana
+.section--bleed {
+  overflow-x: clip;
+}
+
+.case-sheet--bleed {
+  margin-left: calc(50% - 50vw);
+  margin-right: 0;
+  max-width: none;
+  width: 100vw;
+
+  img {
+    border-inline: 0;
+    border-radius: 0;
+  }
+
+  // Alineado con el contenedor de 1280px
+  figcaption {
+    box-sizing: border-box;
+    margin-inline: auto;
+    max-width: calc(1280px + 2 * var(--gutter));
+    padding-inline: var(--gutter);
+  }
+}
+
+// Sección a pantalla completa, con el contenido centrado en vertical
+.section--full {
+  align-items: center;
+  display: grid;
+  min-height: 100svh;
+}
+
+// Cifras grandes para el cierre
+.case-stats--xl {
+  dt {
+    font-size: clamp(3.5rem, 2rem + 6vw, 7.5rem);
+  }
+
+  dd {
+    font-size: var(--fs-md);
+    max-width: 18rem;
+  }
+}
+
+// Antes / después con teléfonos: centrados en su columna
+.case-compare--phones {
+  .case-phone {
+    width: 100%;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Sistema de diseño en tarjetas
+// ---------------------------------------------------------------------------
+
+// Colores en una sola fila: tarjetas altas con nombre y rol arriba, código abajo.
+// Uso: <li class="swatch-card" style="--swatch: #E61E28; --ink: #FFFFFF">
+.swatch-row {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  @include mq(md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @include mq(lg) {
+    gap: 1rem;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.swatch-card {
+  aspect-ratio: 3 / 4;
+  background: var(--swatch);
+  border-radius: 20px;
+  box-sizing: border-box;
+  color: var(--ink, #FFFFFF);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 13rem;
+  padding: 1.25rem;
+
+  // Colores muy claros: borde para que no se pierdan en el fondo
+  &--light {
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+  }
+
+  &__name {
+    display: block;
+    font-size: var(--fs-md);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  &__role {
+    display: block;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    margin-top: 0.4rem;
+    opacity: 0.8;
+    text-transform: uppercase;
+  }
+
+  &__hex {
+    display: block;
+    font-size: var(--fs-sm);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+
+  &__token {
+    display: block;
+    font-size: var(--fs-xs);
+    margin-top: 0.2rem;
+    opacity: 0.75;
+    overflow-wrap: anywhere;
+  }
+
+  // Tarjeta de estados: arriba el nombre, abajo una franja por color
+  &--states {
+    overflow: hidden;
+    padding: 0;
+
+    > div:first-child {
+      padding: 1.25rem 1.25rem 0;
+    }
+  }
+
+  &__stripes {
+    display: grid;
+    flex: 1;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: 1.25rem;
+    min-height: 7rem;
+
+    span {
+      background: var(--swatch);
+      color: rgba(0, 0, 0, 0.72);
+      font-size: 0.6875rem;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 0.75rem 0;
+      text-align: center;
+      // Código en vertical: entra en franjas angostas
+      transform: rotate(180deg);
+      writing-mode: vertical-rl;
+    }
+
+  }
+}
+
+// Tipografía: muestra grande de la familia a la izquierda, escala a la derecha
+.type-specimen {
+  border-top: 1px solid var(--color-line);
+  display: grid;
+  gap: 2rem 4rem;
+  margin-top: 3rem;
+  padding-top: 2.5rem;
+
+  @include mq(lg) {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    margin-top: 4rem;
+  }
+
+  &__aa {
+    color: var(--color-gray-300);
+    display: block;
+    font-size: clamp(5rem, 3rem + 6vw, 8.5rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  &__family {
+    color: var(--color-gray-300);
+    font-size: var(--fs-xl);
+    font-weight: 700;
+    margin: 1rem 0 0.35rem;
+  }
+
+  &__weights {
+    @include caption(var(--fs-xs));
+  }
+
+  .type-scale {
+    margin: 0;
+  }
+}
+
+// Componentes agrupados en tarjetas oscuras (el color real de la app).
+// Tres columnas con alturas libres; en pantallas chicas, una sola columna.
+.ds-groups {
+  display: grid;
+  gap: 1rem;
+  margin-top: 3rem;
+
+  @include mq(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include mq(lg) {
+    gap: 1.25rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 4rem;
+  }
+
+  &__col {
+    display: grid;
+    gap: 1rem;
+
+    @include mq(lg) {
+      align-content: start;
+      gap: 1.25rem;
+    }
+  }
+
+  // De 2 columnas (md): las columnas se aplanan y las tarjetas fluyen en la grilla
+  @include mq-down(lg) {
+    &__col {
+      display: contents;
+    }
+  }
+}
+
+.ds-group {
+  background: #141414; // surface/base de InboxVIP, igual que el fondo de las imágenes
+  border-radius: 20px;
+  margin: 0;
+  overflow: hidden;
+
+  img {
+    display: block;
+    height: auto;
+    width: 100%;
+  }
+
+  figcaption {
+    border-top: 1px solid #262626;
+    color: #8E8E8E;
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+    padding: 1rem 1.5rem 1.25rem;
+
+    b {
+      color: #ECECEC;
+      display: block;
+      font-size: var(--fs-base);
+      font-weight: 700;
+      margin-bottom: 0.15rem;
+    }
   }
 }
