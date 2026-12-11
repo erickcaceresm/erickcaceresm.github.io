@@ -207,10 +207,16 @@
   @include mq(lg) {
     gap: 1.5rem;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    // Cuatro pasos: una sola fila, en vez de tres y uno suelto
+    &:has(> li:nth-child(4):last-child) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
   }
 
   li {
     background: var(--color-surface-200);
+    align-content: start; // títulos alineados aunque los textos tengan distinto largo
     border: 1px solid var(--color-line);
     display: grid;
     gap: 0.6rem;
@@ -411,7 +417,7 @@
   padding: 0;
 
   li {
-    align-items: baseline;
+    align-items: center;
     border-bottom: 1px solid var(--color-line);
     display: flex;
     gap: 1.5rem;
@@ -419,6 +425,7 @@
     padding-block: 0.9rem;
 
     @include mq-down(md) {
+      align-items: flex-start;
       flex-direction: column;
       gap: 0.4rem;
     }
@@ -456,6 +463,7 @@
   }
 
   div {
+    align-content: start; // sin esto, la fila más alta estira el hueco entre cifra y texto
     display: grid;
     gap: 0.5rem;
   }
@@ -770,7 +778,7 @@
 // Banda roja a todo el ancho: la regla central del producto, con cifra grande y pantallas
 .case-statement {
   @include side-padding;
-  background: #E61E28; // rojo de InboxVIP (action/primary)
+  background: var(--statement-bg, #E61E28); // por defecto, rojo de InboxVIP (action/primary)
   color: #FFFFFF;
   overflow: clip;
   padding-block: clamp(4.5rem, 9vw, 8rem);
@@ -1100,6 +1108,15 @@
     gap: 1rem;
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
+
+  // En 2 columnas, una tarjeta impar al final ocupa la fila entera (más baja), en vez de quedar sola
+  @include mq-down(md) {
+    > li:last-child:nth-child(odd) {
+      aspect-ratio: auto;
+      grid-column: 1 / -1;
+      min-height: 9rem;
+    }
+  }
 }
 
 .swatch-card {
@@ -1111,8 +1128,12 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 13rem;
   padding: 1.25rem;
+
+  // El alto mínimo solo desde tablet: con la proporción 3:4 forzaba un ancho mayor que la columna en 320px
+  @include mq(md) {
+    min-height: 13rem;
+  }
 
   // Colores muy claros: borde para que no se pierdan en el fondo
   &--light {
@@ -1164,13 +1185,15 @@
   &__stripes {
     display: grid;
     flex: 1;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    // Una franja por color, cuantas haya
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
     margin-top: 1.25rem;
     min-height: 7rem;
 
     span {
       background: var(--swatch);
-      color: rgba(0, 0, 0, 0.72);
+      color: var(--stripe-ink, rgba(0, 0, 0, 0.72)); // en franjas oscuras: style="--stripe-ink: #FFFFFF"
       font-size: 0.6875rem;
       font-variant-numeric: tabular-nums;
       font-weight: 700;
@@ -1283,6 +1306,129 @@
       font-size: var(--fs-base);
       font-weight: 700;
       margin-bottom: 0.15rem;
+    }
+  }
+}
+
+// Variante clara: para apps de interfaz clara, sobre una sección oscura
+.ds-group--light {
+  background: #FFFFFF;
+  border: solid 1px #E3E3E3;
+
+  figcaption {
+    border-top-color: #E3E3E3;
+    color: #5F6573;
+
+    b {
+      color: #111111;
+    }
+  }
+}
+
+// Mapa de flujos: la arquitectura de la app en tarjetas, agrupadas por cómo se llega a ellas
+.flow-map {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: 3rem;
+
+  @include mq(lg) {
+    margin-top: 4rem;
+  }
+
+  &__label {
+    @include caption(var(--fs-xs));
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  &__list {
+    display: grid;
+    gap: 1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    @include mq(md) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include mq(lg) {
+      gap: 1.25rem;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  &__item {
+    background: var(--color-surface-300);
+    border: 1px solid var(--color-line);
+    border-radius: 20px;
+    box-sizing: border-box;
+    padding: 1.5rem;
+
+    h4 {
+      color: var(--color-gray-300);
+      font-size: var(--fs-lg);
+      font-weight: 700;
+      margin: 0.5rem 0 0.5rem;
+    }
+
+    p {
+      color: var(--color-gray-200);
+      font-size: var(--fs-sm);
+      line-height: 1.55;
+    }
+  }
+
+  // Secciones de la barra inferior: línea roja arriba, como la pestaña activa
+  &__item--nav {
+    border-top: 3px solid var(--color-primary);
+  }
+
+  &__num {
+    @include caption(var(--fs-xs));
+    color: var(--color-primary-alt);
+  }
+}
+
+// Banda en azul marino (navegación de Aptimo)
+.case-statement--navy {
+  --statement-bg: #1D2E69;
+
+  // La cifra lleva unidad (px): más chica para que no invada las capturas
+  .case-statement__big {
+    font-size: clamp(3.75rem, 2rem + 5.5vw, 7rem);
+  }
+}
+
+// Capturas de escritorio en la banda: alineadas arriba, para comparar su alto real
+.case-statement__shots {
+  align-items: start;
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+
+  figure {
+    margin: 0;
+  }
+
+  img {
+    border-radius: 8px;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+    display: block;
+    height: auto;
+    width: 100%;
+  }
+
+  figcaption {
+    color: rgba(255, 255, 255, 0.92);
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+    margin-top: 1rem;
+
+    b {
+      color: #FFFFFF;
+      display: block;
     }
   }
 }

@@ -148,8 +148,35 @@
       </div>
     </section>
 
+    <!-- LA AUDITORÍA (banda azul marino a todo el ancho) -->
+    <section class="case-statement case-statement--navy" aria-labelledby="auditoria-titulo">
+      <div class="case-statement__inner">
+        <div>
+          <span class="case-statement__eyebrow">Lo que encontró la auditoría</span>
+          <p class="case-statement__big" aria-hidden="true">2.200&#8239;px</p>
+          <h2 class="case-statement__title" id="auditoria-titulo">de alto llegaban a medir algunas pantallas.
+            Rediseñadas, entran en una sola vista.</h2>
+          <p class="case-statement__text">El problema no era una pantalla, sino la falta de reglas comunes: botones
+            de cuatro colores, formularios armados como tablas y el total a pagar al pie de la página. El mayor de
+            cuentas lo resume: la misma información, en poco más de la mitad del alto.</p>
+        </div>
+        <div class="case-statement__shots">
+          <figure>
+            <img src="../assets/images/aptimo/mayor-antes.webp" width="1440" height="1521"
+              alt="Mayor de cuentas original, con filtros dentro de tablas y todas las cuentas expandidas" loading="lazy">
+            <figcaption><b>Antes · 1.521 px</b>Filtros en tablas y todas las cuentas abiertas.</figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/images/aptimo/mayor-despues.webp" width="1440" height="840"
+              alt="Mayor de cuentas rediseñado, con filtros en una tarjeta y las cuentas en acordeones" loading="lazy">
+            <figcaption><b>Después · 840 px</b>Filtros en una fila y las cuentas en acordeones.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <!-- 02 PROCESO -->
-    <section class="section section-dark">
+    <section class="section section-light section-tint">
       <div class="section-container">
         <div class="case-block">
           <div>
@@ -264,7 +291,7 @@
     </section>
 
     <!-- 04 DESIGN SYSTEM -->
-    <section class="section section-dark">
+    <section class="section section-light section-tint">
       <div class="section-container">
         <div class="case-block">
           <div>
@@ -281,72 +308,60 @@
           </div>
         </div>
 
-        <!-- Color a la izquierda, tipografía a la derecha; en móvil se apilan -->
-        <div class="case-ds">
-          <div>
-            <h3 class="case-ds__title">Color</h3>
-            <div class="palette">
-              <div class="palette__group">
-                <h4 class="palette__label">Acción y navegación</h4>
-                <ul class="palette__list">
-                  <li><span class="palette__chip" style="--swatch: #3F64E4"></span><span class="palette__name">bg/fill/primary</span><span
-                    class="palette__hex">#3F64E4</span></li>
-                  <li><span class="palette__chip" style="--swatch: #456EFA"></span><span class="palette__name">text/active</span><span
-                    class="palette__hex">#456EFA</span></li>
-                  <li><span class="palette__chip" style="--swatch: #1D2E69"></span><span class="palette__name">bg/nav/primary</span><span
-                    class="palette__hex">#1D2E69</span></li>
-                </ul>
-              </div>
-              <div class="palette__group">
-                <h4 class="palette__label">Texto</h4>
-                <ul class="palette__list">
-                  <li><span class="palette__chip" style="--swatch: #0E131F"></span><span class="palette__name">text/primary</span><span
-                    class="palette__hex">#0E131F</span></li>
-                  <li><span class="palette__chip" style="--swatch: #626671"></span><span class="palette__name">text/secondary</span><span
-                    class="palette__hex">#626671</span></li>
-                </ul>
-              </div>
-              <div class="palette__group">
-                <h4 class="palette__label">Superficies</h4>
-                <ul class="palette__list">
-                  <li><span class="palette__chip" style="--swatch: #F4F7FA"></span><span class="palette__name">bg/surface/page</span><span
-                    class="palette__hex">#F4F7FA</span></li>
-                  <li><span class="palette__chip" style="--swatch: #D8DEE9"></span><span class="palette__name">border/default</span><span
-                    class="palette__hex">#D8DEE9</span></li>
-                </ul>
-              </div>
-              <div class="palette__group">
-                <h4 class="palette__label">Estados</h4>
-                <ul class="palette__list">
-                  <li><span class="palette__chip" style="--swatch: #38A86A"></span><span class="palette__name">bg/success/primary</span><span
-                    class="palette__hex">#38A86A</span></li>
-                  <li><span class="palette__chip" style="--swatch: #FEB238"></span><span class="palette__name">bg/warning/primary</span><span
-                    class="palette__hex">#FEB238</span></li>
-                  <li><span class="palette__chip" style="--swatch: #B50000"></span><span class="palette__name">text/error</span><span
-                    class="palette__hex">#B50000</span></li>
-                </ul>
-              </div>
+        <!-- Colores en una sola fila (tarjetas), tipografía debajo -->
+        <h3 class="case-ds__title">Color</h3>
+        <ul class="swatch-row">
+          <li class="swatch-card" style="--swatch: #3F64E4; --ink: #FFFFFF">
+            <div><span class="swatch-card__name">Azul Aptimo</span><span class="swatch-card__role">Acción y selección</span>
             </div>
-          </div>
+            <div><span class="swatch-card__hex">HEX #3F64E4</span><span class="swatch-card__token">bg/fill/primary</span>
+            </div>
+          </li>
+          <li class="swatch-card" style="--swatch: #1D2E69; --ink: #FFFFFF">
+            <div><span class="swatch-card__name">Marino</span><span class="swatch-card__role">Navegación</span></div>
+            <div><span class="swatch-card__hex">HEX #1D2E69</span><span class="swatch-card__token">bg/nav/primary</span>
+            </div>
+          </li>
+          <li class="swatch-card" style="--swatch: #0E131F; --ink: #FFFFFF">
+            <div><span class="swatch-card__name">Tinta</span><span class="swatch-card__role">Texto principal</span></div>
+            <div><span class="swatch-card__hex">HEX #0E131F</span><span class="swatch-card__token">text/primary</span>
+            </div>
+          </li>
+          <li class="swatch-card" style="--swatch: #626671; --ink: #FFFFFF">
+            <div><span class="swatch-card__name">Acero</span><span class="swatch-card__role">Texto secundario</span>
+            </div>
+            <div><span class="swatch-card__hex">HEX #626671</span><span class="swatch-card__token">text/secondary</span>
+            </div>
+          </li>
+          <li class="swatch-card swatch-card--light" style="--swatch: #F4F7FA; --ink: #0E131F">
+            <div><span class="swatch-card__name">Niebla</span><span class="swatch-card__role">Fondo de página</span>
+            </div>
+            <div><span class="swatch-card__hex">HEX #F4F7FA</span><span class="swatch-card__token">bg/surface/page</span>
+            </div>
+          </li>
+        </ul>
 
+        <div class="type-specimen">
           <div>
-            <h3 class="case-ds__title">Tipografía · Roboto</h3>
-            <ul class="type-scale">
-              <li><span class="type-scale__sample"
-                  style="font-family: 'Roboto', sans-serif; font-size: 1.5rem; font-weight: 600">Aa Título de
-                  página</span><span class="type-scale__meta">Headline 2xl · 24/32 · SemiBold</span></li>
-              <li><span class="type-scale__sample"
-                  style="font-family: 'Roboto', sans-serif; font-size: 1rem; font-weight: 600">Aa Título de
-                  tarjeta</span><span class="type-scale__meta">Title md · 16/20 · SemiBold</span></li>
-              <li><span class="type-scale__sample"
-                  style="font-family: 'Roboto', sans-serif; font-size: 0.875rem; font-weight: 400">Aa Texto y
-                  campos</span><span class="type-scale__meta">Body sm · 14/20 · Regular</span></li>
-              <li><span class="type-scale__sample"
-                  style="font-family: 'Roboto', sans-serif; font-size: 0.8125rem; font-weight: 500">Aa Encabezado de
-                  tabla</span><span class="type-scale__meta">Label table · 13/16 · Medium</span></li>
-            </ul>
-            <p class="type-scale__meta" style="margin-top: 1rem">16 estilos de texto en una sola familia.</p>
+            <h3 class="case-ds__title">Tipografía</h3>
+            <span class="type-specimen__aa" style="font-family: 'Roboto', sans-serif" aria-hidden="true">Aa</span>
+            <p class="type-specimen__family" style="font-family: 'Roboto', sans-serif">Roboto</p>
+            <p class="type-specimen__weights">Regular · Medium · SemiBold — 16 estilos en una sola familia</p>
           </div>
+          <ul class="type-scale">
+            <li><span class="type-scale__sample"
+                style="font-family: 'Roboto', sans-serif; font-size: 1.5rem; font-weight: 600">Aa Título de
+                página</span><span class="type-scale__meta">Headline 2xl · 24/32 · SemiBold</span></li>
+            <li><span class="type-scale__sample"
+                style="font-family: 'Roboto', sans-serif; font-size: 1rem; font-weight: 600">Aa Título de
+                tarjeta</span><span class="type-scale__meta">Title md · 16/20 · SemiBold</span></li>
+            <li><span class="type-scale__sample"
+                style="font-family: 'Roboto', sans-serif; font-size: 0.875rem; font-weight: 400">Aa Texto y
+                campos</span><span class="type-scale__meta">Body sm · 14/20 · Regular</span></li>
+            <li><span class="type-scale__sample"
+                style="font-family: 'Roboto', sans-serif; font-size: 0.8125rem; font-weight: 500">Aa Encabezado de
+                tabla</span><span class="type-scale__meta">Label table · 13/16 · Medium</span></li>
+          </ul>
         </div>
 
         <!-- Pantalla de la librería en uso, a todo el ancho -->
@@ -369,8 +384,8 @@
             <h2 class="title-primary">Antes y después</h2>
           </div>
           <div class="case-block__body">
-            <p>Tres de las seis pantallas, frente a su versión original. En las tres el contenido es el mismo; lo que
-              cambia es la jerarquía.</p>
+            <p>Dos pantallas más frente a su versión original. En ambas el contenido es el mismo; lo que cambia es
+              la jerarquía.</p>
           </div>
         </div>
 
@@ -413,25 +428,6 @@
           </figure>
         </div>
 
-        <div class="case-compare">
-          <h3 class="case-ds__title case-compare__title">Mayor de cuentas</h3>
-          <figure>
-            <span class="case-compare__tag">Antes</span>
-            <img class="case-desktop" src="../assets/images/aptimo/mayor-antes.webp" width="1440" height="1521"
-              alt="Pantalla original del mayor de cuentas, con filtros en tablas y todas las cuentas expandidas"
-              loading="lazy">
-            <figcaption>Filtros dentro de una tabla y todas las cuentas abiertas a la vez.</figcaption>
-          </figure>
-          <figure>
-            <span class="case-compare__tag case-compare__tag--after">Después</span>
-            <img class="case-desktop" src="../assets/images/aptimo/mayor-despues.webp" width="1440" height="840"
-              alt="Mayor de cuentas rediseñado, con filtros en una tarjeta y las cuentas en acordeones ordenados por código"
-              loading="lazy">
-            <figcaption>Filtros en una sola fila y las cuentas ordenadas por código, cada una con su saldo anterior a
-              la vista.</figcaption>
-          </figure>
-        </div>
-
         <h3 class="case-ds__title" style="margin-top: 4rem">Más pantallas</h3>
         <div class="case-gallery">
           <figure>
@@ -451,8 +447,8 @@
       </div>
     </section>
 
-    <!-- 06 RESULTADOS -->
-    <section class="section section-dark">
+    <!-- 06 RESULTADOS (pantalla completa) -->
+    <section class="section section-light section-tint section--full">
       <div class="section-container">
         <div class="case-block">
           <div>
@@ -465,16 +461,15 @@
             <p><strong>Ya está en producción.</strong> Las pantallas de Rentas, incluido el estado de cuenta, y el
               mayor de cuentas de Contabilidad funcionan hoy con la librería. El resto del sistema se migra módulo por
               módulo, comprobando en cada paso que ninguna pantalla se rompa.</p>
-            <p>Las pantallas más largas medían entre 1.400 y 2.200 px de alto; rediseñadas, entran en una sola vista de
-              840 a 880 px, con el total, el estado y la acción principal a la vista sin desplazarse. El estado de
-              cuenta pasó de dieciséis pestañas en dos filas a cuatro.</p>
+            <p>Cada pantalla rediseñada entra en una sola vista, con el total, el estado y la acción principal a la
+              vista sin desplazarse. El estado de cuenta pasó de dieciséis pestañas en dos filas a cuatro.</p>
             <p>Y el sistema ya demostró para qué sirve: cuando hubo que ajustar la navegación, los modales o los
               acordeones, el cambio se hizo una sola vez en la librería y llegó a todas las pantallas con una
               publicación.</p>
           </div>
         </div>
 
-        <dl class="case-stats">
+        <dl class="case-stats case-stats--xl">
           <div>
             <dt>339</dt>
             <dd>variables en cinco colecciones, con modo claro y oscuro y valores para escritorio y móvil</dd>

@@ -161,14 +161,15 @@ body {
     padding: 3rem 1.25rem;
 
     @include mq(md) {
-      align-items: center;
       gap: 3rem;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
       padding: 4rem 3rem;
     }
 
+    // Dos columnas solo con espacio: en tablet los enlaces se cortaban a mitad de palabra
     @include mq(lg) {
+      align-items: center;
       gap: 10rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       padding: 5rem 4rem;
     }
   }

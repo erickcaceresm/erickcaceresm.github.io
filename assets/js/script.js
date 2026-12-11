@@ -225,7 +225,7 @@ var acc = document.getElementsByClassName("accordion");
   if (!('IntersectionObserver' in window)) return;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var items = document.querySelectorAll(
-    '.case-compare > figure, .case-gallery > figure, .case-sheet, .case-ds > div, .steps > li, .case-stats > div, .case-columns > .case-list, .swatch-row > li, .ds-group'
+    '.case-compare > figure, .case-gallery > figure, .case-sheet, .case-ds > div, .steps > li, .case-stats > div, .case-columns > .case-list, .swatch-row > li, .ds-group, .flow-map__item'
   );
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
