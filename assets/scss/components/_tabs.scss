@@ -1,5 +1,3 @@
-
-/*-----TABS------*/
 .tab-k{
   display: flex;
 	justify-content: center;
@@ -11,9 +9,8 @@
   overflow: hidden;
   font-weight: bold;
 }
-	
+
 .vertical-tab{
-	// border-right: 1px solid var(--color-black-200);
   width: 190px;
 }
 
@@ -41,8 +38,7 @@
 	border-right: 3px solid var(--color-primary-alt);
 	color: var(--color-primary-alt);
 }
-	
-/* Style the tab content */
+
 .tabcontent {
 	-webkit-animation: fadeEffect 1s;
 	animation: fadeEffect 1s;
@@ -54,7 +50,6 @@
 .tabcontent-title{
 	color: var(--color-gray-300);
 	font-size: 20px;
-	// font-weight: 600;
 	font-family: var(--font-oto);
 	margin-bottom: 8px;
 }
@@ -80,19 +75,19 @@
 			font-size: 20px;
 			position: absolute;
 		}
-		
+
 		&:last-child{
 			margin-bottom: 0;
 		}
 	}
-	
+
 }
 /* Fade in tabs */
 @-webkit-keyframes fadeEffect {
 	from {opacity: 0;}
 	to {opacity: 1;}
 }
-	
+
 @keyframes fadeEffect {
 	from {opacity: 0;}
 	to {opacity: 1;}

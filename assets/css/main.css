@@ -1,6 +1,7 @@
 @charset "UTF-8";
 :root {
   --color-primary: #F6343F;
+  --color-primary-rgb: 246, 52, 63;
   --color-primary-alt: #ff5151;
   --color-secondary: #BDBDBD;
   --color-secondary-rgb: 189, 189, 189;
@@ -255,6 +256,9 @@ body {
     padding-block: 140px;
   }
 }
+.section--continued {
+  padding-top: 0;
+}
 
 .contact {
   padding-inline: 20px;
@@ -327,6 +331,10 @@ body {
 .text-contact {
   color: var(--color-gray-200);
   max-width: 600px;
+}
+
+.nowrap {
+  white-space: nowrap;
 }
 
 .visually-hidden {
@@ -621,9 +629,9 @@ body {
 }
 
 .btn-k--ghost {
-  background: rgba(245, 52, 63, 0.08);
+  background: rgba(var(--color-primary-rgb), 0.08);
   border-color: transparent;
-  box-shadow: inset 0 0 0 1px rgba(245, 52, 63, 0.45);
+  box-shadow: inset 0 0 0 1px rgba(var(--color-primary-rgb), 0.45);
   color: var(--color-primary);
   transition: color 0.3s, background-color 0.3s;
 }
@@ -631,7 +639,7 @@ body {
   content: none;
 }
 .btn-k--ghost:hover {
-  background: rgba(245, 52, 63, 0.18);
+  background: rgba(var(--color-primary-rgb), 0.18);
   border-color: transparent;
   color: var(--color-gray-300);
   opacity: 1;
@@ -1240,7 +1248,7 @@ button:focus:not(:focus-visible) {
   aspect-ratio: 4/3;
   display: grid;
   place-items: center;
-  background: radial-gradient(circle at 50% 60%, rgba(245, 52, 63, 0.16), transparent 62%), repeating-linear-gradient(0deg, rgba(var(--color-secondary-rgb), 0.05) 0 1px, transparent 1px 4px), var(--color-surface-100);
+  background: radial-gradient(circle at 50% 60%, rgba(var(--color-primary-rgb), 0.16), transparent 62%), repeating-linear-gradient(0deg, rgba(var(--color-secondary-rgb), 0.05) 0 1px, transparent 1px 4px), var(--color-surface-100);
   border: 1px solid var(--color-line);
   overflow: hidden;
 }
@@ -1270,7 +1278,7 @@ button:focus:not(:focus-visible) {
   letter-spacing: 0.04em;
   color: transparent;
   -webkit-text-stroke: 2px var(--color-primary);
-  text-shadow: 0 0 34px rgba(245, 52, 63, 0.45);
+  text-shadow: 0 0 34px rgba(var(--color-primary-rgb), 0.45);
 }
 .card__kana {
   position: absolute;
@@ -1370,7 +1378,7 @@ button:focus:not(:focus-visible) {
   .phases::after {
     animation: pipeline-pulse 4.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
     background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
-    box-shadow: 0 0 12px rgba(245, 52, 63, 0.6);
+    box-shadow: 0 0 12px rgba(var(--color-primary-rgb), 0.6);
     content: "";
     height: 2px;
     left: 0;
@@ -1433,6 +1441,7 @@ button:focus:not(:focus-visible) {
 }
 .phase:hover {
   --color-primary: #F6343F;
+  --color-primary-rgb: 246, 52, 63;
   --color-primary-alt: #ff5151;
   --color-secondary: #BDBDBD;
   --color-secondary-rgb: 189, 189, 189;
@@ -1455,7 +1464,7 @@ button:focus:not(:focus-visible) {
 .phase:hover::before {
   background: var(--color-primary);
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 4px #FFFFFF, 0 0 14px rgba(245, 52, 63, 0.7);
+  box-shadow: 0 0 0 4px #FFFFFF, 0 0 14px rgba(var(--color-primary-rgb), 0.7);
 }
 .phase__num {
   -webkit-text-stroke: 1px var(--color-gray-100);
@@ -1467,7 +1476,7 @@ button:focus:not(:focus-visible) {
 }
 .phase:hover .phase__num {
   -webkit-text-stroke-color: var(--color-primary);
-  text-shadow: 0 0 24px rgba(245, 52, 63, 0.45);
+  text-shadow: 0 0 24px rgba(var(--color-primary-rgb), 0.45);
 }
 .phase__title {
   color: var(--color-gray-300);
@@ -1729,9 +1738,9 @@ button:focus:not(:focus-visible) {
 }
 
 .todo {
-  background: rgba(245, 52, 63, 0.1);
+  background: rgba(var(--color-primary-rgb), 0.1);
   color: inherit;
-  outline: 1px dashed rgba(245, 52, 63, 0.5);
+  outline: 1px dashed rgba(var(--color-primary-rgb), 0.5);
   padding: 0 0.2em;
 }
 
@@ -1877,6 +1886,10 @@ button:focus:not(:focus-visible) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2.5rem 4rem;
   }
+}
+
+.case-stats + .case-columns {
+  margin-top: 3.5rem;
 }
 
 .case-list__title {
@@ -2135,6 +2148,7 @@ button:focus:not(:focus-visible) {
 }
 .type-scale__sample {
   color: var(--color-gray-300);
+  font-family: var(--specimen-font, inherit);
   font-weight: 600;
   line-height: 1.1;
 }
@@ -2192,7 +2206,7 @@ button:focus:not(:focus-visible) {
 
 .case-screen {
   aspect-ratio: 9/16;
-  background: #FFFFFF;
+  background: var(--color-white);
   border: 1px solid var(--color-line);
   border-radius: 14px;
   box-shadow: var(--shot-shadow);
@@ -2274,7 +2288,7 @@ button:focus:not(:focus-visible) {
 
 .case-desktop {
   aspect-ratio: 12/7;
-  background: #FFFFFF;
+  background: var(--color-white);
   border: 1px solid var(--color-line);
   border-radius: 8px;
   box-shadow: var(--shot-shadow);
@@ -2304,8 +2318,13 @@ button:focus:not(:focus-visible) {
   margin-top: 0.75rem;
 }
 
+.case-columns + .case-compare,
 .case-compare + .case-compare {
   margin-top: 3rem;
+}
+
+.case-compare + .case-ds__title {
+  margin-top: 4rem;
 }
 
 .case-compare__title {
@@ -2433,7 +2452,7 @@ button:focus:not(:focus-visible) {
 }
 .case-statement {
   background: var(--statement-bg, #E61E28);
-  color: #FFFFFF;
+  color: var(--color-white);
   overflow: clip;
   padding-block: clamp(4.5rem, 9vw, 8rem);
 }
@@ -2460,14 +2479,14 @@ button:focus:not(:focus-visible) {
   color: rgba(255, 255, 255, 0.85);
 }
 .case-statement__big {
-  color: #FFFFFF;
+  color: var(--color-white);
   font-family: var(--font-oto);
   font-size: clamp(5rem, 3rem + 9vw, 10.5rem);
   line-height: 0.9;
   margin: 0.75rem 0 1rem;
 }
 .case-statement__title {
-  color: #FFFFFF;
+  color: var(--color-white);
   font-family: var(--font-oto);
   font-size: clamp(1.5rem, 1rem + 1.6vw, 2.25rem);
   line-height: 1.15;
@@ -2505,7 +2524,7 @@ button:focus:not(:focus-visible) {
   margin-top: 1rem;
 }
 .case-statement__phones figcaption b {
-  color: #FFFFFF;
+  color: var(--color-white);
 }
 
 .section-light.section-tint {
@@ -2834,6 +2853,7 @@ button:focus:not(:focus-visible) {
 .type-specimen__aa {
   color: var(--color-gray-300);
   display: block;
+  font-family: var(--specimen-font, inherit);
   font-size: clamp(5rem, 3rem + 6vw, 8.5rem);
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -2841,6 +2861,7 @@ button:focus:not(:focus-visible) {
 }
 .type-specimen__family {
   color: var(--color-gray-300);
+  font-family: var(--specimen-font, inherit);
   font-size: var(--fs-xl);
   font-weight: 700;
   margin: 1rem 0 0.35rem;
@@ -2891,7 +2912,11 @@ button:focus:not(:focus-visible) {
 }
 
 .ds-group {
-  background: #141414;
+  --ds-bg: #141414;
+  --ds-line: #262626;
+  --ds-text: #8E8E8E;
+  --ds-title: #ECECEC;
+  background: var(--ds-bg);
   border-radius: 20px;
   margin: 0;
   overflow: hidden;
@@ -2902,14 +2927,14 @@ button:focus:not(:focus-visible) {
   width: 100%;
 }
 .ds-group figcaption {
-  border-top: 1px solid #262626;
-  color: #8E8E8E;
+  border-top: 1px solid var(--ds-line);
+  color: var(--ds-text);
   font-size: var(--fs-sm);
   line-height: 1.5;
   padding: 1rem 1.5rem 1.25rem;
 }
 .ds-group figcaption b {
-  color: #ECECEC;
+  color: var(--ds-title);
   display: block;
   font-size: var(--fs-base);
   font-weight: 700;
@@ -2917,15 +2942,11 @@ button:focus:not(:focus-visible) {
 }
 
 .ds-group--light {
-  background: #FFFFFF;
-  border: solid 1px #E3E3E3;
-}
-.ds-group--light figcaption {
-  border-top-color: #E3E3E3;
-  color: #5F6573;
-}
-.ds-group--light figcaption b {
-  color: #111111;
+  --ds-bg: var(--color-white);
+  --ds-line: #E3E3E3;
+  --ds-text: #5F6573;
+  --ds-title: #111111;
+  border: solid 1px var(--ds-line);
 }
 
 .flow-map {
@@ -3028,12 +3049,12 @@ button:focus:not(:focus-visible) {
   margin-top: 1rem;
 }
 .case-statement__shots figcaption b {
-  color: #FFFFFF;
+  color: var(--color-white);
   display: block;
 }
 
 .xp-hero {
-  background: radial-gradient(ellipse at 85% 0%, rgba(245, 52, 63, 0.12), transparent 55%), linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0/100% 48px, linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0/48px 100%, var(--color-surface-100);
+  background: radial-gradient(ellipse at 85% 0%, rgba(var(--color-primary-rgb), 0.12), transparent 55%), linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0/100% 48px, linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0/48px 100%, var(--color-surface-100);
   overflow: hidden;
   padding: 64px var(--gutter) 56px;
   position: relative;
@@ -3260,9 +3281,11 @@ button:focus:not(:focus-visible) {
 }
 @keyframes seg-pulse {
   0%, 100% {
-    box-shadow: 0 0 6px rgba(245, 52, 63, 0.45);
+    box-shadow: 0 0 6px rgba(var(--color-primary-rgb), 0.45);
   }
   50% {
-    box-shadow: 0 0 18px rgba(245, 52, 63, 0.9);
+    box-shadow: 0 0 18px rgba(var(--color-primary-rgb), 0.9);
   }
 }
+
+/*# sourceMappingURL=main.css.map */

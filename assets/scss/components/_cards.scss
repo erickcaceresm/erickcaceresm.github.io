@@ -45,10 +45,9 @@
     }
   }
 
-  // Flecha ↗ junto al título
   &__arrow{
     display: inline-block;
-    fill: none; // el reset aplica fill: currentColor a todos los svg
+    fill: none;
     height: 0.75em;
     margin-left: 0.35em;
     transition: transform 0.3s;
@@ -68,14 +67,8 @@
     font-size: var(--fs-base);
     line-height: 24px;
   }
-
-
-  // &:nth-child(even) .shot{
-  //   order: 2;
-  // }
 }
 
-// Entregables del proyecto: solo lo que se hizo (rombos llenos)
 .card-project__deliverables {
   display: flex;
   flex-wrap: wrap;

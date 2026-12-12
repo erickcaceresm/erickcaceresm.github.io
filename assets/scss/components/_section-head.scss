@@ -1,6 +1,5 @@
 @use '../abstracts' as *;
 
-// Etiqueta sobre los títulos: "<b>dato</b> · contexto" (2 a 5 palabras)
 .eyebrow {
   @include caption(var(--fs-xs));
   display: block;
@@ -12,8 +11,6 @@
   }
 }
 
-// Encabezado de sección: etiqueta + título.
-// Con párrafo (--split) se divide en dos columnas desde desktop.
 .section-head {
   display: grid;
   gap: 1rem 4rem;

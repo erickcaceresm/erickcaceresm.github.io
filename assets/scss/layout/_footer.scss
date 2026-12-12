@@ -1,6 +1,5 @@
 @use '../abstracts' as *;
 
-// Footer: continúa el bloque de contacto (mismo fondo), separado por una línea
 .footer{
   @include side-padding;
   background-color: var(--color-surface-100);
@@ -29,7 +28,6 @@
     font-weight: 500;
   }
 
-  // Volver arriba
   &__top{
     @include caption;
     align-items: center;

@@ -1,13 +1,10 @@
-// Captura del proyecto con barra de ventana (portado de Portfolio v1, sección misiones)
 .shot {
   position: relative;
   margin: 0;
   border: 1px solid var(--color-line);
   background: var(--color-surface-200);
-  // Sombra neutra (antes con brillo azul y anillo rojo)
   box-shadow: var(--shot-shadow);
 
-  // Esquinas tipo "visor": neutras, se colorean al pasar por el proyecto
   &::before,
   &::after {
     content: "";
@@ -66,9 +63,8 @@
     }
   }
 
-  // Flecha ↗ al final de la barra, como un enlace en la barra del navegador
   &__arrow {
-    fill: none; // el reset aplica fill: currentColor a todos los svg
+    fill: none;
     height: 14px;
     margin-left: auto;
     transition: color 0.3s ease, transform 0.3s ease;

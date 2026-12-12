@@ -1,7 +1,5 @@
 @use '../abstracts' as *;
 
-// Trayectoria: línea de tiempo vertical (Portfolio v1) con filas
-// "fecha | cargo · empresa + descripción" (estructura de rubenvasquez.site/#experiencia)
 .journey {
   &__summary {
     @include caption(var(--fs-sm));
@@ -31,7 +29,6 @@
   display: grid;
   margin: 0;
   padding: 0;
-  // Ancho del riel de la línea de tiempo (más angosto en móvil)
   --rail: 32px;
   padding-left: var(--rail);
 
@@ -56,8 +53,6 @@
     padding-bottom: 0;
   }
 
-  // Línea vertical neutra, un tramo por puesto: va de su nodo al siguiente,
-  // así termina exactamente en el último nodo en cualquier ancho de pantalla
   &:not(:last-child)::before {
     content: "";
     position: absolute;
@@ -92,14 +87,12 @@
     top: calc(2.3rem + 0.3rem);
   }
 
-  // Posición actual (primer elemento): único nodo con color
   &:first-child &__node {
     background: var(--color-primary-alt);
     border-color: var(--color-primary-alt);
     box-shadow: 0 0 0 4px var(--color-surface-100), 0 0 14px rgba(var(--color-secondary-rgb), 0.6);
   }
 
-  // Columna izquierda: fechas y ubicación
   &__years {
     color: var(--color-primary-alt);
     font-family: var(--font-base);
@@ -113,7 +106,6 @@
     margin-top: 0.35rem;
   }
 
-  // Columna derecha
   &__role {
     color: var(--color-gray-300);
     font-family: var(--font-oto);
@@ -121,7 +113,6 @@
     line-height: 1.3;
   }
 
-  // Empresa · Sector en una sola línea
   &__meta {
     display: flex;
     flex-wrap: wrap;
@@ -147,7 +138,6 @@
     }
   }
 
-  // Resumen del puesto (un párrafo)
   &__text {
     color: var(--color-gray-200);
     font-size: var(--fs-base);

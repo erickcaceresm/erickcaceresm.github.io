@@ -1,17 +1,15 @@
 @use '../abstracts' as *;
 
-// Hero con fondo animado (ciudad dibujada en canvas, portado de Portfolio v1)
 .hero {
   background: var(--color-surface-100);
   overflow: hidden;
-  padding: 64px 0 1.25rem; // alto del header
+  padding: 64px 0 1.25rem;
   position: relative;
 
   @include mq(lg) {
     padding-top: 80px;
   }
 
-  // Velo para legibilidad + fundido inferior hacia la sección "Sobre mí"
   &::after {
     content: "";
     position: absolute;
@@ -69,9 +67,6 @@
     color: var(--color-white);
   }
 
-  // Cartel de neón azul (el azul de la ciudad; equilibra el rojo del nombre y
-  // los botones): núcleo claro con halo, tubo alrededor
-  // y un parpadeo de encendido al cargar + titileo ocasional
   &__label{
     --neon: 91, 155, 255;
     animation: neon-on 1.6s steps(1, end) 0.3s both, neon-flicker 7s 2.2s infinite;
@@ -95,8 +90,6 @@
       width: 22px;
       height: 22px;
       border: 1px solid #A9CAFF;
-      // Brillo solo en las líneas: drop-shadow sigue lo pintado (los bordes);
-      // box-shadow iluminaría la caja completa de 22x22
       filter:
         drop-shadow(0 0 2px rgba(var(--neon), 0.9))
         drop-shadow(0 0 6px rgba(var(--neon), 0.6));
@@ -137,7 +130,6 @@
       margin-top: 32px;
     }
   }
-  // Móvil: botones apilados a todo el ancho; desde 600px en fila
   &__action{
     display: flex;
     flex-direction: column;
@@ -161,13 +153,11 @@
   }
 }
 
-// Encendido del cartel: un par de chispazos antes de quedar prendido
 @keyframes neon-on {
   0%, 18%, 30%, 44% { opacity: 0.15; }
   12%, 24%, 38%, 100% { opacity: 1; }
 }
 
-// Titileo ocasional, como un tubo de neón gastado
 @keyframes neon-flicker {
   0%, 91%, 93%, 96%, 100% { opacity: 1; }
   92%, 95% { opacity: 0.35; }

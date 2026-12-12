@@ -1,6 +1,5 @@
 @use '../abstracts' as *;
 
-// Perfil (portado de Portfolio v1, "Character profile")
 .profile {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -16,7 +15,6 @@
   }
 }
 
-// Etiqueta pequeña en mayúsculas
 .label {
   font-family: var(--font-base);
   font-weight: 600;
@@ -26,7 +24,6 @@
   color: var(--color-secondary);
 }
 
-// Panel de metal con esquinas cortadas
 .plate {
   position: relative;
   background-color: var(--color-surface-300);
@@ -35,14 +32,8 @@
 }
 
 .card {
-  max-width: 28rem; // en una columna no se estira a todo el ancho
+  max-width: 28rem;
   padding: 1.25rem;
-  // width: 100%;
-
-  // @include mq(md) {
-  //   max-width: none;
-  //   padding: 1.75rem;
-  // }
 
   &__emblem {
     position: relative;
@@ -50,7 +41,7 @@
     display: grid;
     place-items: center;
     background:
-      radial-gradient(circle at 50% 60%, rgba(245, 52, 63, 0.16), transparent 62%),
+      radial-gradient(circle at 50% 60%, rgba(var(--color-primary-rgb), 0.16), transparent 62%),
       repeating-linear-gradient(0deg, rgba(var(--color-secondary-rgb), 0.05) 0 1px, transparent 1px 4px),
       var(--color-surface-100);
     border: 1px solid var(--color-line);
@@ -87,7 +78,7 @@
     letter-spacing: 0.04em;
     color: transparent;
     -webkit-text-stroke: 2px var(--color-primary);
-    text-shadow: 0 0 34px rgba(245, 52, 63, 0.45);
+    text-shadow: 0 0 34px rgba(var(--color-primary-rgb), 0.45);
   }
 
   &__kana {
@@ -146,11 +137,6 @@
     line-height: 1.3;
     text-wrap: balance;
   }
-
-  // Listas UI Design / Interface Developer de la versión actual
-  // .skill-grid {
-  //   margin-top: 0.5rem;
-  // }
 }
 
 .affin {

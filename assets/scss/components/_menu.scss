@@ -12,7 +12,7 @@
     align-items: center;
     display: flex;
     gap: 28px;
-    margin: 0 0 0 auto; // empuja el menú a la derecha, junto a .nav-k__actions
+    margin: 0 0 0 auto;
     padding: 0;
 
     @include mq(xl) {
@@ -27,7 +27,6 @@
     }
   }
 
-  // Página actual (ej. experiencia.html)
   &__menu-item[aria-current="page"]{
     color: var(--color-primary-alt);
   }
@@ -45,13 +44,12 @@
   cursor: pointer;
   height: 39px;
   display: none;
-  position: relative; // queda sobre el panel del menú abierto
+  position: relative;
   z-index: 1;
 }
 .nav__toggler span,
 .nav__toggler span:before,
 .nav__toggler span:after {
-  // width: 28px;
   height: 2px;
   background-color: var(--color-primary);
   display: block;
@@ -113,7 +111,7 @@
     top: 0;
     transform: translateX(100%);
     transition: transform 0.3s, visibility 0.3s;
-    visibility: hidden; // cerrado: sus links no reciben foco con Tab
+    visibility: hidden;
     width: min(75vw, 400px);
 
     &.open {

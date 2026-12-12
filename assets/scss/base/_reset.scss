@@ -44,17 +44,10 @@ h1, h2, h3, h4, h5, h6, p, span, a, strong, blockquote, i, b, u, em{
   margin: 0;
 }
 
-// evitamos problemas con los pseudoelementos de quotes
 blockquote::before, blockquote::after, q::before, q::after {
   content: '';
   content: none;
 }
-
-// configuramos el texto que seleccionamos
-// ::selection{
-//   background-color: var(--color-primario  );
-//   color: var(--color-secundario);
-// }
 
 form, input, textarea, select, button, label{
   background-color: transparent;
@@ -62,7 +55,6 @@ form, input, textarea, select, button, label{
   display: block;
   font-family: inherit;
   font-size: inherit;
-  // opcional -> appearance: none;
 }
 
 table, tr, td{
@@ -73,6 +65,5 @@ table, tr, td{
 svg{
   display: block;
   fill: currentColor;
-  // width: 100%;
 }
 

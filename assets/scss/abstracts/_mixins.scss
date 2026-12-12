@@ -1,7 +1,6 @@
 @use 'sass:map';
 @use 'variables' as *;
 
-// Media query mobile-first. Uso: @include mq(lg) { ... }
 $breakpoints: (
   sm: $bp-sm,
   md: $bp-md,

@@ -1,8 +1,5 @@
 @use '../abstracts' as *;
 
-// Qué hago: pipeline de 3 etapas (Diseño → Desarrollo → Optimización).
-// Pensado para .section-light: tarjetas claras que se invierten a carbón en hover.
-// ---------- Riel del pipeline ----------
 .phases {
   display: grid;
   gap: 1.25rem;
@@ -13,9 +10,7 @@
   @include mq(lg) {
     gap: 1.5rem;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    padding-top: 2.75rem; // espacio para el riel
-
-    // Riel horizontal que une las etapas
+    padding-top: 2.75rem;
     &::before {
       background: var(--color-line);
       content: "";
@@ -26,11 +21,10 @@
       top: 5px;
     }
 
-    // Pulso rojo que viaja del diseño al código
     &::after {
       animation: pipeline-pulse 4.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
       background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
-      box-shadow: 0 0 12px rgba(245, 52, 63, 0.6);
+      box-shadow: 0 0 12px rgba(var(--color-primary-rgb), 0.6);
       content: "";
       height: 2px;
       left: 0;
@@ -69,7 +63,6 @@
     padding: 2.25rem 2rem;
   }
 
-  // Nodo sobre el riel
   @include mq(lg) {
     &::before {
       background: var(--color-surface-100);
@@ -86,7 +79,6 @@
     }
   }
 
-  // Inversión a carbón: recupera los colores oscuros dentro de la tarjeta
   &:hover {
     @include colors-dark;
     background-color: var(--color-surface-100);
@@ -97,11 +89,10 @@
     &::before {
       background: var(--color-primary);
       border-color: var(--color-primary);
-      box-shadow: 0 0 0 4px #FFFFFF, 0 0 14px rgba(245, 52, 63, 0.7);
+      box-shadow: 0 0 0 4px #FFFFFF, 0 0 14px rgba(var(--color-primary-rgb), 0.7);
     }
   }
 
-  // Número grande en contorno; se enciende como neón en hover
   &__num {
     -webkit-text-stroke: 1px var(--color-gray-100);
     color: transparent;
@@ -113,7 +104,7 @@
 
   &:hover &__num {
     -webkit-text-stroke-color: var(--color-primary);
-    text-shadow: 0 0 24px rgba(245, 52, 63, 0.45);
+    text-shadow: 0 0 24px rgba(var(--color-primary-rgb), 0.45);
   }
 
   &__title {
@@ -150,7 +141,6 @@
   }
 }
 
-// ---------- IA en la etapa ----------
 .phase__ai {
   border-top: 1px solid var(--color-line);
   display: grid;
@@ -188,7 +178,6 @@
   }
 }
 
-// ---------- Servicio dentro de una etapa ----------
 .service {
   border-bottom: 1px solid var(--color-line);
   display: grid;
@@ -215,7 +204,7 @@
     width: 40px;
 
     svg {
-      fill: none; // el reset aplica fill: currentColor a todos los svg
+      fill: none;
       height: 20px;
       width: 20px;
     }

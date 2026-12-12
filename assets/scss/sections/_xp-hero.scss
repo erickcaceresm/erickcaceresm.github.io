@@ -1,15 +1,13 @@
 @use '../abstracts' as *;
 
-// Portada de experiencia.html: "tablero de trayectoria"
-// Cifras con contador, barra de carrera proporcional a cada puesto y kana 経歴.
 .xp-hero {
   background:
-    radial-gradient(ellipse at 85% 0%, rgba(245, 52, 63, 0.12), transparent 55%),
+    radial-gradient(ellipse at 85% 0%, rgba(var(--color-primary-rgb), 0.12), transparent 55%),
     linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0 / 100% 48px,
     linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0 / 48px 100%,
     var(--color-surface-100);
   overflow: hidden;
-  padding: 64px var(--gutter) 56px; // 64px superiores = alto del header
+  padding: 64px var(--gutter) 56px;
   position: relative;
 
   @include mq(lg) {
@@ -28,7 +26,6 @@
     }
   }
 
-  // 経歴 (keireki: trayectoria) en contorno, decorativo
   &__kana {
     -webkit-text-stroke: 1px var(--color-line);
     color: transparent;
@@ -68,7 +65,6 @@
   }
 }
 
-// Enlace "← Inicio" (genérico)
 .back-link {
   @include caption(var(--fs-xs));
   align-items: center;
@@ -88,7 +84,6 @@
   }
 }
 
-// ---------- Cifras ----------
 .xp-stats {
   display: grid;
   gap: 1.5rem 2rem;
@@ -103,7 +98,7 @@
   div {
     border-left: 2px solid var(--color-line);
     display: flex;
-    flex-direction: column-reverse; // la cifra arriba, el rótulo abajo
+    flex-direction: column-reverse;
     gap: 0.4rem;
     padding-left: 1rem;
   }
@@ -120,20 +115,17 @@
     margin: 0;
   }
 
-  // Puesto actual: en rojo
   &__now {
     border-color: var(--color-primary) !important;
 
     dd {
       color: var(--color-primary-alt);
       font-size: clamp(1.375rem, 1rem + 1.2vw, 2rem);
-      line-height: 1.5; // alinea su base con las cifras grandes
+      line-height: 1.5;
     }
   }
 }
 
-// ---------- Barra de carrera ----------
-// Cada segmento crece según los meses del puesto (--m) y entra en secuencia (--i).
 .career-bar {
   margin-top: 3rem;
 
@@ -153,7 +145,6 @@
     flex: var(--m) 1 0;
     min-width: 0;
 
-    // La barra
     &::before {
       animation: seg-grow 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
       animation-delay: calc(var(--i) * 140ms + 300ms);
@@ -173,7 +164,6 @@
       background: var(--color-gray-100);
     }
 
-    // Puesto actual: encendido y con pulso
     &.is-current::before {
       animation:
         seg-grow 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both,
@@ -187,7 +177,6 @@
     }
   }
 
-  // Empresa y años bajo cada segmento (solo desktop: en pantallas chicas no entran)
   &__label {
     display: none;
 
@@ -214,7 +203,6 @@
     }
   }
 
-  // Extremos 2017 / Hoy (móvil y tablet)
   &__ends {
     @include caption(var(--fs-xs));
     display: flex;
@@ -240,6 +228,6 @@
 }
 
 @keyframes seg-pulse {
-  0%, 100% { box-shadow: 0 0 6px rgba(245, 52, 63, 0.45); }
-  50% { box-shadow: 0 0 18px rgba(245, 52, 63, 0.9); }
+  0%, 100% { box-shadow: 0 0 6px rgba(var(--color-primary-rgb), 0.45); }
+  50% { box-shadow: 0 0 18px rgba(var(--color-primary-rgb), 0.9); }
 }
