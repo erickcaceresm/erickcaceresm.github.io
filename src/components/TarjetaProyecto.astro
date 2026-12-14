@@ -1,0 +1,41 @@
+---
+import type { Proyecto } from "../data/proyectos";
+
+interface Props {
+  proyecto: Proyecto;
+}
+
+const { proyecto } = Astro.props;
+const esExterno = proyecto.enlace.startsWith("http");
+---
+
+<div class="card-project">
+  <figure class="shot">
+    <div class="shot__bar" aria-hidden="true">
+      <i></i>
+      <i></i>
+      <i></i>
+      <span>{proyecto.barra}</span>
+      <svg class="shot__arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M7 17 17 7M8 7h9v9" />
+      </svg>
+    </div>
+    <img src={proyecto.imagen} width={proyecto.ancho} height={proyecto.alto} alt={proyecto.alt} loading="lazy" />
+  </figure>
+  <div class="card-project__info">
+    <h3 class="card-project__title">
+      <a class="card-project__link" href={proyecto.enlace} target={esExterno ? "_blank" : undefined} rel={esExterno ? "noopener" : undefined}>
+        {proyecto.nombre}
+        <svg class="card-project__arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 17 17 7M8 7h9v9" />
+        </svg>
+      </a>
+    </h3>
+    <ul class="card-project__deliverables" aria-label="Entregables">
+      {proyecto.entregables.map((entregable) => (
+        <li>{entregable}</li>
+      ))}
+    </ul>
+    <p class="card-project__description">{proyecto.descripcion}</p>
+  </div>
+</div>

@@ -1,0 +1,207 @@
+@use '../abstracts' as *;
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+
+  @media (prefers-reduced-motion: reduce) {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--color-surface-100);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.wrap {
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.title-primary{
+  color: var(--color-gray-300);
+  font-family: var(--font-oto);
+  font-size: var(--fs-h2);
+  line-height: 1.25;
+  margin-bottom: 1.5rem;
+  position: relative;
+
+  @include mq(md) {
+    margin-bottom: 2.25rem;
+  }
+
+  @include mq(lg) {
+    margin-bottom: 3rem;
+  }
+}
+
+.section-container{
+  box-sizing: border-box;
+  margin: auto;
+  max-width: 1280px;
+  width: 100%;
+}
+.text-k{
+  line-height: 24px;
+}
+.m-auto{
+  margin: auto;
+}
+.mb-16{
+  margin-bottom: 16px;
+}
+.text-center{
+  text-align: center;
+}
+.title-clr{
+  color: var(--color-gray-300);
+}
+
+.text-primary{
+  color: var(--color-neutral-100);
+  color: var(--color-gray-200);
+  line-height: 28px;
+}
+
+.section-dark {
+  background-color: var(--color-surface-100);
+}
+
+.section-light {
+  --color-primary: #D61C29;
+  --color-primary-alt: #D62835;
+  --color-secondary: #3D3D3D;
+  --color-secondary-rgb: 214, 28, 41;
+
+  --color-surface-100: #FFFFFF;
+  --color-surface-200: #FFFFFF;
+  --color-surface-300: #F5F5F3;
+  --color-surface-400: #FFFFFF;
+  --color-line: #DADAD6;
+
+  --color-neutral-100: #2B2B2B;
+  --color-gray-100: #6B6B6B;
+  --color-gray-200: #3D3D3D;
+  --color-gray-300: #111111;
+  --color-steel: #6B6B6B;
+
+  --shot-shadow: 0 24px 60px -32px rgba(17, 17, 17, 0.25);
+
+  background-color: var(--color-surface-100);
+  color: var(--color-gray-200);
+  color-scheme: light;
+
+  .card-project__skill-item {
+    background: #EAEAE7;
+  }
+}
+
+.about-us{
+
+  &__content{
+    background: var(--color-surface-200);
+    border-radius: 12px;
+    padding: 40px;
+  }
+}
+
+// Sección: 140px arriba y abajo en desktop, 100px en tablet, 72px en móvil
+.section{
+  @include side-padding;
+  padding-block: 72px;
+  position: relative;
+
+  @include mq(md) {
+    padding-block: 100px;
+  }
+
+  @include mq(lg) {
+    padding-block: 140px;
+  }
+
+  &--continued {
+    padding-top: 0;
+  }
+}
+
+.contact{
+  @include side-padding;
+  background-color: var(--color-surface-100);
+  padding-block: 72px 48px;
+
+  @include mq(md) {
+    padding-block: 100px 64px;
+  }
+
+  @include mq(lg) {
+    padding-block: 140px 80px;
+  }
+
+  &__card{
+    background-color: var(--color-surface-300);
+    border: 1px solid var(--color-line);
+    color-scheme: dark;
+    clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+    display: grid;
+    gap: 2.5rem;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 3rem 1.25rem;
+
+    @include mq(md) {
+      gap: 3rem;
+      padding: 4rem 3rem;
+    }
+
+    @include mq(lg) {
+      align-items: center;
+      gap: 10rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding: 5rem 4rem;
+    }
+  }
+
+  &__flex{
+    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+}
+
+.title-contact{
+  color: var(--color-white);
+  margin-bottom: 20px;
+}
+
+.text-contact{
+  color: var(--color-gray-200);
+  max-width: 600px;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+// Texto solo para lectores de pantalla
+.visually-hidden {
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+.icon {
+  fill: none;
+  flex-shrink: 0;
+}

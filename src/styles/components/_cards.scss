@@ -1,0 +1,98 @@
+@use '../abstracts' as *;
+
+.flex-card-project{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5rem 4rem;
+
+   @include mq-down(sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card-project{
+  position: relative;
+
+  &__info {
+    margin-top: 16px;
+  }
+  &__title{
+    color: var(--color-gray-200);
+    font-size: var(--fs-xl);
+    font-family: var(--font-oto);
+    margin-bottom: 8px;
+    transition: color 0.2s ease;
+  }
+
+  &__link{
+    color: inherit;
+    display: inline;
+
+    &::after{
+      content: "";
+      inset: 0;
+      position: absolute;
+      z-index: 1;
+    }
+
+    &:focus-visible{
+      outline: none;
+
+      &::after{
+        outline: 2px solid var(--color-primary);
+        outline-offset: 8px;
+      }
+    }
+  }
+
+  &__arrow{
+    display: inline-block;
+    fill: none;
+    height: 0.75em;
+    margin-left: 0.35em;
+    transition: transform 0.3s;
+    vertical-align: 0.05em;
+    width: 0.75em;
+  }
+
+  &:hover &__title{
+    color: var(--color-primary);
+  }
+
+  &:hover &__arrow{
+    transform: translate(3px, -3px);
+  }
+  &__description{
+    color: var(--color-gray-200);
+    font-size: var(--fs-base);
+    line-height: 24px;
+  }
+}
+
+.card-project__deliverables {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0 0 1rem;
+  padding: 0;
+
+  li {
+    align-items: center;
+    color: var(--color-gray-300);
+    display: inline-flex;
+    font-family: var(--font-base);
+    font-weight: 600;
+    font-size: var(--fs-xs);
+    gap: 0.5rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+
+    &::before {
+      background: var(--color-primary);
+      content: "";
+      height: 7px;
+      transform: rotate(45deg);
+      width: 7px;
+    }
+  }
+}

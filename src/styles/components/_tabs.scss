@@ -1,0 +1,94 @@
+.tab-k{
+  display: flex;
+	justify-content: center;
+	max-width: 800px;
+	margin: auto;
+}
+
+.tablinks {
+  overflow: hidden;
+  font-weight: bold;
+}
+
+.vertical-tab{
+  width: 190px;
+}
+
+.vertical-tab button {
+	border: none;
+	border-right: 3px solid var(--color-surface-300);
+	color: var(--color-gray-200);
+	cursor: pointer;
+	display: flex;
+	font-size: 14px;
+  font-weight: 500;
+	padding: 16px;
+	transition: 0.3s;
+	width: 190px;
+
+	&:hover{
+		background-color: var(--color-surface-300);
+	}
+}
+.vertical-tab button:hover {
+	border-right: 3px solid var(--color-surface-300);
+}
+
+.vertical-tab button.active {
+	border-right: 3px solid var(--color-primary-alt);
+	color: var(--color-primary-alt);
+}
+
+.tabcontent {
+	-webkit-animation: fadeEffect 1s;
+	animation: fadeEffect 1s;
+	box-sizing: border-box;
+	margin-left: 20px;
+	padding: 20px 20px;
+	width: 100%;
+}
+.tabcontent-title{
+	color: var(--color-gray-300);
+	font-size: 20px;
+	font-family: var(--font-oto);
+	margin-bottom: 8px;
+}
+.tabcontent-date{
+	color: var(--color-gray-100);
+	font-size: 14px;
+}
+.tabcontent-ul{
+	margin: 24px 0 0;
+	padding: 0;
+
+	li{
+		color: var(--color-gray-200);
+		line-height: 24px;
+		padding-left: 24px;
+		margin-bottom: 12px;
+		position: relative;
+
+		&::before{
+			content: "▹";
+			color: var(--color-primary-alt);
+			left: 0px;
+			font-size: 20px;
+			position: absolute;
+		}
+
+		&:last-child{
+			margin-bottom: 0;
+		}
+	}
+
+}
+/* Fade in tabs */
+@-webkit-keyframes fadeEffect {
+	from {opacity: 0;}
+	to {opacity: 1;}
+}
+
+@keyframes fadeEffect {
+	from {opacity: 0;}
+	to {opacity: 1;}
+}

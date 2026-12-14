@@ -1,0 +1,4 @@
+// El responsive vive en cada componente/sección con los mixins de abstracts/_mixins.scss:
+//   @include mq(md)       -> desde tablet (min-width), enfoque mobile-first
+//   @include mq-down(lg)  -> solo por debajo de un breakpoint (ej. menú hamburguesa)
+// Breakpoints: sm 600px · md 768px (tablet) · lg 960px (desktop) · xl 1088px

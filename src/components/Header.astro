@@ -1,0 +1,21 @@
+---
+const ruta = Astro.url.pathname.replace(/(index)?\.html$/, '');
+---
+<header class="header-k">
+  <nav class="nav-k">
+    <a class="logo" href="/" aria-label="Erick Caceres, ir al inicio"><img class="logo__img" src="/assets/images/logo-ec.svg" width="53" height="32" alt=""></a>
+    <ul class="nav-k__menu">
+      <li><a class="nav-k__menu-item" href="/#proyectos">Proyectos</a></li>
+      <li><a class="nav-k__menu-item" href="/#perfil">Perfil</a></li>
+      <li><a class="nav-k__menu-item" href="/#que-hago">Qué hago</a></li>
+      <li><a class="nav-k__menu-item" href="/experiencia" aria-current={ruta === '/experiencia' ? 'page' : undefined}>Experiencia</a></li>
+      <li><a class="nav-k__menu-item" href="#contacto">Contacto</a></li>
+      <li><a href="/cv-erick-caceres.pdf" target="_blank" class="btn-k btn-k--secondary btn-k--small">Ver CV</a></li>
+    </ul>
+    <div class="nav-k__actions">
+      <button class="nav__toggler" aria-label="Abrir menú" aria-expanded="false">
+        <span></span>
+      </button>
+    </div>
+  </nav>
+</header>

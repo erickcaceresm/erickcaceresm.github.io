@@ -1,0 +1,101 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Contacto from "../components/Contacto.astro";
+import { puestos } from "../data/experiencia";
+
+// La barra va del puesto más antiguo al actual
+const barra = puestos.toReversed();
+---
+
+<BaseLayout title="Experiencia | Erick Caceres" description="Trayectoria profesional de Erick Caceres: diseño UI y desarrollo front-end desde 2017.">
+  <section class="xp-hero">
+    <div class="xp-hero__inner">
+      <span class="xp-hero__kana" lang="ja" aria-hidden="true">
+        経歴
+      </span>
+      <a class="back-link" href="/">
+        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5M12 19l-7-7 7-7" />
+        </svg>
+        Inicio
+      </a>
+      <span class="eyebrow">
+        <b>Trayectoria</b> · Diseño UI y front-end
+      </span>
+      <h1 class="xp-hero__title">
+        Experiencia<span>.</span>
+      </h1>
+      <p class="xp-hero__lead">Más de 9 años diseñando interfaces y llevándolas al código para productos digitales, agencias y consultoras de Perú, Colombia, Argentina y Ecuador.</p>
+
+      <dl class="xp-stats">
+        <div>
+          <dt>Años de experiencia</dt>
+          <dd>
+            <span data-count="9">9</span>+
+          </dd>
+        </div>
+        <div>
+          <dt>Posiciones</dt>
+          <dd>
+            <span data-count={puestos.length}>{puestos.length}</span>
+          </dd>
+        </div>
+        <div>
+          <dt>Países</dt>
+          <dd>
+            <span data-count="4">4</span>
+          </dd>
+        </div>
+        <div class="xp-stats__now">
+          <dt>Hoy en</dt>
+          <dd>{puestos[0].empresa}</dd>
+        </div>
+      </dl>
+
+      <div class="career-bar">
+        <ol class="career-bar__track" aria-label="Línea de tiempo de 2017 a hoy">
+          {barra.map((puesto, i) => (
+            <li class:list={["career-bar__seg", { "is-current": i === barra.length - 1 }]} style={`--m: ${puesto.meses}; --i: ${i}`}>
+              <span class="career-bar__label">
+                <b>{puesto.empresa}</b>
+                <span>{puesto.anios}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+        <p class="career-bar__ends" aria-hidden="true">
+          <span>2017</span>
+          <span>Hoy</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="trayectoria" class="section section-light" aria-label="Línea de tiempo">
+    <div class="section-container">
+      <div class="map">
+        <ol class="route">
+          {puestos.map((puesto) => (
+            <li class="stop">
+              <span class="stop__node" aria-hidden="true"></span>
+              <div>
+                <p class="stop__years">{puesto.fechas}</p>
+                <p class="stop__place">{puesto.lugar}</p>
+              </div>
+              <div>
+                <h3 class="stop__role">{puesto.rol}</h3>
+                <p class="stop__meta">
+                  <span class="stop__co">{puesto.nombreLargo ?? puesto.empresa}</span>
+                  {puesto.sector && <span class="stop__sector">{puesto.sector}</span>}
+                </p>
+                <p class="stop__text">{puesto.texto}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <Contacto />
+</BaseLayout>
