@@ -1,0 +1,28 @@
+---
+interface Props {
+  numero: string;
+  etiqueta: string;
+  titulo: string;
+  tinte?: boolean;
+  completa?: boolean;
+}
+
+const { numero, etiqueta, titulo, tinte = false, completa = false } = Astro.props;
+---
+
+<section class:list={["section", "section-light", { "section-tint": tinte, "section--full": completa }]}>
+  <div class="section-container">
+    <div class="case-block">
+      <div>
+        <span class="eyebrow">
+          <b>{numero}</b> · {etiqueta}
+        </span>
+        <h2 class="title-primary">{titulo}</h2>
+      </div>
+      <div class="case-block__body">
+        <slot />
+      </div>
+    </div>
+    <slot name="despues" />
+  </div>
+</section>

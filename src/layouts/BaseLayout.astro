@@ -1,12 +1,13 @@
 ---
-import '../styles/main.scss';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+import "../styles/main.scss";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
 
 interface Props {
   title: string;
   description: string;
   ogTitle?: string;
+  ogDescription?: string;
   ogType?: string;
   ogImage?: string;
   ogImageAlt?: string;
@@ -17,39 +18,41 @@ const {
   title,
   description,
   ogTitle = title,
-  ogType = 'website',
-  ogImage = '/assets/images/og-image.jpg',
-  ogImageAlt = 'Erick Caceres, diseñador UI y desarrollador front-end, junto a las portadas de los casos Aptimo y Tribune',
-  fuentes = 'family=Montserrat:wght@400;500;600;700',
+  ogDescription = description,
+  ogType = "website",
+  ogImage = "/assets/images/og-image.jpg",
+  ogImageAlt = "Erick Caceres, diseñador UI y desarrollador front-end, junto a las portadas de los casos Aptimo y Tribune",
+  fuentes = "family=Montserrat:wght@400;500;600;700",
 } = Astro.props;
 
-const ruta = Astro.url.pathname.replace(/(index)?\.html$/, '');
+const ruta = Astro.url.pathname.replace(/(index)?\.html$/, "");
 const url = new URL(ruta, Astro.site);
 ---
-<!DOCTYPE html>
+
+<!doctype html>
 <html lang="es">
   <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
     <title>{title}</title>
-    <meta name="description" content={description}>
-    <link rel="canonical" href={url}>
-    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon-ec.svg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href={`https://fonts.googleapis.com/css2?${fuentes}&display=swap`} rel="stylesheet">
+    <meta property="og:description" content={ogDescription} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon-ec.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href={`https://fonts.googleapis.com/css2?${fuentes}&display=swap`} rel="stylesheet" />
 
-    <meta property="og:type" content={ogType}>
-    <meta property="og:locale" content="es_PE">
-    <meta property="og:site_name" content="Erick Caceres">
-    <meta property="og:title" content={ogTitle}>
-    <meta property="og:description" content={description}>
-    <meta property="og:url" content={url}>
-    <meta property="og:image" content={new URL(ogImage, Astro.site)}>
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content={ogImageAlt}>
-    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:site_name" content="Erick Caceres" />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL(ogImage, Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <Header />
@@ -58,7 +61,7 @@ const url = new URL(ruta, Astro.site);
     </main>
     <Footer />
     <script>
-      import '../scripts/script.js';
+      import "../scripts/script.js";
     </script>
   </body>
 </html>

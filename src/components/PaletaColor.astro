@@ -1,0 +1,32 @@
+---
+interface Color {
+  nombre: string;
+  rol: string;
+  hex: string;
+  token: string;
+  tinta: string;
+  claro?: boolean;
+}
+
+interface Props {
+  colores: Color[];
+}
+
+const { colores } = Astro.props;
+---
+
+<h3 class="case-ds__title">Color</h3>
+<ul class="swatch-row">
+  {colores.map((color) => (
+    <li class:list={["swatch-card", { "swatch-card--light": color.claro }]} style={`--swatch: ${color.hex}; --ink: ${color.tinta}`}>
+      <div>
+        <span class="swatch-card__name">{color.nombre}</span>
+        <span class="swatch-card__role">{color.rol}</span>
+      </div>
+      <div>
+        <span class="swatch-card__hex">HEX {color.hex}</span>
+        <span class="swatch-card__token">{color.token}</span>
+      </div>
+    </li>
+  ))}
+</ul>

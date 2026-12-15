@@ -1,0 +1,38 @@
+---
+interface Estilo {
+  muestra: string;
+  tamano: string;
+  peso: number;
+  detalle: string;
+}
+
+interface Props {
+  familia: string;
+  pesos: string;
+  estilos: Estilo[];
+  fuente?: string;
+}
+
+const { familia, pesos, estilos, fuente } = Astro.props;
+---
+
+<div class="type-specimen" style={fuente && `--specimen-font: ${fuente}`}>
+  <div>
+    <h3 class="case-ds__title">Tipografía</h3>
+    <span class="type-specimen__aa" aria-hidden="true">
+      Aa
+    </span>
+    <p class="type-specimen__family">{familia}</p>
+    <p class="type-specimen__weights">{pesos}</p>
+  </div>
+  <ul class="type-scale">
+    {estilos.map((estilo) => (
+      <li>
+        <span class="type-scale__sample" style={`font-size: ${estilo.tamano}; font-weight: ${estilo.peso}`}>
+          Aa {estilo.muestra}
+        </span>
+        <span class="type-scale__meta">{estilo.detalle}</span>
+      </li>
+    ))}
+  </ul>
+</div>
