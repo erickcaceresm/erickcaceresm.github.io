@@ -43,31 +43,7 @@ var desktopMq = window.matchMedia('(min-width: 60rem)');
 function closeMenuOnDesktop(e) {
   if (e.matches && navMenu.classList.contains('open')) navToggler.click();
 }
-if (desktopMq.addEventListener) desktopMq.addEventListener('change', closeMenuOnDesktop);
-else if (desktopMq.addListener) desktopMq.addListener(closeMenuOnDesktop);
-
-
-
-
-// TABS
-var acc = document.getElementsByClassName("accordion");
-    var i;
-
-    for (i = 0; i < acc.length; i++) {
-      acc[i].addEventListener("click", function() {
-        this.classList.toggle("active");
-        var panel = this.nextElementSibling;
-        var icon = this.querySelector("i.material-icons");
-
-        if (panel.style.display === "block") {
-          panel.style.display = "none";
-          icon.innerHTML = "add";
-        } else {
-          panel.style.display = "block";
-          icon.innerHTML = "remove";
-        }
-      });
-    }
+desktopMq.addEventListener('change', closeMenuOnDesktop);
 
 
 (function () {
@@ -199,7 +175,7 @@ var acc = document.getElementsByClassName("accordion");
 })();
 
 
-// CONTADORES (experiencia.html): las cifras suben desde 0 al cargar
+// CONTADORES (experiencia): las cifras suben desde 0 al cargar
 (function () {
   var nums = document.querySelectorAll('[data-count]');
   if (!nums.length) return;
@@ -225,7 +201,7 @@ var acc = document.getElementsByClassName("accordion");
   if (!('IntersectionObserver' in window)) return;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var items = document.querySelectorAll(
-    '.case-compare > figure, .case-gallery > figure, .case-sheet, .case-ds > div, .steps > li, .case-stats > div, .case-columns > .case-list, .swatch-row > li, .ds-group, .flow-map__item'
+    '.case-compare > figure, .case-gallery > figure, .case-sheet, .steps > li, .case-stats > div, .case-columns > .case-list, .swatch-row > li, .ds-group, .flow-map__item'
   );
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {

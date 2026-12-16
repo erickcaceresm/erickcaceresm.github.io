@@ -1,12 +1,5 @@
 @use '../abstracts' as *;
 
-.todo {
-  background: rgba(var(--color-primary-rgb), 0.1);
-  color: inherit;
-  outline: 1px dashed rgba(var(--color-primary-rgb), 0.5);
-  padding: 0 0.2em;
-}
-
 // ---------- Portada ----------
 .case-hero {
   background: var(--color-surface-100);
@@ -241,37 +234,6 @@
     line-height: 1.6;
   }
 
-  &__check {
-    border-top: 1px solid var(--color-line);
-    font-size: var(--fs-sm);
-    margin-top: 0.4rem;
-    padding-top: 0.75rem;
-
-    b {
-      color: var(--color-gray-300);
-      font-weight: 600;
-    }
-  }
-}
-
-.placeholder {
-  align-content: center;
-  aspect-ratio: var(--ratio, 16 / 10);
-  background: repeating-linear-gradient(45deg, transparent 0 10px, rgba(127, 127, 127, 0.07) 10px 11px);
-  border: 1px dashed var(--color-gray-100);
-  color: var(--color-gray-100);
-  display: grid;
-  font-size: var(--fs-sm);
-  gap: 0.25rem;
-  justify-items: center;
-  line-height: 1.4;
-  padding: 1rem;
-  text-align: center;
-
-  strong {
-    @include caption(var(--fs-xs));
-    color: inherit;
-  }
 }
 
 .case-gallery {
@@ -298,98 +260,14 @@
     }
   }
 
-  &--mobile {
-    grid-template-columns: repeat(1, minmax(0, 1fr));
-    gap: 2rem;
-
-    @include mq(md) {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 3rem;
-    }
-
-    .placeholder {
-      --ratio: 9 / 19;
-    }
-
-    @include mq-down(md) {
-      figcaption {
-        margin-inline: auto;
-        max-width: 300px;
-        text-align: center;
-      }
-    }
-  }
-
   & + & {
     margin-top: 2rem;
   }
 }
 
-.case-ds {
-  display: grid;
-  gap: 3rem;
-
-  @include mq(lg) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 4rem;
-  }
-
-  &__title {
-    @include caption(var(--fs-xs));
-    margin-bottom: 1.25rem;
-  }
-}
-
-.palette {
-  display: grid;
-  gap: 1.75rem 2rem;
-
-  @include mq(md) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  &__label {
-    color: var(--color-gray-200);
-    font-size: var(--fs-sm);
-    font-weight: 500;
-    margin: 0 0 0.25rem;
-  }
-
-  &__list {
-    display: grid;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-
-    li {
-      align-items: center;
-      border-bottom: 1px solid var(--color-line);
-      display: grid;
-      gap: 1rem;
-      grid-template-columns: auto minmax(0, 1fr) auto;
-      padding-block: 0.7rem;
-    }
-  }
-
-  &__chip {
-    background: var(--swatch, repeating-linear-gradient(45deg, transparent 0 4px, rgba(127, 127, 127, 0.18) 4px 5px));
-    border: 1px solid var(--color-line);
-    border-radius: 8px;
-    height: 2.25rem;
-    width: 2.25rem;
-  }
-
-  &__name {
-    color: var(--color-gray-300);
-    font-size: var(--fs-sm);
-    font-weight: 600;
-    overflow-wrap: anywhere;
-  }
-
-  &__hex {
-    @include caption(var(--fs-xs));
-    font-variant-numeric: tabular-nums;
-  }
+.case-ds__title {
+  @include caption(var(--fs-xs));
+  margin-bottom: 1.25rem;
 }
 
 .type-scale {
@@ -974,29 +852,6 @@
   }
 }
 
-.section--bleed {
-  overflow-x: clip;
-}
-
-.case-sheet--bleed {
-  margin-left: calc(50% - 50vw);
-  margin-right: 0;
-  max-width: none;
-  width: 100vw;
-
-  img {
-    border-inline: 0;
-    border-radius: 0;
-  }
-
-  figcaption {
-    box-sizing: border-box;
-    margin-inline: auto;
-    max-width: calc(1280px + 2 * var(--gutter));
-    padding-inline: var(--gutter);
-  }
-}
-
 .section--full {
   align-items: center;
   display: grid;
@@ -1097,37 +952,6 @@
     overflow-wrap: anywhere;
   }
 
-  &--states {
-    overflow: hidden;
-    padding: 0;
-
-    > div:first-child {
-      padding: 1.25rem 1.25rem 0;
-    }
-  }
-
-  &__stripes {
-    display: grid;
-    flex: 1;
-    grid-auto-columns: minmax(0, 1fr);
-    grid-auto-flow: column;
-    margin-top: 1.25rem;
-    min-height: 7rem;
-
-    span {
-      background: var(--swatch);
-      color: var(--stripe-ink, rgba(0, 0, 0, 0.72));
-      font-size: 0.6875rem;
-      font-variant-numeric: tabular-nums;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      padding: 0.75rem 0;
-      text-align: center;
-      transform: rotate(180deg);
-      writing-mode: vertical-rl;
-    }
-
-  }
 }
 
 .type-specimen {
