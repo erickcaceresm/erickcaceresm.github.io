@@ -4,6 +4,9 @@ import Contacto from "../../components/Contacto.astro";
 import SeccionCaso from "../../components/SeccionCaso.astro";
 import PortadaCaso from "../../components/PortadaCaso.astro";
 import PasosProceso from "../../components/PasosProceso.astro";
+import PaletaColor from "../../components/PaletaColor.astro";
+import Tipografia from "../../components/Tipografia.astro";
+import CifrasCaso from "../../components/CifrasCaso.astro";
 ---
 
 <BaseLayout
@@ -364,108 +367,28 @@ import PasosProceso from "../../components/PasosProceso.astro";
 
     <Fragment slot="despues">
       <!-- Colores en una sola fila (tarjetas), tipografía debajo -->
-      <h3 class="case-ds__title">Color</h3>
-      <ul class="swatch-row">
-        <li class="swatch-card" style="--swatch: #E61E28; --ink: #FFFFFF">
-          <div>
-            <span class="swatch-card__name">Rojo VIP</span>
-            <span class="swatch-card__role">Acción principal</span>
-          </div>
-          <div>
-            <span class="swatch-card__hex">HEX #E61E28</span>
-            <span class="swatch-card__token">action/primary</span>
-          </div>
-        </li>
-        <li class="swatch-card" style="--swatch: #9F161D; --ink: #FFFFFF">
-          <div>
-            <span class="swatch-card__name">Vino</span>
-            <span class="swatch-card__role">Mensaje propio</span>
-          </div>
-          <div>
-            <span class="swatch-card__hex">HEX #9F161D</span>
-            <span class="swatch-card__token">action/primary-dark</span>
-          </div>
-        </li>
-        <li class="swatch-card" style="--swatch: #141414; --ink: #FFFFFF">
-          <div>
-            <span class="swatch-card__name">Noche</span>
-            <span class="swatch-card__role">Fondo</span>
-          </div>
-          <div>
-            <span class="swatch-card__hex">HEX #141414</span>
-            <span class="swatch-card__token">surface/base</span>
-          </div>
-        </li>
-        <li class="swatch-card" style="--swatch: #2F2F2F; --ink: #FFFFFF">
-          <div>
-            <span class="swatch-card__name">Grafito</span>
-            <span class="swatch-card__role">Campos y tarjetas</span>
-          </div>
-          <div>
-            <span class="swatch-card__hex">HEX #2F2F2F</span>
-            <span class="swatch-card__token">surface/field</span>
-          </div>
-        </li>
-        <li class="swatch-card swatch-card--light" style="--swatch: #ECECEC; --ink: #141414">
-          <div>
-            <span class="swatch-card__name">Niebla</span>
-            <span class="swatch-card__role">Texto</span>
-          </div>
-          <div>
-            <span class="swatch-card__hex">HEX #ECECEC</span>
-            <span class="swatch-card__token">content/primary</span>
-          </div>
-        </li>
-      </ul>
+      <PaletaColor
+        colores={[
+          { nombre: "Rojo VIP", rol: "Acción principal", hex: "#E61E28", token: "action/primary", tinta: "#FFFFFF" },
+          { nombre: "Vino", rol: "Mensaje propio", hex: "#9F161D", token: "action/primary-dark", tinta: "#FFFFFF" },
+          { nombre: "Noche", rol: "Fondo", hex: "#141414", token: "surface/base", tinta: "#FFFFFF" },
+          { nombre: "Grafito", rol: "Campos y tarjetas", hex: "#2F2F2F", token: "surface/field", tinta: "#FFFFFF" },
+          { nombre: "Niebla", rol: "Texto", hex: "#ECECEC", token: "content/primary", tinta: "#141414", claro: true },
+        ]}
+      />
 
-      <div class="type-specimen">
-        <div>
-          <h3 class="case-ds__title">Tipografía</h3>
-          <span class="type-specimen__aa" aria-hidden="true">
-            Aa
-          </span>
-          <p class="type-specimen__family">Montserrat</p>
-          <p class="type-specimen__weights">Regular · SemiBold · Bold — 22 estilos</p>
-        </div>
-        <ul class="type-scale">
-          <li>
-            <span class="type-scale__sample" style="font-size: 1.5rem; font-weight: 700">
-              Aa Título de pantalla
-            </span>
-            <span class="type-scale__meta">title/lg · 24/27 · Bold</span>
-          </li>
-          <li>
-            <span class="type-scale__sample" style="font-size: 1rem; font-weight: 700">
-              Aa Encabezados y nombres
-            </span>
-            <span class="type-scale__meta">title/md · 16/18 · Bold</span>
-          </li>
-          <li>
-            <span class="type-scale__sample" style="font-size: 1rem; font-weight: 600">
-              Aa Botones y etiquetas
-            </span>
-            <span class="type-scale__meta">label/md · 16/17 · SemiBold</span>
-          </li>
-          <li>
-            <span class="type-scale__sample" style="font-size: 1rem; font-weight: 400">
-              Aa Mensajes y campos
-            </span>
-            <span class="type-scale__meta">body/md · 16/17 · Regular</span>
-          </li>
-          <li>
-            <span class="type-scale__sample" style="font-size: 0.875rem; font-weight: 400">
-              Aa Descripciones
-            </span>
-            <span class="type-scale__meta">body/sm · 14/15 · Regular</span>
-          </li>
-          <li>
-            <span class="type-scale__sample" style="font-size: 0.75rem; font-weight: 400">
-              Aa Horas y ayudas
-            </span>
-            <span class="type-scale__meta">caption · 12/13 · Regular</span>
-          </li>
-        </ul>
-      </div>
+      <Tipografia
+        familia="Montserrat"
+        pesos="Regular · SemiBold · Bold — 22 estilos"
+        estilos={[
+          { muestra: "Título de pantalla", tamano: "1.5rem", peso: 700, detalle: "title/lg · 24/27 · Bold" },
+          { muestra: "Encabezados y nombres", tamano: "1rem", peso: 700, detalle: "title/md · 16/18 · Bold" },
+          { muestra: "Botones y etiquetas", tamano: "1rem", peso: 600, detalle: "label/md · 16/17 · SemiBold" },
+          { muestra: "Mensajes y campos", tamano: "1rem", peso: 400, detalle: "body/md · 16/17 · Regular" },
+          { muestra: "Descripciones", tamano: "0.875rem", peso: 400, detalle: "body/sm · 14/15 · Regular" },
+          { muestra: "Horas y ayudas", tamano: "0.75rem", peso: 400, detalle: "caption · 12/13 · Regular" },
+        ]}
+      />
 
       <!-- Componentes agrupados: tres columnas de tarjetas (en móvil, una) -->
       <div class="ds-groups">
@@ -540,20 +463,13 @@ import PasosProceso from "../../components/PasosProceso.astro";
     </p>
 
     <Fragment slot="despues">
-      <dl class="case-stats case-stats--xl">
-        <div>
-          <dt>194</dt>
-          <dd>pantallas móviles en 26 flujos, con sus estados y casos límite</dd>
-        </div>
-        <div>
-          <dt>2</dt>
-          <dd>tipos de usuario, creador y seguidor, cada uno con su flujo completo</dd>
-        </div>
-        <div>
-          <dt>3</dt>
-          <dd>formas de pago: suscripción semanal, propinas y videollamadas por minuto</dd>
-        </div>
-      </dl>
+      <CifrasCaso
+        cifras={[
+          { valor: "194", texto: "pantallas móviles en 26 flujos, con sus estados y casos límite" },
+          { valor: "2", texto: "tipos de usuario, creador y seguidor, cada uno con su flujo completo" },
+          { valor: "3", texto: "formas de pago: suscripción semanal, propinas y videollamadas por minuto" },
+        ]}
+      />
 
       <div class="case-columns">
         <div class="case-list">

@@ -4,6 +4,9 @@ import Contacto from "../../components/Contacto.astro";
 import SeccionCaso from "../../components/SeccionCaso.astro";
 import PortadaCaso from "../../components/PortadaCaso.astro";
 import PasosProceso from "../../components/PasosProceso.astro";
+import PaletaColor from "../../components/PaletaColor.astro";
+import Tipografia from "../../components/Tipografia.astro";
+import CifrasCaso from "../../components/CifrasCaso.astro";
 ---
 
 <BaseLayout
@@ -192,96 +195,27 @@ import PasosProceso from "../../components/PasosProceso.astro";
 
     <Fragment slot="despues">
       <!-- Colores en una sola fila (tarjetas), tipografía debajo -->
-      <h3 class="case-ds__title">Color</h3>
-      <ul class="swatch-row">
-        <li class="swatch-card" style="--swatch: #3F64E4; --ink: #FFFFFF">
-          <div>
-            <span class="swatch-card__name">Azul Aptimo</span>
-            <span class="swatch-card__role">Acción y selección</span>
-          </div>
-          <div>
-            <span class="swatch-card__hex">HEX #3F64E4</span>
-            <span class="swatch-card__token">bg/fill/primary</span>
-          </div>
-        </li>
-        <li class="swatch-card" style="--swatch: #1D2E69; --ink: #FFFFFF">
-          <div>
-            <span class="swatch-card__name">Marino</span>
-            <span class="swatch-card__role">Navegación</span>
-          </div>
-          <div>
-            <span class="swatch-card__hex">HEX #1D2E69</span>
-            <span class="swatch-card__token">bg/nav/primary</span>
-          </div>
-        </li>
-        <li class="swatch-card" style="--swatch: #0E131F; --ink: #FFFFFF">
-          <div>
-            <span class="swatch-card__name">Tinta</span>
-            <span class="swatch-card__role">Texto principal</span>
-          </div>
-          <div>
-            <span class="swatch-card__hex">HEX #0E131F</span>
-            <span class="swatch-card__token">text/primary</span>
-          </div>
-        </li>
-        <li class="swatch-card" style="--swatch: #626671; --ink: #FFFFFF">
-          <div>
-            <span class="swatch-card__name">Acero</span>
-            <span class="swatch-card__role">Texto secundario</span>
-          </div>
-          <div>
-            <span class="swatch-card__hex">HEX #626671</span>
-            <span class="swatch-card__token">text/secondary</span>
-          </div>
-        </li>
-        <li class="swatch-card swatch-card--light" style="--swatch: #F4F7FA; --ink: #0E131F">
-          <div>
-            <span class="swatch-card__name">Niebla</span>
-            <span class="swatch-card__role">Fondo de página</span>
-          </div>
-          <div>
-            <span class="swatch-card__hex">HEX #F4F7FA</span>
-            <span class="swatch-card__token">bg/surface/page</span>
-          </div>
-        </li>
-      </ul>
+      <PaletaColor
+        colores={[
+          { nombre: "Azul Aptimo", rol: "Acción y selección", hex: "#3F64E4", token: "bg/fill/primary", tinta: "#FFFFFF" },
+          { nombre: "Marino", rol: "Navegación", hex: "#1D2E69", token: "bg/nav/primary", tinta: "#FFFFFF" },
+          { nombre: "Tinta", rol: "Texto principal", hex: "#0E131F", token: "text/primary", tinta: "#FFFFFF" },
+          { nombre: "Acero", rol: "Texto secundario", hex: "#626671", token: "text/secondary", tinta: "#FFFFFF" },
+          { nombre: "Niebla", rol: "Fondo de página", hex: "#F4F7FA", token: "bg/surface/page", tinta: "#0E131F", claro: true },
+        ]}
+      />
 
-      <div class="type-specimen" style="--specimen-font: 'Roboto', sans-serif">
-        <div>
-          <h3 class="case-ds__title">Tipografía</h3>
-          <span class="type-specimen__aa" aria-hidden="true">
-            Aa
-          </span>
-          <p class="type-specimen__family">Roboto</p>
-          <p class="type-specimen__weights">Regular · Medium · SemiBold — 16 estilos en una sola familia</p>
-        </div>
-        <ul class="type-scale">
-          <li>
-            <span class="type-scale__sample" style="font-size: 1.5rem; font-weight: 600">
-              Aa Título de página
-            </span>
-            <span class="type-scale__meta">Headline 2xl · 24/32 · SemiBold</span>
-          </li>
-          <li>
-            <span class="type-scale__sample" style="font-size: 1rem; font-weight: 600">
-              Aa Título de tarjeta
-            </span>
-            <span class="type-scale__meta">Title md · 16/20 · SemiBold</span>
-          </li>
-          <li>
-            <span class="type-scale__sample" style="font-size: 0.875rem; font-weight: 400">
-              Aa Texto y campos
-            </span>
-            <span class="type-scale__meta">Body sm · 14/20 · Regular</span>
-          </li>
-          <li>
-            <span class="type-scale__sample" style="font-size: 0.8125rem; font-weight: 500">
-              Aa Encabezado de tabla
-            </span>
-            <span class="type-scale__meta">Label table · 13/16 · Medium</span>
-          </li>
-        </ul>
-      </div>
+      <Tipografia
+        familia="Roboto"
+        pesos="Regular · Medium · SemiBold — 16 estilos en una sola familia"
+        fuente="'Roboto', sans-serif"
+        estilos={[
+          { muestra: "Título de página", tamano: "1.5rem", peso: 600, detalle: "Headline 2xl · 24/32 · SemiBold" },
+          { muestra: "Título de tarjeta", tamano: "1rem", peso: 600, detalle: "Title md · 16/20 · SemiBold" },
+          { muestra: "Texto y campos", tamano: "0.875rem", peso: 400, detalle: "Body sm · 14/20 · Regular" },
+          { muestra: "Encabezado de tabla", tamano: "0.8125rem", peso: 500, detalle: "Label table · 13/16 · Medium" },
+        ]}
+      />
 
       <!-- Pantalla de la librería en uso, a todo el ancho -->
       <figure class="case-sheet">
@@ -355,20 +289,13 @@ import PasosProceso from "../../components/PasosProceso.astro";
     <p>Y el sistema ya demostró para qué sirve: cuando hubo que ajustar la navegación, los modales o los acordeones, el cambio se hizo una sola vez en la librería y llegó a todas las pantallas con una publicación.</p>
 
     <Fragment slot="despues">
-      <dl class="case-stats case-stats--xl">
-        <div>
-          <dt>339</dt>
-          <dd>variables en cinco colecciones, con modo claro y oscuro y valores para escritorio y móvil</dd>
-        </div>
-        <div>
-          <dt>21</dt>
-          <dd>familias de componentes con variantes, documentadas en la librería</dd>
-        </div>
-        <div>
-          <dt>6</dt>
-          <dd>pantallas rediseñadas en los módulos de Rentas, Contabilidad y Recursos Humanos</dd>
-        </div>
-      </dl>
+      <CifrasCaso
+        cifras={[
+          { valor: "339", texto: "variables en cinco colecciones, con modo claro y oscuro y valores para escritorio y móvil" },
+          { valor: "21", texto: "familias de componentes con variantes, documentadas en la librería" },
+          { valor: "6", texto: "pantallas rediseñadas en los módulos de Rentas, Contabilidad y Recursos Humanos" },
+        ]}
+      />
 
       <div class="case-columns">
         <div class="case-list">

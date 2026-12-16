@@ -6,6 +6,7 @@ import PortadaCaso from "../../components/PortadaCaso.astro";
 import PasosProceso from "../../components/PasosProceso.astro";
 import PaletaColor from "../../components/PaletaColor.astro";
 import Tipografia from "../../components/Tipografia.astro";
+import CifrasCaso from "../../components/CifrasCaso.astro";
 ---
 
 <BaseLayout
@@ -343,20 +344,13 @@ import Tipografia from "../../components/Tipografia.astro";
     <p>Un diseño completo y listo para desarrollo: los 8 flujos resueltos con sus estados, y un sistema de variables y componentes que permite sumar nuevas pantallas sin perder consistencia.</p>
 
     <Fragment slot="despues">
-      <dl class="case-stats case-stats--xl">
-        <div>
-          <dt>59</dt>
-          <dd>pantallas en 8 flujos, con sus estados vacío, carga, sin conexión, error y éxito</dd>
-        </div>
-        <div>
-          <dt>36</dt>
-          <dd>componentes reutilizables con Auto Layout y variantes</dd>
-        </div>
-        <div>
-          <dt>79</dt>
-          <dd>variables de color: 38 primitivas y 41 semánticas</dd>
-        </div>
-      </dl>
+      <CifrasCaso
+        cifras={[
+          { valor: "59", texto: "pantallas en 8 flujos, con sus estados vacío, carga, sin conexión, error y éxito" },
+          { valor: "36", texto: "componentes reutilizables con Auto Layout y variantes" },
+          { valor: "79", texto: "variables de color: 38 primitivas y 41 semánticas" },
+        ]}
+      />
 
       <div class="case-columns">
         <div class="case-list">

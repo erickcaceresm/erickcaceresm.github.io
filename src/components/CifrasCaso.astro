@@ -1,0 +1,21 @@
+---
+interface Cifra {
+  valor: string;
+  texto: string;
+}
+
+interface Props {
+  cifras: Cifra[];
+}
+
+const { cifras } = Astro.props;
+---
+
+<dl class="case-stats case-stats--xl">
+  {cifras.map((cifra) => (
+    <div>
+      <dt>{cifra.valor}</dt>
+      <dd>{cifra.texto}</dd>
+    </div>
+  ))}
+</dl>
